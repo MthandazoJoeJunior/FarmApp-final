@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 
-/// Text styles used across Easy Farm. Sizes match the original screens.
-abstract final class AppTextStyles {
-  /// App-bar titles (22, bold).
-  static const TextStyle appBarTitle = TextStyle(fontSize: 22, fontWeight: FontWeight.bold);
+/// Bundled font (assets/fonts, SIL Open Font License). Never downloaded at runtime.
+const String kFontFamily = 'NunitoSans';
 
-  /// Expansion tile headings in crop guides (18).
-  static const TextStyle tileTitle = TextStyle(fontSize: 18, fontWeight: FontWeight.normal);
+/// Type scale. Body text is at least 16 sp; only captions (source notes) are smaller.
+TextTheme buildTextTheme(Color onSurface, Color onSurfaceVariant) {
+  TextStyle s(double size, FontWeight w, {double height = 1.35, Color? color}) =>
+      TextStyle(fontFamily: kFontFamily, fontSize: size, fontWeight: w, height: height, color: color ?? onSurface);
 
-  /// FAQ question headings (17).
-  static const TextStyle faqQuestion = TextStyle(fontSize: 17, fontWeight: FontWeight.normal);
-
-  /// Body text inside guide tiles (15).
-  static const TextStyle body = TextStyle(fontSize: 15);
-
-  /// Picker text on the region screen (17).
-  static const TextStyle picker = TextStyle(fontSize: 17);
-
-  /// Section heading with underline (20, bold).
-  static const TextStyle sectionHeading = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
-
-  /// Small print such as source references (12).
-  static const TextStyle caption = TextStyle(fontSize: 12, color: Colors.black54);
+  return TextTheme(
+    displaySmall: s(32, FontWeight.w800, height: 1.2),
+    headlineMedium: s(28, FontWeight.w800, height: 1.2),
+    headlineSmall: s(24, FontWeight.w700, height: 1.25),
+    titleLarge: s(22, FontWeight.w700, height: 1.25),
+    titleMedium: s(18, FontWeight.w700),
+    titleSmall: s(16, FontWeight.w700),
+    bodyLarge: s(18, FontWeight.w400, height: 1.45),
+    bodyMedium: s(16, FontWeight.w400, height: 1.45),
+    bodySmall: s(14, FontWeight.w400, color: onSurfaceVariant),
+    labelLarge: s(16, FontWeight.w700),
+    labelMedium: s(14, FontWeight.w600),
+    labelSmall: s(13, FontWeight.w600),
+  );
 }

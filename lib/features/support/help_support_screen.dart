@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../app/router.dart';
-import '../../app/theme/text_styles.dart';
+import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/utils/launch.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/navigation_guards.dart';
 import 'support_contacts.dart';
 
-/// FAQ and query form. (Was `HelpSupport` in `lib/navigation_screens/help_support.dart`.)
+/// FAQ and a question form. Leaving with typed text asks "Discard your answers?".
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
 
@@ -22,6 +20,21 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
   final _contact = TextEditingController();
   final _query = TextEditingController();
 
+  bool get _dirty => [_name, _contact, _query].any((c) => c.text.trim().isNotEmpty);
+
+  @override
+  void initState() {
+    super.initState();
+    for (final c in [_name, _contact, _query]) {
+      c.addListener(_onChanged);
+    }
+  }
+
+  bool _wasDirty = false;
+  void _onChanged() {
+    if (_dirty != _wasDirty) setState(() => _wasDirty = _dirty);
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -32,73 +45,67 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
 
   void _submit() {
     final l10n = AppLocalizations.of(context);
-    // The original opened a blank e-mail. The typed details are now included.
     final uri = Uri(
       scheme: 'mailto',
       path: SupportContacts.appEmail,
-      query: _encodeQuery({
+      query: {
         'subject': l10n.queryEmailSubject,
         'body': l10n.queryEmailBody(_name.text, _contact.text, _query.text),
-      }),
+      }.entries.map((e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}').join('&'),
     );
     openLink(context, uri);
   }
 
-  static String _encodeQuery(Map<String, String> params) => params.entries
-      .map((e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
-      .join('&');
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void back() => context.go(AppRoutes.selectRegion);
+    final theme = Theme.of(context);
 
-    Widget faq(String q, String a) => ExpandableSection(
-          title: q,
-          titleStyle: AppTextStyles.faqQuestion,
-          children: [ListTile(title: Text(a, style: AppTextStyles.body))],
+    Widget faq(String q, String a) => Card(
+          child: ExpansionTile(
+            title: Text(q, style: theme.textTheme.titleSmall),
+            shape: const Border(),
+            childrenPadding: const EdgeInsets.fromLTRB(Spacing.lg, 0, Spacing.lg, Spacing.lg),
+            expandedAlignment: Alignment.centerLeft,
+            children: [Text(a, style: theme.textTheme.bodyMedium)],
+          ),
         );
 
-    Widget field(TextEditingController c, String hint) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+    Widget field(TextEditingController c, String label, {int lines = 1}) => Padding(
+          padding: const EdgeInsets.only(bottom: Spacing.md),
           child: TextField(
             controller: c,
-            decoration: InputDecoration(border: const OutlineInputBorder(), hintText: hint),
+            minLines: lines,
+            maxLines: lines,
+            decoration: InputDecoration(labelText: label),
           ),
         );
 
-    return BackTo(
-      location: AppRoutes.selectRegion,
+    return DiscardChangesGuard(
+      isDirty: _dirty,
       child: Scaffold(
-        appBar: EasyFarmAppBar(
-          title: l10n.helpSupportTitle,
-          leadingWidth: 100,
-          leading: IconButton(onPressed: back, icon: const Icon(Icons.arrow_back)),
-        ),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              const SizedBox(height: 15),
-              ListTile(
-                title: Center(child: Text(l10n.faqTitle, style: const TextStyle(fontSize: 20))),
-                subtitle: Text(l10n.faqSubtitle),
-              ),
-              const SizedBox(height: 15),
-              faq(l10n.faq1Question, l10n.faq1Answer),
-              faq(l10n.faq2Question, l10n.faq2Answer),
-              faq(l10n.faq3Question, l10n.faq3Answer),
-              const SizedBox(height: 25),
-              ListTile(
-                title: Center(child: Text(l10n.cantFindAnswer, style: const TextStyle(fontSize: 18))),
-                subtitle: Center(child: Text(l10n.submitQueryBelow)),
-              ),
-              const SizedBox(height: 10),
-              field(_name, l10n.enterYourName),
-              field(_contact, l10n.enterYourContact),
-              field(_query, l10n.enterYourQuery),
-              Center(child: ElevatedButton(onPressed: _submit, child: Text(l10n.submit))),
-            ],
-          ),
+        appBar: EasyFarmAppBar(title: l10n.helpSupportTitle),
+        body: ListView(
+          padding: Spacing.screen,
+          children: [
+            Text(l10n.faqTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: Spacing.xs),
+            Text(l10n.faqSubtitle, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: Spacing.md),
+            faq(l10n.faq1Question, l10n.faq1Answer),
+            const SizedBox(height: Spacing.sm),
+            faq(l10n.faq2Question, l10n.faq2Answer),
+            const SizedBox(height: Spacing.sm),
+            faq(l10n.faq3Question, l10n.faq3Answer),
+            SectionHeader(title: l10n.cantFindAnswer),
+            Text(l10n.submitQueryBelow, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: Spacing.md),
+            field(_name, l10n.enterYourName),
+            field(_contact, l10n.enterYourContact),
+            field(_query, l10n.enterYourQuery, lines: 4),
+            FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.send_outlined), label: Text(l10n.submit)),
+            const SizedBox(height: Spacing.xl),
+          ],
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Small user settings kept on the phone.
@@ -8,6 +9,7 @@ class SettingsStore {
 
   static const _regionKey = 'selected_region_id';
   static const _onboardingKey = 'onboarding_done';
+  static const _themeKey = 'theme_mode';
 
   Future<String?> selectedRegionId() => _prefs.getString(_regionKey);
 
@@ -16,4 +18,11 @@ class SettingsStore {
   Future<bool> onboardingDone() async => await _prefs.getBool(_onboardingKey) ?? false;
 
   Future<void> setOnboardingDone(bool done) => _prefs.setBool(_onboardingKey, done);
+
+  Future<ThemeMode> themeMode() async {
+    final name = await _prefs.getString(_themeKey);
+    return ThemeMode.values.firstWhere((m) => m.name == name, orElse: () => ThemeMode.system);
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) => _prefs.setString(_themeKey, mode.name);
 }

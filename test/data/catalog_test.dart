@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plant_app/data/models/crop.dart';
-import 'package:plant_app/data/models/region.dart';
-import 'package:plant_app/data/repositories/crop_repository.dart';
-import 'package:plant_app/data/repositories/region_repository.dart';
+import 'package:easy_farm/data/models/crop.dart';
+import 'package:easy_farm/data/models/region.dart';
+import 'package:easy_farm/data/repositories/crop_repository.dart';
+import 'package:easy_farm/data/repositories/region_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -125,11 +125,28 @@ void main() {
       }
     });
 
-    test('province estimates are unchanged', () {
-      expect(regions.estimateForProvince('Harare Province')!.id, 'IIA');
-      expect(regions.estimateForProvince('Matabeleland South Province')!.id, 'V');
-      expect(regions.estimateForProvince('Bulawayo Province')!.id, 'IV');
+    test('provinces list every region they span instead of one guess', () {
       expect(regions.provinces, hasLength(10));
+      List<String> ids(String p) => regions.regionsInProvince(p).map((r) => r.id).toList();
+      // The old app mapped Masvingo to Region I; it has no Region I land.
+      expect(ids('Masvingo'), ['III', 'IV', 'V']);
+      expect(ids('Manicaland'), contains('I'));
+      expect(ids('Bulawayo'), ['IV']);
+      for (final p in regions.provinces) {
+        expect(p.regionIds, isNotEmpty, reason: p.name);
+        for (final id in p.regionIds) {
+          expect(regions.byId(id), isNotNull, reason: '${p.name} → $id');
+        }
+      }
+    });
+
+    test('planting months are valid where given', () {
+      for (final c in crops.crops) {
+        for (final f in c.agronomy.plantingMonths) {
+          expect(f.months, isNotEmpty, reason: c.id);
+          expect(f.months.every((m) => m >= 1 && m <= 12), isTrue, reason: c.id);
+        }
+      }
     });
   });
 }

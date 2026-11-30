@@ -1,21 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n/generated/app_localizations.dart';
+import '../core/settings/app_settings.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 
-class EasyFarmApp extends StatefulWidget {
-  const EasyFarmApp({super.key, this.initialLocation = AppRoutes.selectRegion});
+class EasyFarmApp extends ConsumerStatefulWidget {
+  const EasyFarmApp({super.key, this.initialLocation});
 
-  final String initialLocation;
+  /// Defaults to Home when set up, otherwise onboarding.
+  final String? initialLocation;
 
   @override
-  State<EasyFarmApp> createState() => _EasyFarmAppState();
+  ConsumerState<EasyFarmApp> createState() => _EasyFarmAppState();
 }
 
-class _EasyFarmAppState extends State<EasyFarmApp> {
-  late final GoRouter _router = buildRouter(initialLocation: widget.initialLocation);
+class _EasyFarmAppState extends ConsumerState<EasyFarmApp> {
+  late final GoRouter _router = buildRouter(
+    initialLocation: widget.initialLocation ??
+        (ref.read(appSettingsProvider).isSetUp ? AppRoutes.home : AppRoutes.onboarding),
+    isSetUp: () => ref.read(appSettingsProvider).isSetUp,
+  );
 
   @override
   void dispose() {
@@ -25,10 +32,13 @@ class _EasyFarmAppState extends State<EasyFarmApp> {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = ref.watch(appSettingsProvider.select((s) => s.themeMode));
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: buildAppTheme(context),
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: themeMode,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,

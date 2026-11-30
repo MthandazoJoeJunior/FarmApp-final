@@ -1,32 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../app/theme/text_styles.dart';
+import '../../../app/theme/spacing.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/widgets/common.dart';
 import '../calculators/farm_calculators.dart';
-
-/// "Farm calculators" section shown at the bottom of every crop guide.
-class CalculatorsPanel extends StatelessWidget {
-  const CalculatorsPanel({super.key, this.showMaizeYield = false});
-
-  final bool showMaizeYield;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return ExpandableSection(
-      title: l10n.calculatorsTitle,
-      children: [
-        const _PopulationCalculator(),
-        const _FertilizerCalculator(),
-        const _KnapsackCalculator(),
-        if (showMaizeYield) const _MaizeYieldCalculator(),
-        const SizedBox(height: 12),
-      ],
-    );
-  }
-}
 
 double? _parse(TextEditingController c) => double.tryParse(c.text.trim().replaceAll(',', '.'));
 
@@ -36,6 +13,7 @@ String _fmt(BuildContext context, num value, {int decimals = 0}) {
   return f.format(value);
 }
 
+/// Collapsible card holding one calculator, so tabs stay short.
 class _CalcCard extends StatelessWidget {
   const _CalcCard({required this.title, required this.fields, required this.result, this.note});
 
@@ -46,23 +24,31 @@ class _CalcCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: AppTextStyles.tileTitle),
-            if (note != null) ...[
-              const SizedBox(height: 4),
-              Text(note!, style: AppTextStyles.caption),
-            ],
-            for (final f in fields) Padding(padding: const EdgeInsets.only(top: 12), child: f),
-            const SizedBox(height: 12),
-            Text(result, style: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold)),
-          ],
-        ),
+      child: ExpansionTile(
+        leading: Icon(Icons.calculate_outlined, color: theme.colorScheme.primary),
+        title: Text(title, style: theme.textTheme.titleMedium),
+        shape: const Border(),
+        childrenPadding: const EdgeInsets.fromLTRB(Spacing.lg, 0, Spacing.lg, Spacing.lg),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (note != null) Text(note!, style: theme.textTheme.bodySmall),
+          for (final f in fields) Padding(padding: const EdgeInsets.only(top: Spacing.md), child: f),
+          const SizedBox(height: Spacing.lg),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(Spacing.md),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              result,
+              style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -80,7 +66,7 @@ class _NumberField extends StatelessWidget {
     return TextField(
       controller: controller,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      decoration: InputDecoration(labelText: label),
       onChanged: (_) => onChanged(),
     );
   }
@@ -101,14 +87,14 @@ abstract class _CalcState<T extends StatefulWidget> extends State<T> {
   }
 }
 
-class _PopulationCalculator extends StatefulWidget {
-  const _PopulationCalculator();
+class PopulationCalculator extends StatefulWidget {
+  const PopulationCalculator({super.key});
 
   @override
-  State<_PopulationCalculator> createState() => _PopulationCalculatorState();
+  State<PopulationCalculator> createState() => PopulationCalculatorState();
 }
 
-class _PopulationCalculatorState extends _CalcState<_PopulationCalculator> {
+class PopulationCalculatorState extends _CalcState<PopulationCalculator> {
   final _row = TextEditingController();
   final _station = TextEditingController();
   final _plants = TextEditingController(text: '1');
@@ -141,14 +127,14 @@ class _PopulationCalculatorState extends _CalcState<_PopulationCalculator> {
   }
 }
 
-class _FertilizerCalculator extends StatefulWidget {
-  const _FertilizerCalculator();
+class FertilizerCalculator extends StatefulWidget {
+  const FertilizerCalculator({super.key});
 
   @override
-  State<_FertilizerCalculator> createState() => _FertilizerCalculatorState();
+  State<FertilizerCalculator> createState() => FertilizerCalculatorState();
 }
 
-class _FertilizerCalculatorState extends _CalcState<_FertilizerCalculator> {
+class FertilizerCalculatorState extends _CalcState<FertilizerCalculator> {
   final _kgHa = TextEditingController();
 
   @override
@@ -172,14 +158,14 @@ class _FertilizerCalculatorState extends _CalcState<_FertilizerCalculator> {
   }
 }
 
-class _KnapsackCalculator extends StatefulWidget {
-  const _KnapsackCalculator();
+class KnapsackCalculator extends StatefulWidget {
+  const KnapsackCalculator({super.key});
 
   @override
-  State<_KnapsackCalculator> createState() => _KnapsackCalculatorState();
+  State<KnapsackCalculator> createState() => KnapsackCalculatorState();
 }
 
-class _KnapsackCalculatorState extends _CalcState<_KnapsackCalculator> {
+class KnapsackCalculatorState extends _CalcState<KnapsackCalculator> {
   final _volume = TextEditingController();
   final _tank = TextEditingController();
   final _label = TextEditingController();
@@ -213,14 +199,14 @@ class _KnapsackCalculatorState extends _CalcState<_KnapsackCalculator> {
   }
 }
 
-class _MaizeYieldCalculator extends StatefulWidget {
-  const _MaizeYieldCalculator();
+class MaizeYieldCalculator extends StatefulWidget {
+  const MaizeYieldCalculator({super.key});
 
   @override
-  State<_MaizeYieldCalculator> createState() => _MaizeYieldCalculatorState();
+  State<MaizeYieldCalculator> createState() => MaizeYieldCalculatorState();
 }
 
-class _MaizeYieldCalculatorState extends _CalcState<_MaizeYieldCalculator> {
+class MaizeYieldCalculatorState extends _CalcState<MaizeYieldCalculator> {
   final _samples = List.generate(4, (_) => TextEditingController());
   final _moisture = TextEditingController();
 

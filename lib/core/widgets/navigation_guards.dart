@@ -4,12 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/generated/app_localizations.dart';
 
-/// Sends the Android back button (and predictive back) to a fixed parent
-/// route, the way the original app did with `pushReplacementNamed`.
-class BackTo extends StatelessWidget {
-  const BackTo({super.key, required this.location, required this.child});
+/// On a tab root other than Home, the back button goes to the Home tab.
+///
+/// Only the tab's root page uses this; pages pushed on top of it pop normally.
+class BackToHomeTab extends StatelessWidget {
+  const BackToHomeTab({super.key, required this.child});
 
-  final String location;
   final Widget child;
 
   @override
@@ -17,45 +17,90 @@ class BackTo extends StatelessWidget {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) context.go(location);
+        if (!didPop) StatefulNavigationShell.of(context).goBranch(0);
       },
       child: child,
     );
   }
 }
 
-/// Asks "Are you sure?" before the back button closes the app.
-class ExitGuard extends StatelessWidget {
-  const ExitGuard({super.key, required this.child});
+/// On Home: the first back press shows a SnackBar, a second press within
+/// [window] closes the app.
+class DoubleBackToExit extends StatefulWidget {
+  const DoubleBackToExit({super.key, required this.child, this.window = const Duration(seconds: 2)});
 
   final Widget child;
+  final Duration window;
+
+  @override
+  State<DoubleBackToExit> createState() => _DoubleBackToExitState();
+}
+
+class _DoubleBackToExitState extends State<DoubleBackToExit> {
+  DateTime? _lastPress;
+
+  void _onBack() {
+    final now = DateTime.now();
+    final last = _lastPress;
+    if (last != null && now.difference(last) <= widget.window) {
+      SystemNavigator.pop();
+      return;
+    }
+    _lastPress = now;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(AppLocalizations.of(context).pressBackAgainToExit),
+        duration: widget.window,
+      ));
+  }
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        final exit = await confirmExit(context);
-        if (exit) await SystemNavigator.pop();
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
       },
-      child: child,
+      child: widget.child,
     );
   }
+}
 
-  static Future<bool> confirmExit(BuildContext context) async {
+/// Asks "Discard your answers?" before leaving a form with unsaved input.
+class DiscardChangesGuard extends StatelessWidget {
+  const DiscardChangesGuard({super.key, required this.isDirty, required this.child});
+
+  final bool isDirty;
+  final Widget child;
+
+  static Future<bool> confirm(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
-    final result = await showDialog<bool>(
+    final discard = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.exitDialogTitle),
-        content: Text(l10n.exitDialogBody),
+        title: Text(l10n.discardTitle),
+        content: Text(l10n.discardBody),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.no)),
-          TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.yes)),
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.keepEditing)),
+          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.discard)),
         ],
       ),
     );
-    return result ?? false;
+    return discard ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !isDirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final navigator = Navigator.of(context);
+        if (await confirm(context)) navigator.pop();
+      },
+      child: child,
+    );
   }
 }

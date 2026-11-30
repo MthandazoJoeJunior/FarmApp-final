@@ -30,6 +30,7 @@ class AgronomyFact {
     this.weekTo,
     this.condition,
     this.note,
+    this.months = const [],
     this.needsAgronomistReview = false,
   });
 
@@ -46,6 +47,7 @@ class AgronomyFact {
         weekTo: json['week_to'] as int?,
         condition: json['condition'] as String?,
         note: json['note'] as String?,
+        months: [for (final m in (json['months'] as List?) ?? const []) m as int],
         needsAgronomistReview: json['needs_agronomist_review'] as bool? ?? false,
       );
 
@@ -63,6 +65,9 @@ class AgronomyFact {
   final int? weekTo;
   final String? condition;
   final String? note;
+
+  /// Calendar months (1–12) this fact applies to, if any.
+  final List<int> months;
   final bool needsAgronomistReview;
 }
 
@@ -92,6 +97,7 @@ class Agronomy {
     'weed_free_period',
     'scouting_calendar',
     'harvest_and_storage',
+    'planting_months',
   ];
 
   final Map<String, List<AgronomyFact>> fields;
@@ -111,6 +117,12 @@ class Agronomy {
   List<AgronomyFact> get weedFreePeriod => this['weed_free_period'];
   List<AgronomyFact> get scoutingCalendar => this['scouting_calendar'];
   List<AgronomyFact> get harvestAndStorage => this['harvest_and_storage'];
+
+  /// Facts with structured [AgronomyFact.months] for "what to plant now".
+  List<AgronomyFact> get plantingMonths => this['planting_months'];
+
+  /// Months (1–12) in which the crop is normally planted, from all bands.
+  Set<int> get plantingMonthSet => {for (final f in plantingMonths) ...f.months};
 
   bool get isEmpty => fields.values.every((f) => f.isEmpty);
 }

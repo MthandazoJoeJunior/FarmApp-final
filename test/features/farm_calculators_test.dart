@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plant_app/features/crop_guides/calculators/farm_calculators.dart';
+import 'package:easy_farm/features/crop_guides/calculators/farm_calculators.dart';
 
 void main() {
   group('plant population', () {

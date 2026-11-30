@@ -1,67 +1,104 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/chat/chat_screen.dart';
 import '../features/crop_guides/crop_guide_screen.dart';
+import '../features/crop_guides/crops_screen.dart';
 import '../features/crop_guides/soil_lime_screen.dart';
-import '../features/home/region_home_screen.dart';
-import '../features/region/manual_region_screen.dart';
-import '../features/region/region_select_screen.dart';
+import '../features/crop_scan/scan_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/more/about_screen.dart';
+import '../features/more/more_screen.dart';
+import '../features/more/settings_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/region/region_picker_screen.dart';
 import '../features/support/contacts_screen.dart';
 import '../features/support/help_support_screen.dart';
+import 'shell.dart';
 
-/// Route paths. Region ids are `I`, `IIA`, `IIB`, `III`, `IV`, `V`.
+/// Route paths.
 abstract final class AppRoutes {
-  static const selectRegion = '/';
-  static const manualRegion = '/region-manual';
-  static const contacts = '/contacts';
-  static const help = '/help';
-  static const soilAndLime = '/soil-and-lime';
+  static const onboarding = '/welcome';
+  static const regionPicker = '/region';
+  static const home = '/home';
+  static const crops = '/crops';
+  static const soilAndLime = '/crops/soil-and-lime';
+  static const scan = '/scan';
+  static const chat = '/chat';
+  static const more = '/more';
+  static const contacts = '/more/contacts';
+  static const help = '/more/help';
+  static const about = '/more/about';
+  static const settings = '/more/settings';
 
-  static String region(String regionId) => '/region/$regionId';
-  static String regionCrop(String regionId, String cropId) => '/region/$regionId/crop/$cropId';
-  static String crop(String cropId) => '/crop/$cropId';
+  static String crop(String cropId) => '/crops/$cropId';
 }
 
-/// Navigation mirrors the original app: moving between pages replaces the
-/// page (`go`), and each page sends the back button to a fixed parent.
-GoRouter buildRouter({String initialLocation = AppRoutes.selectRegion}) => GoRouter(
+final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Five tabs, each with its own stack (`StatefulShellRoute.indexedStack`).
+/// Onboarding and the region picker sit above the tabs on the root navigator.
+///
+/// Move around with `context.go` (switch place) or `context.push` (open a
+/// page on top, so back returns). Never use `Navigator.push`.
+GoRouter buildRouter({required String initialLocation, required bool Function() isSetUp}) => GoRouter(
+      navigatorKey: rootNavigatorKey,
       initialLocation: initialLocation,
+      redirect: (context, state) {
+        final path = state.uri.path;
+        final open = path == AppRoutes.onboarding || path == AppRoutes.regionPicker;
+        if (!isSetUp() && !open) return AppRoutes.onboarding;
+        return null;
+      },
       routes: [
         GoRoute(
-          path: AppRoutes.selectRegion,
-          builder: (context, state) => const RegionSelectScreen(),
+          path: AppRoutes.onboarding,
+          builder: (context, state) => const OnboardingScreen(),
         ),
         GoRoute(
-          path: AppRoutes.manualRegion,
-          builder: (context, state) => const ManualRegionScreen(),
+          path: AppRoutes.regionPicker,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) =>
+              RegionPickerScreen(fromOnboarding: state.uri.queryParameters['onboarding'] == '1'),
         ),
-        GoRoute(
-          path: '/region/:regionId',
-          builder: (context, state) => RegionHomeScreen(regionId: state.pathParameters['regionId']!),
-          routes: [
-            GoRoute(
-              path: 'crop/:cropId',
-              builder: (context, state) => CropGuideScreen(
-                cropId: state.pathParameters['cropId']!,
-                regionId: state.pathParameters['regionId'],
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, shell) => AppShell(navigationShell: shell),
+          branches: [
+            StatefulShellBranch(routes: [
+              GoRoute(path: AppRoutes.home, builder: (context, state) => const HomeScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                path: AppRoutes.crops,
+                builder: (context, state) => const CropsScreen(),
+                routes: [
+                  GoRoute(path: 'soil-and-lime', builder: (context, state) => const SoilLimeScreen()),
+                  GoRoute(
+                    path: ':cropId',
+                    builder: (context, state) => CropGuideScreen(cropId: state.pathParameters['cropId']!),
+                  ),
+                ],
               ),
-            ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: AppRoutes.scan, builder: (context, state) => const ScanScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: AppRoutes.chat, builder: (context, state) => const ChatScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                path: AppRoutes.more,
+                builder: (context, state) => const MoreScreen(),
+                routes: [
+                  GoRoute(path: 'contacts', builder: (context, state) => const ContactsScreen()),
+                  GoRoute(path: 'help', builder: (context, state) => const HelpSupportScreen()),
+                  GoRoute(path: 'about', builder: (context, state) => const AboutScreen()),
+                  GoRoute(path: 'settings', builder: (context, state) => const SettingsScreen()),
+                ],
+              ),
+            ]),
           ],
-        ),
-        GoRoute(
-          path: '/crop/:cropId',
-          builder: (context, state) => CropGuideScreen(cropId: state.pathParameters['cropId']!),
-        ),
-        GoRoute(
-          path: AppRoutes.soilAndLime,
-          builder: (context, state) => const SoilLimeScreen(),
-        ),
-        GoRoute(
-          path: AppRoutes.contacts,
-          builder: (context, state) => const ContactsScreen(),
-        ),
-        GoRoute(
-          path: AppRoutes.help,
-          builder: (context, state) => const HelpSupportScreen(),
         ),
       ],
     );

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../app/theme/text_styles.dart';
+import '../../app/router.dart';
+import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/crop.dart';
 import '../../data/providers.dart';
+import 'crop_guide_screen.dart';
 
-/// "Soil and lime" page shared by all crop guides. Opened on top of a guide,
-/// so the back button returns to that guide.
+/// "Soil and lime" page shared by all crop guides.
 class SoilLimeScreen extends ConsumerWidget {
   const SoilLimeScreen({super.key});
 
@@ -19,24 +21,19 @@ class SoilLimeScreen extends ConsumerWidget {
       appBar: EasyFarmAppBar(title: l10n.soilAndLimeTitle),
       body: AsyncValueView<CropCatalog>(
         value: ref.watch(cropCatalogProvider),
-        builder: (context, catalog) => ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            for (final fact in catalog.soilAndLime.facts)
-              ListTile(
-                leading: const Icon(Icons.eco_outlined),
-                title: Text(fact.text, style: AppTextStyles.body),
-                subtitle: Text(
-                  l10n.sourceRef(catalog.sources[fact.source.file] ?? fact.source.file, fact.source.page),
-                  style: AppTextStyles.caption,
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.guidanceNote, style: AppTextStyles.caption),
-            ),
-          ],
-        ),
+        onRetry: () => ref.invalidate(cropCatalogProvider),
+        builder: (context, catalog) {
+          final children = [
+            for (final fact in catalog.soilAndLime.facts) FactCard(fact: fact, sources: catalog.sources),
+            DisclaimerBanner(onTalkToExpert: () => context.go(AppRoutes.contacts)),
+          ];
+          return ListView.separated(
+            padding: Spacing.screen,
+            itemCount: children.length,
+            separatorBuilder: (_, _) => const SizedBox(height: Spacing.md),
+            itemBuilder: (_, i) => children[i],
+          );
+        },
       ),
     );
   }

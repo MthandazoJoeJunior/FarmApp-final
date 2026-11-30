@@ -59,14 +59,20 @@ class Region {
   final List<RegionRecommendation> recommendations;
 }
 
-class ProvinceEstimate {
-  const ProvinceEstimate({required this.name, required this.regionId});
+/// A province and the natural regions found inside it.
+///
+/// A province spans several regions, so this never picks one region for the
+/// farmer: it narrows the choice. Needs agronomist review (see regions.json).
+class Province {
+  const Province({required this.name, required this.regionIds});
 
-  factory ProvinceEstimate.fromJson(Map<String, dynamic> json) =>
-      ProvinceEstimate(name: json['name'] as String, regionId: json['region_id'] as String);
+  factory Province.fromJson(Map<String, dynamic> json) => Province(
+        name: json['name'] as String,
+        regionIds: [for (final id in json['region_ids'] as List) id as String],
+      );
 
   final String name;
-  final String regionId;
+  final List<String> regionIds;
 }
 
 class RegionCatalog {
@@ -77,13 +83,13 @@ class RegionCatalog {
           for (final r in json['regions'] as List) Region.fromJson(r as Map<String, dynamic>),
         ],
         provinces: [
-          for (final p in (json['province_estimates'] as Map<String, dynamic>)['provinces'] as List)
-            ProvinceEstimate.fromJson(p as Map<String, dynamic>),
+          for (final p in (json['provinces'] as Map<String, dynamic>)['list'] as List)
+            Province.fromJson(p as Map<String, dynamic>),
         ],
       );
 
   final List<Region> regions;
-  final List<ProvinceEstimate> provinces;
+  final List<Province> provinces;
 
   Region? byId(String id) {
     for (final r in regions) {
@@ -92,17 +98,13 @@ class RegionCatalog {
     return null;
   }
 
-  Region? byCode(String code) {
-    for (final r in regions) {
-      if (r.code == code) return r;
-    }
-    return null;
-  }
-
-  Region? estimateForProvince(String province) {
+  /// The regions found in [provinceName], in catalogue order. Empty if unknown.
+  List<Region> regionsInProvince(String provinceName) {
     for (final p in provinces) {
-      if (p.name == province) return byId(p.regionId);
+      if (p.name == provinceName) {
+        return [for (final r in regions) if (p.regionIds.contains(r.id)) r];
+      }
     }
-    return null;
+    return const [];
   }
 }

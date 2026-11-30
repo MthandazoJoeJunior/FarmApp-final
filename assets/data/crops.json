@@ -652,6 +652,21 @@
             },
             "needs_agronomist_review": false
           }
+        ],
+        "planting_months": [
+          {
+            "text": "Plant from the first good rains in November (October only with irrigation or more than 50 mm of rain).",
+            "months": [
+              10,
+              11
+            ],
+            "band": "all",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 12
+            },
+            "needs_agronomist_review": false
+          }
         ]
       }
     },
@@ -967,6 +982,21 @@
           },
           {
             "text": "Rain after maturity causes sprouting in the ear and lowers grade.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_months": [
+          {
+            "text": "Plant from mid-April to the last week of May (irrigated).",
+            "months": [
+              4,
+              5
+            ],
+            "band": "all",
             "source": {
               "file": "wheat.pdf",
               "page": 3
@@ -1353,6 +1383,21 @@
             },
             "needs_agronomist_review": false
           }
+        ],
+        "planting_months": [
+          {
+            "text": "Plant from end of November to end of December.",
+            "months": [
+              11,
+              12
+            ],
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          }
         ]
       }
     },
@@ -1487,7 +1532,8 @@
         "critical_stages": [],
         "weed_free_period": [],
         "scouting_calendar": [],
-        "harvest_and_storage": []
+        "harvest_and_storage": [],
+        "planting_months": []
       }
     },
     {
@@ -1760,6 +1806,21 @@
             },
             "needs_agronomist_review": false
           }
+        ],
+        "planting_months": [
+          {
+            "text": "Plant as early as possible, before the end of November.",
+            "months": [
+              10,
+              11
+            ],
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
         ]
       }
     },
@@ -2026,7 +2087,22 @@
             "needs_agronomist_review": false
           }
         ],
-        "harvest_and_storage": []
+        "harvest_and_storage": [],
+        "planting_months": [
+          {
+            "text": "Plant from mid-November, before mid-December.",
+            "months": [
+              11,
+              12
+            ],
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ]
       }
     },
     {
@@ -2391,6 +2467,36 @@
             },
             "needs_agronomist_review": false
           }
+        ],
+        "planting_months": [
+          {
+            "text": "Highveld: grow in the cooler months of summer (January to April).",
+            "months": [
+              1,
+              2
+            ],
+            "band": "highveld",
+            "note": "Planting months inferred from the growing period.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 43
+            },
+            "needs_agronomist_review": true
+          },
+          {
+            "text": "Lowveld: plant under irrigation from mid-February.",
+            "months": [
+              2,
+              3
+            ],
+            "band": "lowveld",
+            "note": "End month inferred.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": true
+          }
         ]
       }
     },
@@ -2466,7 +2572,8 @@
         "critical_stages": [],
         "weed_free_period": [],
         "scouting_calendar": [],
-        "harvest_and_storage": []
+        "harvest_and_storage": [],
+        "planting_months": []
       }
     },
     {
@@ -2623,6 +2730,21 @@
             },
             "needs_agronomist_review": true
           }
+        ],
+        "planting_months": [
+          {
+            "text": "Cowpeas: plant from the first rains until the end of December.",
+            "months": [
+              11,
+              12
+            ],
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
         ]
       }
     },
@@ -2743,7 +2865,8 @@
         "critical_stages": [],
         "weed_free_period": [],
         "scouting_calendar": [],
-        "harvest_and_storage": []
+        "harvest_and_storage": [],
+        "planting_months": []
       }
     }
   ]

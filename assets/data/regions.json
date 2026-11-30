@@ -168,49 +168,91 @@
       ]
     }
   ],
-  "province_estimates": {
-    "notes": "Province to region estimate copied unchanged from the old app. Needs agronomist review: every province spans several natural regions.",
+  "provinces": {
+    "notes": "Every province spans several natural regions, so the app no longer guesses one region per province. It shows the regions found in the chosen province and the farmer picks the one that matches the rainfall on their farm. Lists are from the general natural-region map of Zimbabwe, not from docs/sources: an AGRITEX officer must confirm them.",
     "needs_agronomist_review": true,
-    "provinces": [
+    "list": [
       {
-        "name": "Bulawayo Province",
-        "region_id": "IV"
+        "name": "Bulawayo",
+        "region_ids": [
+          "IV"
+        ]
       },
       {
-        "name": "Harare Province",
-        "region_id": "IIA"
+        "name": "Harare",
+        "region_ids": [
+          "IIA"
+        ]
       },
       {
-        "name": "Manicaland Province",
-        "region_id": "IIB"
+        "name": "Manicaland",
+        "region_ids": [
+          "I",
+          "IIB",
+          "III",
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Mashonaland Central Province",
-        "region_id": "IIA"
+        "name": "Mashonaland Central",
+        "region_ids": [
+          "IIA",
+          "IIB",
+          "III",
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Mashonaland East Province",
-        "region_id": "IIB"
+        "name": "Mashonaland East",
+        "region_ids": [
+          "IIA",
+          "IIB",
+          "III",
+          "IV"
+        ]
       },
       {
-        "name": "Mashonaland West Province",
-        "region_id": "III"
+        "name": "Mashonaland West",
+        "region_ids": [
+          "IIA",
+          "IIB",
+          "III",
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Masvingo Province",
-        "region_id": "I"
+        "name": "Masvingo",
+        "region_ids": [
+          "III",
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Matabeleland North Province",
-        "region_id": "III"
+        "name": "Matabeleland North",
+        "region_ids": [
+          "III",
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Matabeleland South Province",
-        "region_id": "V"
+        "name": "Matabeleland South",
+        "region_ids": [
+          "IV",
+          "V"
+        ]
       },
       {
-        "name": "Midlands Province",
-        "region_id": "III"
+        "name": "Midlands",
+        "region_ids": [
+          "III",
+          "IV",
+          "V"
+        ]
       }
     ]
   }

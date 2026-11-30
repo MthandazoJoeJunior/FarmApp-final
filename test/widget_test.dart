@@ -1,92 +1,192 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
+import 'package:easy_farm/core/settings/app_settings.dart';
+import 'package:easy_farm/features/crop_guides/crop_guide_screen.dart';
+import 'package:easy_farm/features/crop_guides/crops_screen.dart';
+import 'package:easy_farm/features/home/home_screen.dart';
+import 'package:easy_farm/features/onboarding/onboarding_screen.dart';
+import 'package:easy_farm/features/region/region_picker_screen.dart';
+import 'package:easy_farm/features/support/help_support_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plant_app/app/app.dart';
-import 'package:plant_app/data/providers.dart';
-import 'package:plant_app/features/crop_guides/crop_guide_screen.dart';
-import 'package:plant_app/features/home/region_home_screen.dart';
-import 'package:plant_app/features/region/region_select_screen.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
-/// Reads the JSON data files straight from disk so loading finishes inside
-/// the fake-async test clock.
-class _DiskBundle extends CachingAssetBundle {
-  @override
-  Future<ByteData> load(String key) =>
-      SynchronousFuture(ByteData.sublistView(File(key).readAsBytesSync()));
+import 'helpers.dart';
 
-  @override
-  Future<String> loadString(String key, {bool cache = true}) =>
-      SynchronousFuture(File(key).readAsStringSync());
-}
+Finder navTab(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
-Widget _app({String initialLocation = '/'}) => ProviderScope(
-      overrides: [assetBundleProvider.overrideWithValue(_DiskBundle())],
-      child: EasyFarmApp(initialLocation: initialLocation),
-    );
-
-Future<void> _pumpUntilFound(WidgetTester tester, Finder finder) async {
-  for (var i = 0; i < 20 && finder.evaluate().isEmpty; i++) {
-    await tester.pump(const Duration(milliseconds: 50));
-  }
-  expect(finder, findsWidgets, reason: 'timed out waiting');
+Future<void> openMaizeGuide(WidgetTester tester) async {
+  await tester.tap(navTab('Crops'));
+  await settle(tester);
+  await tester.tap(find.text('Maize').first);
+  await settle(tester);
+  expect(find.byType(CropGuideScreen), findsOneWidget);
 }
 
 void main() {
-  setUp(() {
-    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+  setUp(useInMemoryPrefs);
+
+  group('first launch', () {
+    testWidgets('onboarding -> region picker -> Home, and the region is remembered', (tester) async {
+      final container = await pumpEasyFarm(tester, settings: const AppSettings());
+      expect(find.byType(OnboardingScreen), findsOneWidget);
+      expect(find.text('Easy Farm'), findsOneWidget);
+
+      await tester.tap(find.text('Skip'));
+      await settle(tester);
+      expect(find.byType(RegionPickerScreen), findsOneWidget);
+
+      // A province narrows the list; Matabeleland South only has IV and V.
+      await tester.tap(find.byKey(const Key('provinceDropdown')));
+      await settle(tester);
+      await tester.tap(find.text('Matabeleland South').last);
+      await settle(tester);
+      expect(find.text('Region 5'), findsOneWidget);
+      expect(find.text('Region 1'), findsNothing);
+
+      await tester.tap(find.text('Region 5'));
+      await settle(tester);
+      await tester.tap(find.text('Use this region'));
+      await settle(tester);
+
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(container.read(appSettingsProvider).regionId, 'V');
+      expect(container.read(appSettingsProvider).onboardingDone, isTrue);
+    });
+
+    testWidgets('returning user skips onboarding and lands on Home', (tester) async {
+      await pumpEasyFarm(tester);
+      expect(find.byType(OnboardingScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Easy Farm'), findsOneWidget);
+      expect(find.text('Region 4'), findsOneWidget);
+    });
   });
 
-  testWidgets('starts on region selection titled Easy Farm', (tester) async {
-    await tester.pumpWidget(_app());
-    await _pumpUntilFound(tester, find.text('Estimate Region '));
+  group('tabs and back button', () {
+    testWidgets('switching tabs keeps each tab\'s stack', (tester) async {
+      await pumpEasyFarm(tester);
+      await openMaizeGuide(tester);
 
-    expect(find.byType(RegionSelectScreen), findsOneWidget);
-    expect(find.text('Easy Farm'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+      await tester.tap(navTab('More'));
+      await settle(tester);
+      await tester.tap(find.text('Settings'));
+      await settle(tester);
+      expect(find.widgetWithText(AppBar, 'Settings'), findsOneWidget);
+
+      await tester.tap(navTab('Crops'));
+      await settle(tester);
+      expect(find.widgetWithText(AppBar, 'Maize guide'), findsOneWidget);
+
+      await tester.tap(navTab('More'));
+      await settle(tester);
+      expect(find.widgetWithText(AppBar, 'Settings'), findsOneWidget);
+    });
+
+    testWidgets('back from a crop guide returns to the crop grid (system back and app bar arrow)',
+        (tester) async {
+      await pumpEasyFarm(tester);
+      await openMaizeGuide(tester);
+
+      await systemBack(tester);
+      expect(find.byType(CropGuideScreen), findsNothing);
+      expect(find.byType(CropsScreen), findsOneWidget);
+
+      await tester.tap(find.text('Maize').first);
+      await settle(tester);
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+      expect(find.byType(CropsScreen), findsOneWidget);
+    });
+
+    testWidgets('back on a tab root other than Home goes to Home', (tester) async {
+      final calls = recordPlatformCalls();
+      await pumpEasyFarm(tester);
+      await tester.tap(navTab('Crops'));
+      await settle(tester);
+
+      await systemBack(tester);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(calls, isNot(contains('SystemNavigator.pop')));
+    });
+
+    testWidgets('back on Home needs two presses to exit', (tester) async {
+      final calls = recordPlatformCalls();
+      await pumpEasyFarm(tester);
+
+      await systemBack(tester);
+      expect(find.text('Press back again to exit Easy Farm'), findsOneWidget);
+      expect(calls, isNot(contains('SystemNavigator.pop')));
+
+      await systemBack(tester);
+      expect(calls, contains('SystemNavigator.pop'));
+    });
+
+    testWidgets('discard dialog appears when leaving a form with typed answers', (tester) async {
+      await pumpEasyFarm(tester);
+      await tester.tap(navTab('More'));
+      await settle(tester);
+      await tester.tap(find.text('Help & Support'));
+      await settle(tester);
+
+      await tester.enterText(find.widgetWithText(TextField, 'Your name'), 'Tendai');
+      await settle(tester);
+      await systemBack(tester);
+      expect(find.text('Discard your answers?'), findsOneWidget);
+
+      await tester.tap(find.text('Keep editing'));
+      await settle(tester);
+      expect(find.byType(HelpSupportScreen), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+      expect(find.text('Discard your answers?'), findsOneWidget);
+      await tester.tap(find.text('Discard'));
+      await settle(tester);
+      expect(find.byType(HelpSupportScreen), findsNothing);
+    });
+
+    testWidgets('empty form leaves without asking', (tester) async {
+      await pumpEasyFarm(tester);
+      await tester.tap(navTab('More'));
+      await settle(tester);
+      await tester.tap(find.text('Help & Support'));
+      await settle(tester);
+      await systemBack(tester);
+      expect(find.text('Discard your answers?'), findsNothing);
+      expect(find.byType(HelpSupportScreen), findsNothing);
+    });
+
+    testWidgets('region picker opened from Home returns to Home with the new region', (tester) async {
+      final container = await pumpEasyFarm(tester);
+      await tester.tap(find.byKey(const Key('regionChip')));
+      await settle(tester);
+      expect(find.byType(RegionPickerScreen), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('Region 2A'), 200);
+      await tester.tap(find.text('Region 2A'));
+      await settle(tester);
+      await tester.tap(find.text('Use this region'));
+      await settle(tester);
+
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.text('Region 2A'), findsOneWidget);
+      expect(container.read(appSettingsProvider).regionId, 'IIA');
+    });
   });
 
-  testWidgets('picking a province estimates the region and Next opens it', (tester) async {
-    await tester.pumpWidget(_app());
-    await _pumpUntilFound(tester, find.text('Estimate Region '));
+  group('crops', () {
+    testWidgets('crop guide has the five tabs and keeps the original text', (tester) async {
+      await pumpEasyFarm(tester);
+      await openMaizeGuide(tester);
+      for (final t in ['Planting', 'Fertilizer', 'Weeds', 'Diseases', 'Seed varieties']) {
+        expect(find.widgetWithText(Tab, t), findsOneWidget, reason: t);
+      }
+      expect(find.text('Planting Dates'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('provinceDropdown')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Bulawayo Province').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Estimate Region 4'), findsOneWidget);
-
-    await tester.tap(find.text('Next'));
-    await _pumpUntilFound(tester, find.text('Region 4'));
-    expect(find.byType(RegionHomeScreen), findsOneWidget);
-    for (final crop in ['MAIZE', 'SORGHUM', 'MILLET']) {
-      expect(find.text('$crop\n', findRichText: true), findsOneWidget, reason: crop);
-    }
-  });
-
-  testWidgets('region crop guide reads from crops.json and Back returns to the region', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(_app(initialLocation: '/region/IV/crop/maize'));
-    await _pumpUntilFound(tester, find.text('Planting Dates'));
-
-    expect(find.byType(CropGuideScreen), findsOneWidget);
-    expect(find.text('Maize'), findsOneWidget);
-    expect(find.text('Seed Types'), findsOneWidget);
-    expect(find.text('Farm calculators'), findsOneWidget);
-
-    await tester.tap(find.text('Planting Dates'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('November planting'), findsOneWidget);
-
-    await tester.scrollUntilVisible(find.text('Back'), 200);
-    await tester.tap(find.text('Back'));
-    await _pumpUntilFound(tester, find.text('Region 4'));
-    expect(find.byType(RegionHomeScreen), findsOneWidget);
+      await tester.ensureVisible(find.widgetWithText(Tab, 'Diseases'));
+      await settle(tester);
+      await tester.tap(find.widgetWithText(Tab, 'Diseases'));
+      await settle(tester);
+      expect(find.text('Grey Leaf Spot'), findsOneWidget);
+    });
   });
 }
