@@ -40,7 +40,7 @@ final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 /// Onboarding and the region picker sit above the tabs on the root navigator.
 ///
 /// Move around with `context.go` (switch place) or `context.push` (open a
-/// page on top, so back returns). Never use `Navigator.push`.
+/// page on top, so back returns). Do not bypass go_router with raw Navigator calls.
 GoRouter buildRouter({required String initialLocation, required bool Function() isSetUp}) => GoRouter(
       navigatorKey: rootNavigatorKey,
       initialLocation: initialLocation,

@@ -37,3 +37,19 @@ PROJECT CONTEXT — Easy Farm
   not the number printed on the page. File names match `docs/sources/`.
 - The PDFs in `docs/sources/` are git-ignored (third-party copyright). See `docs/sources/README.md`.
 - See `docs/AUDIT.md` for the state of the app before the upgrade.
+
+## Notes added after the redesign task (Prompt 2)
+
+- Dart package is `easy_farm` (was `plant_app`). Android/iOS ids are `com.example.easy_farm` /
+  `com.example.easyFarm` — placeholders; pick a real id before publishing.
+- Navigation: `lib/app/router.dart` (go_router `StatefulShellRoute.indexedStack`, tabs Home | Crops |
+  Scan | Chat | More). Use `context.push` to open a page on top and `context.go` to switch place.
+  Back rules live in `lib/core/widgets/navigation_guards.dart` (`BackToHomeTab`, `DoubleBackToExit`,
+  `DiscardChangesGuard`). App-bar back arrows call `maybePop` so guards run.
+- User settings (region, onboarding, theme) are in `lib/core/settings/app_settings.dart`.
+- Provinces in `regions.json` list every natural region they span; the farmer always chooses.
+- Theme: `lib/app/theme/` (Material 3, Nunito Sans bundled in `assets/fonts/`). Contrast is tested in
+  `test/app/theme_test.dart`; keep it passing when changing colours.
+- Regenerate icon/splash: `flutter test tool/generate_brand_assets_test.dart`, then
+  `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
+- Regenerate screenshots: `flutter test tool/screenshots_test.dart --update-goldens`.
