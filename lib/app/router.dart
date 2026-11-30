@@ -14,6 +14,9 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/region/region_picker_screen.dart';
 import '../features/support/contacts_screen.dart';
 import '../features/support/help_support_screen.dart';
+import '../features/farm/presentation/farm_screen.dart';
+import '../features/weather/presentation/rain_gauge_form_screen.dart';
+import '../features/weather/presentation/weather_screen.dart';
 import 'shell.dart';
 
 /// Route paths.
@@ -30,6 +33,9 @@ abstract final class AppRoutes {
   static const help = '/more/help';
   static const about = '/more/about';
   static const settings = '/more/settings';
+  static const weather = '/weather';
+  static const rainGauge = '/weather/rain-gauge';
+  static const farm = '/farm';
 
   static String crop(String cropId) => '/crops/$cropId';
 }
@@ -60,6 +66,24 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
           parentNavigatorKey: rootNavigatorKey,
           builder: (context, state) =>
               RegionPickerScreen(fromOnboarding: state.uri.queryParameters['onboarding'] == '1'),
+        ),
+        // Opened on top of the tabs from Home, a crop guide or More; back returns there.
+        GoRoute(
+          path: AppRoutes.weather,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => const WeatherScreen(),
+          routes: [
+            GoRoute(
+              path: 'rain-gauge',
+              parentNavigatorKey: rootNavigatorKey,
+              builder: (context, state) => const RainGaugeFormScreen(),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: AppRoutes.farm,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => const FarmScreen(),
         ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => AppShell(navigationShell: shell),

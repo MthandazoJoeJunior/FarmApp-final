@@ -5,6 +5,7 @@ import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/widgets/common.dart';
+import '../weather/weather_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -36,6 +37,25 @@ class SettingsScreen extends ConsumerWidget {
                     RadioListTile<ThemeMode>(value: m, title: Text(label)),
                 ],
               ),
+            ),
+          ),
+          SectionHeader(title: l10n.weatherAlertsTitle),
+          Card(
+            child: SwitchListTile(
+              key: const Key('weatherAlertsSwitch'),
+              title: Text(l10n.weatherAlertsTitle),
+              subtitle: Text(l10n.weatherAlertsBody),
+              value: ref.watch(appSettingsProvider.select((s) => s.weatherAlerts)),
+              onChanged: (on) async {
+                if (!on) return controller.setWeatherAlerts(false);
+                final messenger = ScaffoldMessenger.of(context);
+                final allowed = await ref.read(notificationServiceProvider).requestPermission();
+                if (allowed) {
+                  await controller.setWeatherAlerts(true);
+                } else {
+                  messenger.showSnackBar(SnackBar(content: Text(l10n.weatherAlertsDenied)));
+                }
+              },
             ),
           ),
           SectionHeader(title: l10n.settingsLanguage),

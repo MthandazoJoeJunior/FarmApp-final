@@ -963,6 +963,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The welcome screens will show next time you open Easy Farm.'**
   String get settingsReplayOnboardingDone;
+
+  /// No description provided for @setFarmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set farm location'**
+  String get setFarmLocation;
+
+  /// No description provided for @setFarmLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell Easy Farm where your farm is to see local rain, temperatures and advice.'**
+  String get setFarmLocationBody;
+
+  /// No description provided for @todayWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {max}° / {min}°, {rain} mm of rain'**
+  String todayWeather(String max, String min, String rain);
+
+  /// No description provided for @next3DaysRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 3 days: {rain} mm of rain'**
+  String next3DaysRain(String rain);
+
+  /// No description provided for @updatedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {when}'**
+  String updatedAgo(String when);
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 minute ago} other{{n} minutes ago}}'**
+  String minutesAgo(int n);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 hour ago} other{{n} hours ago}}'**
+  String hoursAgo(int n);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String daysAgo(int n);
+
+  /// No description provided for @weatherOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update. Showing weather from {when}.'**
+  String weatherOfflineNote(String when);
+
+  /// No description provided for @weatherUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather is not available. Check your internet connection and try again.'**
+  String get weatherUnavailable;
+
+  /// No description provided for @rainChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain forecast, next 16 days'**
+  String get rainChartTitle;
+
+  /// No description provided for @rainChartAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'mm per day'**
+  String get rainChartAxis;
+
+  /// No description provided for @temperaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperatures, next 7 days'**
+  String get temperaturesTitle;
+
+  /// No description provided for @tempRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{max}° / {min}°'**
+  String tempRange(String max, String min);
+
+  /// No description provided for @seasonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 3 months'**
+  String get seasonalTitle;
+
+  /// No description provided for @seasonalBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain over the next 3 months looks below normal for your area.'**
+  String get seasonalBelow;
+
+  /// No description provided for @seasonalNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain over the next 3 months looks close to normal for your area.'**
+  String get seasonalNear;
+
+  /// No description provided for @seasonalAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain over the next 3 months looks above normal for your area.'**
+  String get seasonalAbove;
+
+  /// No description provided for @seasonalUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3-month outlook is not available right now.'**
+  String get seasonalUnknown;
+
+  /// No description provided for @seasonalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal outlooks are rough guides, not promises.'**
+  String get seasonalNote;
+
+  /// No description provided for @adviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice for your farm'**
+  String get adviceTitle;
+
+  /// No description provided for @noAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'No weather advice right now.'**
+  String get noAdvice;
+
+  /// No description provided for @adviceWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get adviceWhy;
+
+  /// No description provided for @rainGaugeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My rain gauge'**
+  String get rainGaugeTitle;
+
+  /// No description provided for @rainGaugeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own readings replace the forecast model\'s rain for those days.'**
+  String get rainGaugeBody;
+
+  /// No description provided for @rainGaugeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get rainGaugeAdd;
+
+  /// No description provided for @rainGaugeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings yet.'**
+  String get rainGaugeEmpty;
+
+  /// No description provided for @rainGaugeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get rainGaugeDate;
+
+  /// No description provided for @rainGaugeMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain (mm)'**
+  String get rainGaugeMm;
+
+  /// No description provided for @rainGaugeSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reading'**
+  String get rainGaugeSave;
+
+  /// No description provided for @rainGaugeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reading'**
+  String get rainGaugeDelete;
+
+  /// No description provided for @rainGaugeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the rain in mm, for example 12.5'**
+  String get rainGaugeInvalid;
+
+  /// No description provided for @mmValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{mm} mm'**
+  String mmValue(String mm);
+
+  /// No description provided for @openMeteoAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data by Open-Meteo.com (CC BY 4.0)'**
+  String get openMeteoAttribution;
+
+  /// No description provided for @farmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm'**
+  String get farmTitle;
+
+  /// No description provided for @farmName.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm name'**
+  String get farmName;
+
+  /// No description provided for @farmDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm'**
+  String get farmDefaultName;
+
+  /// No description provided for @farmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get farmLocation;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationRationaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your location?'**
+  String get locationRationaleTitle;
+
+  /// No description provided for @locationRationaleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm uses your phone\'s location only to find your farm\'s weather and natural region. A rounded position (about 1 km) is sent to the weather service, Open-Meteo. Nothing else is shared.'**
+  String get locationRationaleBody;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off or not allowed. Choose your district instead.'**
+  String get locationDenied;
+
+  /// No description provided for @locationFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locationFinding;
+
+  /// No description provided for @orChooseDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Or choose your district'**
+  String get orChooseDistrict;
+
+  /// No description provided for @districtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get districtLabel;
+
+  /// No description provided for @locationNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {district}, {province}'**
+  String locationNear(String district, String province);
+
+  /// No description provided for @regionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms near {district} are usually in {region}. Your chosen region is {current}.'**
+  String regionHint(String district, String region, String current);
+
+  /// No description provided for @regionFromLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {district}: usually {region}. Check this matches the rain on your farm.'**
+  String regionFromLocation(String district, String region);
+
+  /// No description provided for @changeRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Change region'**
+  String get changeRegion;
+
+  /// No description provided for @farmIrrigated.
+  ///
+  /// In en, this message translates to:
+  /// **'I can irrigate'**
+  String get farmIrrigated;
+
+  /// No description provided for @farmSoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil'**
+  String get farmSoil;
+
+  /// No description provided for @soilSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandy'**
+  String get soilSand;
+
+  /// No description provided for @soilClay.
+  ///
+  /// In en, this message translates to:
+  /// **'Clay'**
+  String get soilClay;
+
+  /// No description provided for @farmCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops I grow'**
+  String get farmCrops;
+
+  /// No description provided for @farmCropsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a planting date to get advice for each stage, such as frost at flowering.'**
+  String get farmCropsBody;
+
+  /// No description provided for @plantedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted {date}'**
+  String plantedOn(String date);
+
+  /// No description provided for @setPlantingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add planting date'**
+  String get setPlantingDate;
+
+  /// No description provided for @saveFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save farm'**
+  String get saveFarm;
+
+  /// No description provided for @farmNeedsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location first.'**
+  String get farmNeedsLocation;
+
+  /// No description provided for @moreMyFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm'**
+  String get moreMyFarm;
+
+  /// No description provided for @plantingStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant now?'**
+  String get plantingStatusTitle;
+
+  /// No description provided for @signalPlantNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant now'**
+  String get signalPlantNow;
+
+  /// No description provided for @signalWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get signalWait;
+
+  /// No description provided for @signalLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get signalLate;
+
+  /// No description provided for @signalOutOfWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not planting time'**
+  String get signalOutOfWindow;
+
+  /// No description provided for @outOfWindowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not planting time for this crop in your area.'**
+  String get outOfWindowBody;
+
+  /// No description provided for @plantingNeedsFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your farm location to see a live Plant now / Wait signal.'**
+  String get plantingNeedsFarm;
+
+  /// No description provided for @hoeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'The app cannot measure soil moisture: dig with a hoe to check the soil is wet deep enough before planting.'**
+  String get hoeTest;
+
+  /// No description provided for @weatherAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather alerts'**
+  String get weatherAlertsTitle;
+
+  /// No description provided for @weatherAlertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At most one alert a day: when it is time to plant a crop you grow, or when a dry spell or heavy rain is coming. Checked when Easy Farm is opened.'**
+  String get weatherAlertsBody;
+
+  /// No description provided for @weatherAlertsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed on this phone.'**
+  String get weatherAlertsDenied;
 }
 
 class _AppLocalizationsDelegate

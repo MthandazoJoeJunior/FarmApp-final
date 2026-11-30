@@ -13,7 +13,7 @@ import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
 import '../crop_guides/planting_calendar.dart';
-import '../weather/weather_summary_card.dart';
+import '../weather/presentation/weather_summary_card.dart';
 
 /// Home tab: greeting, region chip, weather, what to plant now, and the
 /// single primary action "Check my crop".

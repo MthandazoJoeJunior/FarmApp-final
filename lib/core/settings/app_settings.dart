@@ -6,20 +6,30 @@ import '../storage/settings_store.dart';
 /// User settings the whole app reacts to.
 @immutable
 class AppSettings {
-  const AppSettings({this.regionId, this.onboardingDone = false, this.themeMode = ThemeMode.system});
+  const AppSettings({
+    this.regionId,
+    this.onboardingDone = false,
+    this.themeMode = ThemeMode.system,
+    this.weatherAlerts = false,
+  });
 
   /// Natural region id: I, IIA, IIB, III, IV or V. Null until chosen.
   final String? regionId;
   final bool onboardingDone;
   final ThemeMode themeMode;
 
+  /// Optional weather notifications. Off by default.
+  final bool weatherAlerts;
+
   /// Onboarding is finished only once a region has been chosen.
   bool get isSetUp => onboardingDone && regionId != null;
 
-  AppSettings copyWith({String? regionId, bool? onboardingDone, ThemeMode? themeMode}) => AppSettings(
+  AppSettings copyWith({String? regionId, bool? onboardingDone, ThemeMode? themeMode, bool? weatherAlerts}) =>
+      AppSettings(
         regionId: regionId ?? this.regionId,
         onboardingDone: onboardingDone ?? this.onboardingDone,
         themeMode: themeMode ?? this.themeMode,
+        weatherAlerts: weatherAlerts ?? this.weatherAlerts,
       );
 
   static Future<AppSettings> load(SettingsStore store) async {
@@ -28,6 +38,7 @@ class AppSettings {
         regionId: await store.selectedRegionId(),
         onboardingDone: await store.onboardingDone(),
         themeMode: await store.themeMode(),
+        weatherAlerts: await store.weatherAlerts(),
       );
     } catch (_) {
       return const AppSettings();
@@ -56,6 +67,11 @@ class AppSettingsController extends Notifier<AppSettings> {
       await _store.setSelectedRegionId(regionId);
       await _store.setOnboardingDone(true);
     });
+  }
+
+  Future<void> setWeatherAlerts(bool on) async {
+    state = state.copyWith(weatherAlerts: on);
+    await _save(() => _store.setWeatherAlerts(on));
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {

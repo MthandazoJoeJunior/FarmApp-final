@@ -1,24 +1,14 @@
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
-/// Offline storage for larger data: cached crop guides, seed catalogue, scan history.
-///
-/// Boxes hold plain JSON maps so no code generation is needed.
-/// Nothing writes to these boxes yet; later features will.
+/// Offline storage on the phone (Hive). Boxes hold JSON so no code generation is needed.
 abstract final class LocalDb {
+  /// Farms, rain gauge readings, cached weather, alert state (see JsonStore).
+  static const appDataBox = 'app_data';
   static const cropCacheBox = 'crop_cache';
   static const seedCatalogueBox = 'seed_catalogue';
   static const scanHistoryBox = 'scan_history';
 
-  static bool _initialised = false;
+  static Future<void>? _init;
 
-  static Future<void> init() async {
-    if (_initialised) return;
-    await Hive.initFlutter('easy_farm');
-    _initialised = true;
-  }
-
-  static Future<Box<Map<dynamic, dynamic>>> open(String name) async {
-    await init();
-    return Hive.openBox<Map<dynamic, dynamic>>(name);
-  }
+  static Future<void> init() => _init ??= Hive.initFlutter('easy_farm');
 }

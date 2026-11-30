@@ -504,4 +504,287 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsReplayOnboardingDone =>
       'The welcome screens will show next time you open Easy Farm.';
+
+  @override
+  String get setFarmLocation => 'Set farm location';
+
+  @override
+  String get setFarmLocationBody =>
+      'Tell Easy Farm where your farm is to see local rain, temperatures and advice.';
+
+  @override
+  String todayWeather(String max, String min, String rain) {
+    return 'Today: $max° / $min°, $rain mm of rain';
+  }
+
+  @override
+  String next3DaysRain(String rain) {
+    return 'Next 3 days: $rain mm of rain';
+  }
+
+  @override
+  String updatedAgo(String when) {
+    return 'Updated $when';
+  }
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weatherOfflineNote(String when) {
+    return 'Could not update. Showing weather from $when.';
+  }
+
+  @override
+  String get weatherUnavailable =>
+      'Weather is not available. Check your internet connection and try again.';
+
+  @override
+  String get rainChartTitle => 'Rain forecast, next 16 days';
+
+  @override
+  String get rainChartAxis => 'mm per day';
+
+  @override
+  String get temperaturesTitle => 'Temperatures, next 7 days';
+
+  @override
+  String tempRange(String max, String min) {
+    return '$max° / $min°';
+  }
+
+  @override
+  String get seasonalTitle => 'Next 3 months';
+
+  @override
+  String get seasonalBelow =>
+      'Rain over the next 3 months looks below normal for your area.';
+
+  @override
+  String get seasonalNear =>
+      'Rain over the next 3 months looks close to normal for your area.';
+
+  @override
+  String get seasonalAbove =>
+      'Rain over the next 3 months looks above normal for your area.';
+
+  @override
+  String get seasonalUnknown =>
+      'The 3-month outlook is not available right now.';
+
+  @override
+  String get seasonalNote =>
+      'Seasonal outlooks are rough guides, not promises.';
+
+  @override
+  String get adviceTitle => 'Advice for your farm';
+
+  @override
+  String get noAdvice => 'No weather advice right now.';
+
+  @override
+  String get adviceWhy => 'Why?';
+
+  @override
+  String get rainGaugeTitle => 'My rain gauge';
+
+  @override
+  String get rainGaugeBody =>
+      'Your own readings replace the forecast model\'s rain for those days.';
+
+  @override
+  String get rainGaugeAdd => 'Add reading';
+
+  @override
+  String get rainGaugeEmpty => 'No readings yet.';
+
+  @override
+  String get rainGaugeDate => 'Date';
+
+  @override
+  String get rainGaugeMm => 'Rain (mm)';
+
+  @override
+  String get rainGaugeSave => 'Save reading';
+
+  @override
+  String get rainGaugeDelete => 'Delete reading';
+
+  @override
+  String get rainGaugeInvalid => 'Enter the rain in mm, for example 12.5';
+
+  @override
+  String mmValue(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String get openMeteoAttribution =>
+      'Weather data by Open-Meteo.com (CC BY 4.0)';
+
+  @override
+  String get farmTitle => 'My farm';
+
+  @override
+  String get farmName => 'Farm name';
+
+  @override
+  String get farmDefaultName => 'My farm';
+
+  @override
+  String get farmLocation => 'Location';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationRationaleTitle => 'Use your location?';
+
+  @override
+  String get locationRationaleBody =>
+      'Easy Farm uses your phone\'s location only to find your farm\'s weather and natural region. A rounded position (about 1 km) is sent to the weather service, Open-Meteo. Nothing else is shared.';
+
+  @override
+  String get allow => 'Allow';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get locationDenied =>
+      'Location is off or not allowed. Choose your district instead.';
+
+  @override
+  String get locationFinding => 'Finding your location…';
+
+  @override
+  String get orChooseDistrict => 'Or choose your district';
+
+  @override
+  String get districtLabel => 'District';
+
+  @override
+  String locationNear(String district, String province) {
+    return 'Near $district, $province';
+  }
+
+  @override
+  String regionHint(String district, String region, String current) {
+    return 'Farms near $district are usually in $region. Your chosen region is $current.';
+  }
+
+  @override
+  String regionFromLocation(String district, String region) {
+    return 'Near $district: usually $region. Check this matches the rain on your farm.';
+  }
+
+  @override
+  String get changeRegion => 'Change region';
+
+  @override
+  String get farmIrrigated => 'I can irrigate';
+
+  @override
+  String get farmSoil => 'Soil';
+
+  @override
+  String get soilSand => 'Sandy';
+
+  @override
+  String get soilClay => 'Clay';
+
+  @override
+  String get farmCrops => 'Crops I grow';
+
+  @override
+  String get farmCropsBody =>
+      'Add a planting date to get advice for each stage, such as frost at flowering.';
+
+  @override
+  String plantedOn(String date) {
+    return 'Planted $date';
+  }
+
+  @override
+  String get setPlantingDate => 'Add planting date';
+
+  @override
+  String get saveFarm => 'Save farm';
+
+  @override
+  String get farmNeedsLocation => 'Choose a location first.';
+
+  @override
+  String get moreMyFarm => 'My farm';
+
+  @override
+  String get plantingStatusTitle => 'Plant now?';
+
+  @override
+  String get signalPlantNow => 'Plant now';
+
+  @override
+  String get signalWait => 'Wait';
+
+  @override
+  String get signalLate => 'Late';
+
+  @override
+  String get signalOutOfWindow => 'Not planting time';
+
+  @override
+  String get outOfWindowBody =>
+      'It is not planting time for this crop in your area.';
+
+  @override
+  String get plantingNeedsFarm =>
+      'Set your farm location to see a live Plant now / Wait signal.';
+
+  @override
+  String get hoeTest =>
+      'The app cannot measure soil moisture: dig with a hoe to check the soil is wet deep enough before planting.';
+
+  @override
+  String get weatherAlertsTitle => 'Weather alerts';
+
+  @override
+  String get weatherAlertsBody =>
+      'At most one alert a day: when it is time to plant a crop you grow, or when a dry spell or heavy rain is coming. Checked when Easy Farm is opened.';
+
+  @override
+  String get weatherAlertsDenied =>
+      'Notifications are not allowed on this phone.';
 }

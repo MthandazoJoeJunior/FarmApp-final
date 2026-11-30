@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Weather forecasts (Open-Meteo). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Approximate farm location for weather and natural region; asked only after an explanation. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Optional weather alerts (off by default). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="Easy Farm"
         android:name="${applicationName}"

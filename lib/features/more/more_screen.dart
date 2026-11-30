@@ -36,6 +36,7 @@ class MoreScreen extends ConsumerWidget {
           children: [
             item(Icons.place_outlined, l10n.moreMyRegion, AppRoutes.regionPicker,
                 subtitle: region == null ? l10n.moreNoRegion : l10n.regionOption(region.code)),
+            item(Icons.agriculture_outlined, l10n.moreMyFarm, AppRoutes.farm),
             const Divider(),
             item(Icons.call_outlined, l10n.contactUsTitle, AppRoutes.contacts),
             item(Icons.help_outline, l10n.helpSupportTitle, AppRoutes.help),

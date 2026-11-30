@@ -10,6 +10,7 @@ import '../../core/widgets/common.dart';
 import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
+import '../weather/presentation/planting_status_card.dart';
 import 'widgets/calculators.dart';
 
 /// Which tab an old guide section belongs to.
@@ -81,7 +82,13 @@ class CropGuideScreen extends ConsumerWidget {
                     ...crop.agronomy.harvestAndStorage,
                   ],
                   sources: crops.sources,
-                  header: _CropHeader(image: guide.image),
+                  header: Column(
+                    children: [
+                      _CropHeader(image: guide.image),
+                      const SizedBox(height: Spacing.md),
+                      PlantingStatusCard(cropId: crop.id),
+                    ],
+                  ),
                   extra: [
                     const PopulationCalculator(),
                     if (crop.id == 'maize') const MaizeYieldCalculator(),

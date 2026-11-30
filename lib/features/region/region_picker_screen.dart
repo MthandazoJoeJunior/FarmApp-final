@@ -10,6 +10,9 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/navigation_guards.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
+import '../farm/domain/district.dart';
+import '../farm/farm_providers.dart';
+import '../farm/presentation/location_prompt.dart';
 
 /// Pick a natural region. A province only narrows the list: provinces span
 /// several regions, so the farmer always makes the final choice.
@@ -43,6 +46,27 @@ class _RegionPickerScreenState extends ConsumerState<RegionPickerScreen> {
     }
   }
 
+  String? _hint;
+
+  /// Phone location (or the saved farm) -> nearest district -> its usual
+  /// region, pre-selected for the farmer to confirm.
+  Future<void> _useLocation(RegionCatalog catalog) async {
+    final l10n = AppLocalizations.of(context);
+    final districts = await ref.read(districtsProvider.future);
+    if (!mounted) return;
+    final farm = ref.read(activeFarmProvider).value;
+    final pos = farm != null ? (farm.latitude, farm.longitude) : await askForLocation(context, ref);
+    if (pos == null || !mounted) return;
+    final d = nearestDistrict(districts, pos.$1, pos.$2);
+    final region = d == null ? null : catalog.byId(d.naturalRegion);
+    if (d == null || region == null) return;
+    setState(() {
+      _province = catalog.provinces.any((p) => p.name == d.province) ? d.province : null;
+      _selected = region.id;
+      _hint = l10n.regionFromLocation(d.name, l10n.regionOption(region.code));
+    });
+  }
+
   static String rainfall(AppLocalizations l10n, Region r) {
     final min = r.rainfallMinMm, max = r.rainfallMaxMm;
     if (min != null && max != null) return l10n.rainfallRange(min, max);
@@ -69,7 +93,21 @@ class _RegionPickerScreenState extends ConsumerState<RegionPickerScreen> {
               children: [
                 Text(l10n.regionPickerIntro, style: theme.textTheme.bodyLarge),
                 const SizedBox(height: Spacing.lg),
-                DropdownButtonFormField<String?>(
+                OutlinedButton.icon(
+                  key: const Key('regionUseLocation'),
+                  onPressed: () => _useLocation(catalog),
+                  icon: const Icon(Icons.my_location),
+                  label: Text(l10n.useMyLocation),
+                ),
+                if (_hint != null) ...[
+                  const SizedBox(height: Spacing.md),
+                  InfoCard(icon: Icons.place_outlined, body: _hint),
+                ],
+                const SizedBox(height: Spacing.lg),
+                // Rebuilt when the province is set from the location.
+                KeyedSubtree(
+                  key: ValueKey(_province),
+                  child: DropdownButtonFormField<String?>(
                   key: const Key('provinceDropdown'),
                   initialValue: _province,
                   isExpanded: true,
@@ -84,6 +122,7 @@ class _RegionPickerScreenState extends ConsumerState<RegionPickerScreen> {
                     final options = value == null ? null : catalog.regionsInProvince(value);
                     if (options != null && options.length == 1) _selected = options.single.id;
                   }),
+                ),
                 ),
                 if (inProvince != null) ...[
                   const SizedBox(height: Spacing.md),
