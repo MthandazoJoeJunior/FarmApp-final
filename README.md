@@ -1,4 +1,4 @@
-EASY FARM mobile application.
+# Easy Farm
 
 it is a reccommender mobile application that recommends what crops to farm and when to farm them based on the farmer's location. 
 It is designed for Zimbabwean Farmers. It also includes information on these crops, including the planting dates, fertilizers, weed control as well as possible
