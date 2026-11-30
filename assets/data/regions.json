@@ -24,7 +24,8 @@
           "crop_id": "peas",
           "card_image": "assets/images/image_3.png"
         }
-      ]
+      ],
+      "season_end": "05-15"
     },
     {
       "id": "IIA",
@@ -57,7 +58,8 @@
           "crop_id": "soyabeans",
           "card_image": "assets/images/soyabeans.png"
         }
-      ]
+      ],
+      "season_end": "04-30"
     },
     {
       "id": "IIB",
@@ -90,7 +92,8 @@
           "crop_id": "soyabeans",
           "card_image": "assets/images/soyabeans.png"
         }
-      ]
+      ],
+      "season_end": "04-30"
     },
     {
       "id": "III",
@@ -115,7 +118,8 @@
           "crop_id": "sunflower",
           "card_image": "assets/images/sunflower.jpg"
         }
-      ]
+      ],
+      "season_end": "04-30"
     },
     {
       "id": "IV",
@@ -140,7 +144,8 @@
           "crop_id": "millet",
           "card_image": "assets/images/millet.jpg"
         }
-      ]
+      ],
+      "season_end": "04-15"
     },
     {
       "id": "V",
@@ -165,7 +170,8 @@
           "crop_id": "sorghum",
           "card_image": "assets/images/image_1.png"
         }
-      ]
+      ],
+      "season_end": "03-31"
     }
   ],
   "provinces": {
@@ -255,5 +261,7 @@
         ]
       }
     ]
-  }
+  },
+  "season_end_notes": "season_end (MM-DD) is the typical date by which a dryland summer crop must reach maturity on rain and stored soil moisture. Starting values only, not from docs/sources: an agronomist must set them. Used by the seed recommender to drop varieties that cannot mature in time.",
+  "season_end_needs_agronomist_review": true
 }

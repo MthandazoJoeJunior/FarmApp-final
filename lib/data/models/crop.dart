@@ -163,6 +163,7 @@ class Disease {
     this.treatment,
     this.prevention,
     this.source,
+    this.noTolerantVarieties = false,
   });
 
   factory Disease.fromJson(Map<String, dynamic> json) => Disease(
@@ -173,6 +174,7 @@ class Disease {
         treatment: json['treatment'] as String?,
         prevention: json['prevention'] as String?,
         source: SourceRef.maybe(json['source']),
+        noTolerantVarieties: json['no_tolerant_varieties'] as bool? ?? false,
       );
 
   final String id;
@@ -184,6 +186,9 @@ class Disease {
 
   /// Null when the entry comes only from the old app text.
   final SourceRef? source;
+
+  /// The source says no variety tolerates this disease (e.g. MCMV, maize lethal necrosis).
+  final bool noTolerantVarieties;
 }
 
 class Crop {

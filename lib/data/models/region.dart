@@ -24,6 +24,7 @@ class Region {
     required this.description,
     required this.guideKey,
     required this.recommendations,
+    this.seasonEnd,
   });
 
   factory Region.fromJson(Map<String, dynamic> json) {
@@ -36,6 +37,7 @@ class Region {
       rainfallMaxMm: rain['max'] as int?,
       description: json['description'] as String,
       guideKey: json['guide_key'] as String,
+      seasonEnd: _monthDay(json['season_end'] as String?),
       recommendations: [
         for (final r in json['recommendations'] as List)
           RegionRecommendation.fromJson(r as Map<String, dynamic>),
@@ -57,6 +59,15 @@ class Region {
   /// Which regional crop guide to show (`II` for both IIA and IIB).
   final String guideKey;
   final List<RegionRecommendation> recommendations;
+
+  /// Typical end of the dryland season (regions.json season_end). Starting value; needs review.
+  final ({int month, int day})? seasonEnd;
+
+  static ({int month, int day})? _monthDay(String? s) {
+    if (s == null) return null;
+    final p = s.split('-');
+    return (month: int.parse(p[0]), day: int.parse(p[1]));
+  }
 }
 
 /// A province and the natural regions found inside it.

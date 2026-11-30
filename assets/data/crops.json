@@ -304,6 +304,68 @@
             "file": "Maize Disease.pdf",
             "page": 8
           }
+        },
+        {
+          "id": "maize_streak_virus",
+          "name": "Maize Streak Virus (MSV)",
+          "cause": "Virus (maize streak virus) spread by insect vectors",
+          "symptoms": "Long broken yellow streaks along the veins over all leaves; poorly filled cobs.",
+          "treatment": null,
+          "prevention": "Grow Seed Co tolerant hybrids. Control insect vectors with an insecticide seed treatment (e.g. Gaucho, Cruiser) and foliar sprays (e.g. Dimethoate). Plant certified seed only.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 38
+          }
+        },
+        {
+          "id": "cob_rots",
+          "name": "Cob (ear) rots",
+          "cause": "Fungi such as Fusarium, Gibberella, Diplodia, Aspergillus and Penicillium",
+          "symptoms": "Pink, red or white mould on kernels or the whole cob, often following earworm or stalk borer damage.",
+          "treatment": null,
+          "prevention": "Grow Seed Co tolerant hybrids, control ear-feeding insects and harvest as soon as moisture allows.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 30
+          }
+        },
+        {
+          "id": "stalk_rots",
+          "name": "Stalk rots",
+          "cause": "Fungi (Fusarium, Gibberella) and bacteria",
+          "symptoms": "Discoloured, soft pith, stalk breakage and early dying after flowering.",
+          "treatment": null,
+          "prevention": "Grow Seed Co tolerant hybrids, balance fertiliser (avoid high N with low K), keep correct plant populations, control insects and harvest early to avoid lodging.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 24
+          }
+        },
+        {
+          "id": "maize_chlorotic_mottle_virus",
+          "name": "Maize Chlorotic Mottle Virus (MCMV)",
+          "cause": "Virus",
+          "symptoms": "Fine yellow streaks on the youngest leaves that merge into mottling, then dead leaves; stunted plants and poor ears.",
+          "treatment": null,
+          "prevention": "No tolerant varieties to date. Control insect vectors with seed treatment and foliar sprays; plant certified seed only.",
+          "no_tolerant_varieties": true,
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 40
+          }
+        },
+        {
+          "id": "maize_lethal_necrosis",
+          "name": "Maize Lethal Necrosis (MLND)",
+          "cause": "Double infection of MCMV with sugarcane mosaic virus or a similar virus",
+          "symptoms": "Yellow mottling from the base of young leaves, leaf edges drying to the midrib; small cobs with little or no grain.",
+          "treatment": null,
+          "prevention": "No tolerant varieties to date. Control insect vectors with seed treatment and foliar sprays; plant certified seed only.",
+          "no_tolerant_varieties": true,
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 44
+          }
         }
       ],
       "varieties": [],

@@ -1,0 +1,3321 @@
+{
+  "schema_version": 1,
+  "version": "2026.11.30",
+  "notes": "Seed variety catalogue. Values come only from the cited web pages (read on last_verified) and docs/sources PDF pages. Unknown values are null; see docs/SEED_DATA_TODO.md. Ranking in the app never uses company or brand. A newer version can be served by the Easy Farm backend (Prompt 8).",
+  "sponsorship": {
+    "any_sponsored": false,
+    "note": "Easy Farm is not sponsored by any seed company."
+  },
+  "companies": [
+    {
+      "name": "Seed Co",
+      "website": "https://www.seedcogroup.com/zw/fieldcrops/",
+      "phone": "+263 242 308881",
+      "where_to_buy_url": "https://www.seedcoonlineshop.com/zw/",
+      "agronomist_contact_url": "https://www.seedcogroup.com/zw/fieldcrops/contact-us/",
+      "sponsored": false,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/"
+    },
+    {
+      "name": "Valley Seeds",
+      "brands": [
+        "Pannar",
+        "Pioneer"
+      ],
+      "website": null,
+      "phone": null,
+      "where_to_buy_url": null,
+      "agronomist_contact_url": null,
+      "sponsored": false,
+      "source_url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap"
+    },
+    {
+      "name": "K2 Seeds",
+      "brands": [
+        "K2"
+      ],
+      "website": null,
+      "phone": null,
+      "where_to_buy_url": null,
+      "agronomist_contact_url": null,
+      "sponsored": false,
+      "source_url": "https://www.pressreader.com/zimbabwe/the-manica-post/20220422/281694028334374"
+    }
+  ],
+  "maturity_groups": {
+    "order": [
+      "ultra_early",
+      "very_early",
+      "early",
+      "medium",
+      "late"
+    ],
+    "maize_series": {
+      "300": "ultra_early",
+      "400": "very_early",
+      "500": "early",
+      "600": "medium",
+      "700": "late"
+    },
+    "maize_animals": {
+      "tsuro": {
+        "group": "ultra_early",
+        "english": "hare",
+        "emoji": "🐇"
+      },
+      "tsoko": {
+        "group": "very_early",
+        "english": "monkey",
+        "emoji": "🐒"
+      },
+      "mbizi": {
+        "group": "early",
+        "english": "zebra",
+        "emoji": "🦓"
+      },
+      "shumba": {
+        "group": "medium",
+        "english": "lion",
+        "emoji": "🦁"
+      },
+      "nzou": {
+        "group": "late",
+        "english": "elephant",
+        "emoji": "🐘"
+      }
+    },
+    "maize_animals_source": {
+      "file": "Seedco.pdf",
+      "page": 14,
+      "what": "Seed Co uses animal symbols for maturity groups (table not in PDF text; names from the brief)"
+    },
+    "maize_group_days": {
+      "ultra_early": {
+        "min": 90,
+        "max": 120,
+        "source": {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "ultra-early and very early: 90 to 120 days"
+        }
+      },
+      "very_early": {
+        "min": 90,
+        "max": 120,
+        "source": {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "ultra-early and very early: 90 to 120 days"
+        }
+      },
+      "early": {
+        "min": 120,
+        "max": 140,
+        "source": {
+          "file": "Seedco.pdf",
+          "page": 14,
+          "what": "early hybrids 120–140 days"
+        }
+      },
+      "medium": {
+        "min": 141,
+        "max": 155,
+        "source": {
+          "file": "Seedco.pdf",
+          "page": 14,
+          "what": "medium to late hybrids 141–155 days"
+        }
+      },
+      "late": {
+        "min": 141,
+        "max": 155,
+        "source": {
+          "file": "Seedco.pdf",
+          "page": 14,
+          "what": "medium to late hybrids 141–155 days"
+        }
+      }
+    }
+  },
+  "maize_population_table": {
+    "source": {
+      "file": "Seedco.pdf",
+      "page": 8,
+      "what": "plant population (plants/ha) by hybrid group and expected yield (t/ha)"
+    },
+    "columns": [
+      {
+        "id": "ultra_very_early",
+        "label": "Ultra & very early",
+        "hybrids": [
+          "SC 403",
+          "SC 417",
+          "SC 419",
+          "SC 402"
+        ],
+        "groups": [
+          "ultra_early",
+          "very_early"
+        ]
+      },
+      {
+        "id": "early_a",
+        "label": "Early",
+        "hybrids": [
+          "SC 513",
+          "SC 529"
+        ],
+        "groups": []
+      },
+      {
+        "id": "early_b",
+        "label": "Early",
+        "hybrids": [
+          "SC 533",
+          "SC 537"
+        ],
+        "groups": []
+      },
+      {
+        "id": "medium_a",
+        "label": "Medium",
+        "hybrids": [
+          "SC 637",
+          "SC 627",
+          "SC 649",
+          "SC 643"
+        ],
+        "groups": []
+      },
+      {
+        "id": "medium_b",
+        "label": "Medium",
+        "hybrids": [
+          "SC 608",
+          "SC 633"
+        ],
+        "groups": []
+      },
+      {
+        "id": "late",
+        "label": "Late",
+        "hybrids": [
+          "SC 719",
+          "SC 727"
+        ],
+        "groups": [
+          "late"
+        ]
+      }
+    ],
+    "rows": {
+      "1": [
+        36000,
+        32000,
+        32000,
+        32000,
+        36000,
+        37000
+      ],
+      "2": [
+        36000,
+        36000,
+        36000,
+        32000,
+        36000,
+        40000
+      ],
+      "3": [
+        40000,
+        36000,
+        36000,
+        36000,
+        40000,
+        48000
+      ],
+      "4": [
+        40000,
+        40000,
+        40000,
+        36000,
+        40000,
+        49000
+      ],
+      "5": [
+        44000,
+        40000,
+        40000,
+        40000,
+        44000,
+        50000
+      ],
+      "6": [
+        44000,
+        44000,
+        40000,
+        44000,
+        47000,
+        52000
+      ],
+      "7": [
+        48000,
+        44000,
+        44000,
+        48000,
+        48000,
+        52000
+      ],
+      "8": [
+        52000,
+        48000,
+        48000,
+        49000,
+        48000,
+        55000
+      ],
+      "9": [
+        56000,
+        55000,
+        52000,
+        50000,
+        50000,
+        55000
+      ],
+      "10": [
+        60000,
+        null,
+        56000,
+        55000,
+        60000,
+        null
+      ],
+      "11": [
+        null,
+        null,
+        60000,
+        55000,
+        60000,
+        null
+      ],
+      "12": [
+        null,
+        null,
+        null,
+        55000,
+        60000,
+        null
+      ]
+    },
+    "notes": "Row 12 also says \"SC419@60k\". Early and medium groups each have two columns; a hybrid not named in the table only gets a value when its group has a single column (ultra/very early, late)."
+  },
+  "varieties": [
+    {
+      "id": "maize_sc_301",
+      "crop_id": "maize",
+      "name": "SC 301",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "ultra_early",
+      "animal": "tsuro",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": 110,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": "high",
+      "climate_smart": true,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "T",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": 10,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Ultra-early: under 110 days to physiological maturity at 1,300 m. Up to 10 t/ha at 53,000 plants/ha. Recommended for low-potential, marginal rainfall areas (Regions IV and V) and for very early or late planting in high-potential areas. Excellent cob rot tolerance; hard dent white grain.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 76,
+          "what": "SC 301 product description"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": false
+    },
+    {
+      "id": "maize_sc_303",
+      "crop_id": "maize",
+      "name": "SC 303",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "ultra_early",
+      "animal": "tsuro",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_402",
+      "crop_id": "maize",
+      "name": "SC 402",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "very_early",
+      "animal": "tsoko",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_403",
+      "crop_id": "maize",
+      "name": "SC 403",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "very_early",
+      "animal": "tsoko",
+      "days_to_maturity_min": 119,
+      "days_to_maturity_max": 127,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": "high",
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "T",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": 9,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "119–127 days at 1,300 m. Up to 9 t/ha. Outstanding maize streak and mottle virus tolerance. Good short-season option for green mealies and recommended for irrigated winter maize. Up to 60,000 plants/ha.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 76,
+          "what": "SC 403 product description"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_419",
+      "crop_id": "maize",
+      "name": "SC 419",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "very_early",
+      "animal": "tsoko",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_437",
+      "crop_id": "maize",
+      "name": "SC 437",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "very_early",
+      "animal": "tsoko",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_449",
+      "crop_id": "maize",
+      "name": "SC 449",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "very_early",
+      "animal": "tsoko",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_513",
+      "crop_id": "maize",
+      "name": "SC 513",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": "mbizi",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": 137,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "T",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "T",
+        "cob_rots": "MT",
+        "stalk_rots": "MT"
+      },
+      "yield_potential_t_ha": 10,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Reaches physiological maturity in 137 days at 1,300 m. Up to 10 t/ha. Excellent grey leaf spot tolerance, moderate maize streak virus tolerance. Good for green mealies. Farmer guide recommends Regions 2, 3 and 4.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 76,
+          "what": "SC 513 product description"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": false
+    },
+    {
+      "id": "maize_sc_529",
+      "crop_id": "maize",
+      "name": "SC 529",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": "mbizi",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": 135,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "MT",
+        "stalk_rots": "MT"
+      },
+      "yield_potential_t_ha": 13,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "135 days at 1,300 m. Up to 13 t/ha. Up to 60,000 plants/ha. Suited to short rotations such as maize–wheat. Farmer guide recommends Natural Regions II, III and IV.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 77,
+          "what": "SC 529 product description"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": false
+    },
+    {
+      "id": "maize_sc_533",
+      "crop_id": "maize",
+      "name": "SC 533",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": "mbizi",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "T",
+        "maize_streak_virus": "T",
+        "northern_corn_leaf_blight": "T",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_547",
+      "crop_id": "maize",
+      "name": "SC 547",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": "mbizi",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_555",
+      "crop_id": "maize",
+      "name": "SC 555",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": "mbizi",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": [],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_608",
+      "crop_id": "maize",
+      "name": "SC 608",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "T",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "T",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Medium-maturity yellow maize hybrid; farmers' choice for livestock feed. Good heat and drought tolerance.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 85,
+          "what": "SC 608 (yellow) product description"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_627",
+      "crop_id": "maize",
+      "name": "SC 627",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "T",
+        "northern_corn_leaf_blight": "T",
+        "cob_rots": "T",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_633",
+      "crop_id": "maize",
+      "name": "SC 633",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "T",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "T",
+        "stalk_rots": "MT"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_637",
+      "crop_id": "maize",
+      "name": "SC 637",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "T",
+        "stalk_rots": "MT"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_643",
+      "crop_id": "maize",
+      "name": "SC 643",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "grey_leaf_spot": "T",
+        "maize_streak_virus": "T",
+        "northern_corn_leaf_blight": "T",
+        "cob_rots": "MT",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_649",
+      "crop_id": "maize",
+      "name": "SC 649",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_657",
+      "crop_id": "maize",
+      "name": "SC 657",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_659",
+      "crop_id": "maize",
+      "name": "SC 659",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_661",
+      "crop_id": "maize",
+      "name": "SC 661",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": "shumba",
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_719",
+      "crop_id": "maize",
+      "name": "SC 719",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "late",
+      "animal": "nzou",
+      "days_to_maturity_min": 148,
+      "days_to_maturity_max": 155,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "MT",
+        "stalk_rots": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Late maturing, 148–155 days. First choice for irrigated and high-potential environments.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 87,
+          "what": "SC 719 maturity (side column)"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_sc_727",
+      "crop_id": "maize",
+      "name": "SC 727",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "late",
+      "animal": "nzou",
+      "days_to_maturity_min": 155,
+      "days_to_maturity_max": 160,
+      "days_note": "at about 1,300 m; longer at higher, cooler sites",
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "I",
+        "IIA",
+        "IIB",
+        "III"
+      ],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": true,
+      "disease_tolerance": {
+        "grey_leaf_spot": "MT",
+        "maize_streak_virus": "MT",
+        "northern_corn_leaf_blight": "MT",
+        "cob_rots": "MT",
+        "stalk_rots": "MT"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Late maturing, 155–160 days. Highest-yielding late hybrid in Seed Co's range; dryland and irrigated.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/maize/",
+          "what": "region lists (dryland/irrigated)"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "climate-smart list"
+        },
+        {
+          "file": "Maize Disease.pdf",
+          "page": 59,
+          "what": "disease tolerance table"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 91,
+          "what": "SC 727 maturity (side column)"
+        },
+        {
+          "file": "Seedco.pdf",
+          "page": 8,
+          "what": "maturity group"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_serenade",
+      "crop_id": "soyabeans",
+      "name": "SC Serenade",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": "not_recommended",
+        "middleveld": {
+          "min": 122,
+          "max": 122
+        },
+        "highveld": {
+          "min": 128,
+          "max": 128
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "indeterminate",
+      "notes": "Listed by Seed Co Zimbabwe for dryland and irrigated land.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_safari",
+      "crop_id": "soyabeans",
+      "name": "SC Safari",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": "not_recommended",
+        "middleveld": {
+          "min": 120,
+          "max": 120
+        },
+        "highveld": {
+          "min": 125,
+          "max": 125
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "indeterminate",
+      "notes": "Listed by Seed Co Zimbabwe for dryland and irrigated land.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_status",
+      "crop_id": "soyabeans",
+      "name": "SC Status",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": {
+          "min": 119,
+          "max": 119
+        },
+        "middleveld": {
+          "min": 124,
+          "max": 124
+        },
+        "highveld": {
+          "min": 127,
+          "max": 127
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "determinate",
+      "notes": "Listed by Seed Co Zimbabwe for dryland and irrigated land. Early; fits wheat–soya rotations (Easy Farm brief — confirm on Seed Co material).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_sequel",
+      "crop_id": "soyabeans",
+      "name": "SC Sequel",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": {
+          "min": 120,
+          "max": 120
+        },
+        "middleveld": {
+          "min": 125,
+          "max": 125
+        },
+        "highveld": {
+          "min": 128,
+          "max": 128
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "determinate",
+      "notes": "Listed by Seed Co Zimbabwe for dryland and irrigated land.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/soya/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_squire",
+      "crop_id": "soyabeans",
+      "name": "SC Squire",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": "not_recommended",
+        "middleveld": {
+          "min": 122,
+          "max": 122
+        },
+        "highveld": {
+          "min": 128,
+          "max": 128
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "indeterminate",
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_saga",
+      "crop_id": "soyabeans",
+      "name": "SC Saga",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "indeterminate",
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_spike",
+      "crop_id": "soyabeans",
+      "name": "SC Spike",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": {
+          "min": 126,
+          "max": 126
+        },
+        "middleveld": {
+          "min": 130,
+          "max": 130
+        },
+        "highveld": {
+          "min": 140,
+          "max": 140
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "indeterminate",
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "days to maturity by altitude band"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_sentinel",
+      "crop_id": "soyabeans",
+      "name": "SC Sentinel",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "determinate",
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "soyabeans_sc_santa",
+      "crop_id": "soyabeans",
+      "name": "SC Santa",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 90,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "determinate",
+      "notes": null,
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 35,
+          "what": "growth habit and variety list"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 36,
+          "what": "seed rate 90–100 kg/ha"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "groundnuts_sc_nyanda",
+      "crop_id": "groundnuts",
+      "name": "SC Nyanda",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": {
+          "min": 85,
+          "max": 95
+        },
+        "middleveld": {
+          "min": 95,
+          "max": 105
+        },
+        "highveld": {
+          "min": 105,
+          "max": 115
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 100,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Short-season Valencia type, tan seed; edible nuts and peanut butter.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/groundnuts/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/groundnuts/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 41,
+          "what": "days by altitude band, type, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "groundnuts_sc_mwenje",
+      "crop_id": "groundnuts",
+      "name": "SC Mwenje",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": {
+        "lowveld": {
+          "min": 85,
+          "max": 95
+        },
+        "middleveld": {
+          "min": 95,
+          "max": 105
+        },
+        "highveld": {
+          "min": 105,
+          "max": 115
+        }
+      },
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 100,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Short-season Valencia type, tan seed; edible nuts and peanut butter.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/groundnuts/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/groundnuts/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 41,
+          "what": "days by altitude band, type, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_w9101",
+      "crop_id": "wheat",
+      "name": "SC W9101",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": null,
+      "days_to_maturity_min": 145,
+      "days_to_maturity_max": 150,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 8,
+      "yield_note": "yield potential",
+      "seed_rate_kg_ha": {
+        "min": 120,
+        "max": 140
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Good leaf rust resistance. White grain. Adapted to all wheat-growing areas (winter, irrigated).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+          "what": "Seed Co wheat brochure 2026"
+        },
+        {
+          "file": "wheat 2.pdf",
+          "page": 2,
+          "what": "yield, maturity, disease, adaptation, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_serena",
+      "crop_id": "wheat",
+      "name": "SC Serena",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": null,
+      "days_to_maturity_min": 145,
+      "days_to_maturity_max": 150,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 10.3,
+      "yield_note": "yield potential",
+      "seed_rate_kg_ha": {
+        "min": 120,
+        "max": 140
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Good leaf rust resistance. White grain. Adapted to all wheat-growing areas (winter, irrigated).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+          "what": "listed for irrigated land"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+          "what": "Seed Co wheat brochure 2026"
+        },
+        {
+          "file": "wheat 2.pdf",
+          "page": 2,
+          "what": "yield, maturity, disease, adaptation, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_select",
+      "crop_id": "wheat",
+      "name": "SC Select",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": 135,
+      "days_to_maturity_max": 140,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 10.1,
+      "yield_note": "yield potential",
+      "seed_rate_kg_ha": {
+        "min": 120,
+        "max": 140
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Good leaf rust resistance. White grain. Adapted to all wheat-growing areas (winter, irrigated).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+          "what": "listed for irrigated land"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+          "what": "Seed Co wheat brochure 2026"
+        },
+        {
+          "file": "wheat 2.pdf",
+          "page": 2,
+          "what": "yield, maturity, disease, adaptation, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_w9104",
+      "crop_id": "wheat",
+      "name": "SC W9104",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": null,
+      "days_to_maturity_min": 145,
+      "days_to_maturity_max": 150,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 10.5,
+      "yield_note": "yield potential",
+      "seed_rate_kg_ha": {
+        "min": 120,
+        "max": 140
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Good resistance to yellow and leaf rust. Red grain; consistently white flour. Adapted to all wheat-growing areas (winter, irrigated).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+          "what": "Seed Co wheat brochure 2026"
+        },
+        {
+          "file": "wheat 2.pdf",
+          "page": 2,
+          "what": "yield, maturity, disease, adaptation, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_nduna",
+      "crop_id": "wheat",
+      "name": "SC Nduna",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": 135,
+      "days_to_maturity_max": 140,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [],
+      "regions_irrigated": [
+        "I",
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 10,
+      "yield_note": "yield potential",
+      "seed_rate_kg_ha": {
+        "min": 120,
+        "max": 140
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Moderate leaf rust resistance. White grain. Adapted to all wheat-growing areas (winter, irrigated).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/wheat/",
+          "what": "listed for irrigated land"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2026/03/Seed-Co-Wheat-Brochure-2026.pdf",
+          "what": "Seed Co wheat brochure 2026"
+        },
+        {
+          "file": "wheat 2.pdf",
+          "page": 2,
+          "what": "yield, maturity, disease, adaptation, seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_sekuru",
+      "crop_id": "wheat",
+      "name": "SC Sekuru",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Listed as a current variety in the Seed Co Farmers Guide.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 46,
+          "what": "wheat variety list"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_smart",
+      "crop_id": "wheat",
+      "name": "SC Smart",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Listed as a current variety in the Seed Co Farmers Guide.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 46,
+          "what": "wheat variety list"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_stallion",
+      "crop_id": "wheat",
+      "name": "SC Stallion",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Listed as a current variety in the Seed Co Farmers Guide.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 46,
+          "what": "wheat variety list"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_sky",
+      "crop_id": "wheat",
+      "name": "SC Sky",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Listed as a current variety in the Seed Co Farmers Guide.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 46,
+          "what": "wheat variety list"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "wheat_sc_sahai",
+      "crop_id": "wheat",
+      "name": "SC Sahai",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Summer, rain-fed wheat planted in mid-summer (around January).",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 46,
+          "what": "SC Sahai summer variety"
+        },
+        {
+          "file": "wheat.pdf",
+          "page": 2,
+          "what": "SC Sahai summer variety"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "sorghum_sc_sila",
+      "crop_id": "sorghum",
+      "name": "SC Sila",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "medium",
+      "animal": null,
+      "days_to_maturity_min": 120,
+      "days_to_maturity_max": 120,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "medium",
+      "heat_tolerance": "medium",
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 6,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 5,
+        "max": 10
+      },
+      "plant_population_per_ha": 200000,
+      "growth_habit": null,
+      "notes": "Medium maturing; food, livestock feed and brewing. Tolerant to most sorghum diseases.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sorghum/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sorghum/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 32,
+          "what": "medium maturity, up to 6 t/ha, uses, population"
+        },
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "about 120 days to harvest; regions 2, 3, 4 and 5; good for heat and drought stress"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "sorghum_sc_smile",
+      "crop_id": "sorghum",
+      "name": "SC Smile",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": "high",
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 6,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 5,
+        "max": 10
+      },
+      "plant_population_per_ha": 200000,
+      "growth_habit": null,
+      "notes": "Early-maturing open-pollinated variety; brown seed with good brewing qualities; very good for heat and drought stress.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sorghum/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sorghum/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 32,
+          "what": "early, up to 6 t/ha, heat and drought"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "sorghum_macia",
+      "crop_id": "sorghum",
+      "name": "Macia",
+      "company": null,
+      "brand": null,
+      "maturity_group": "medium",
+      "animal": null,
+      "days_to_maturity_min": 115,
+      "days_to_maturity_max": 120,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": {
+        "min": 5,
+        "max": 10
+      },
+      "plant_population_per_ha": 250000,
+      "growth_habit": null,
+      "notes": "White-grained open-pollinated variety, very drought tolerant, stays green; excellent milling quality.",
+      "source_url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 32,
+          "what": "listed with SC Sila and SC Smile; population"
+        },
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "115–120 days, regions 2–5, very drought tolerant"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "sorghum_sc_xh102",
+      "crop_id": "sorghum",
+      "name": "SC XH102",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "New red sorghum variety named on Seed Co's climate-smart page.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/climate-smart-varieties/",
+          "what": "new red sorghum variety"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "sugar_beans_sc_bounty",
+      "crop_id": "sugar_beans",
+      "name": "SC Bounty",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": 85,
+      "days_to_maturity_max": 115,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": 2,
+      "yield_note": "more than 2 t/ha under good management",
+      "seed_rate_kg_ha": {
+        "min": 80,
+        "max": 100
+      },
+      "plant_population_per_ha": null,
+      "growth_habit": "bushy (about 46 cm)",
+      "notes": "Red speckles on pale cream seed; white flowers; good tolerance to important bean diseases.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sugar-beans/",
+      "sources": [
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/sugar-beans/",
+          "what": "listed for irrigated and dryland"
+        },
+        {
+          "url": "https://www.seedcogroup.com/zw/fieldcrops/wp-content/uploads/2022/05/Sugar-Bean-Production-Manual.pdf",
+          "what": "Sugar Bean Production Manual"
+        },
+        {
+          "file": "Sugar beans.pdf",
+          "page": 2,
+          "what": "variety descriptors"
+        },
+        {
+          "file": "Sugar beans.pdf",
+          "page": 8,
+          "what": "seed rate"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "sugar_beans_sc_sharp",
+      "crop_id": "sugar_beans",
+      "name": "SC Sharp",
+      "company": "Seed Co",
+      "brand": "Seed Co",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Speckled sugar bean type.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 43,
+          "what": "speckled types SC Bounty and SC Sharp"
+        },
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 44,
+          "what": "spacing table"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "peas_it18",
+      "crop_id": "peas",
+      "name": "IT18",
+      "company": null,
+      "brand": null,
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Improved cowpea cultivar for grain production; matures quickly.",
+      "source_url": "https://www.seedcogroup.com/zw/fieldcrops/farmers-hub/growers-guide/",
+      "sources": [
+        {
+          "file": "Agronomy-Manual.pdf",
+          "page": 45,
+          "what": "improved cultivar IT18"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": false,
+      "needs_review": true
+    },
+    {
+      "id": "peas_cbc2",
+      "crop_id": "peas",
+      "name": "CBC2",
+      "company": null,
+      "brand": null,
+      "maturity_group": "early",
+      "animal": null,
+      "days_to_maturity_min": 70,
+      "days_to_maturity_max": 90,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "medium",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Cowpea; upright, bushy. Tolerates drought but not waterlogging. Smooth dark reddish-brown grain.",
+      "source_url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+      "sources": [
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "70–90 days; Region 2, 3, 4 and 5; tolerates drought"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "millet_okashana",
+      "crop_id": "millet",
+      "name": "Okashana",
+      "company": null,
+      "brand": null,
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": 75,
+      "days_to_maturity_max": 120,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "IIA",
+        "IIB",
+        "III",
+        "IV",
+        "V"
+      ],
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Pearl millet; very drought tolerant; highly resistant to downy mildew, smut and ergot.",
+      "source_url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+      "sources": [
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "75–120 days; regions 2, 3, 4 and 5; very drought tolerant"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_pan53",
+      "crop_id": "maize",
+      "name": "PAN53",
+      "company": "Valley Seeds",
+      "brand": "Pannar",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": 115,
+      "days_to_maturity_max": 120,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {
+        "maize_streak_virus": "T",
+        "grey_leaf_spot": "T",
+        "northern_corn_leaf_blight": "T"
+      },
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Drought-tolerant hybrid; white semi-flint; tolerant of acid soils; good husk cover.",
+      "source_url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+      "sources": [
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "DT hybrid, 115–120 days, good resistance to MSV, GLS, common rust, northern blight"
+        },
+        {
+          "url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+          "what": "Valley Seeds continues to produce PAN53"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_pan7m_81",
+      "crop_id": "maize",
+      "name": "PAN7M-81",
+      "company": "Valley Seeds",
+      "brand": "Pannar",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+      "sources": [
+        {
+          "url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+          "what": "named as a hybrid Valley Seeds continues to produce"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_p3506w",
+      "crop_id": "maize",
+      "name": "P3506W",
+      "company": "Valley Seeds",
+      "brand": "Pioneer",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+      "sources": [
+        {
+          "url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+          "what": "named as a hybrid Valley Seeds continues to produce"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_phb30g19",
+      "crop_id": "maize",
+      "name": "PHB30G19",
+      "company": "Valley Seeds",
+      "brand": "Pioneer",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": null,
+      "days_to_maturity_max": null,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": null,
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": null,
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": null,
+      "source_url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+      "sources": [
+        {
+          "url": "https://www.newsday.co.zw/news/article/200051275/the-global-dna-behind-the-local-harvest-valley-seeds-five-year-strategic-leap",
+          "what": "named as a hybrid Valley Seeds continues to produce"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    },
+    {
+      "id": "maize_pgs_65",
+      "crop_id": "maize",
+      "name": "PGS 65",
+      "company": "K2 Seeds",
+      "brand": "K2",
+      "maturity_group": null,
+      "animal": null,
+      "days_to_maturity_min": 120,
+      "days_to_maturity_max": 120,
+      "days_note": null,
+      "maturity_by_band": null,
+      "regions_dryland": [
+        "IIA",
+        "IIB",
+        "III",
+        "IV"
+      ],
+      "regions_irrigated": null,
+      "min_rain_mm": null,
+      "max_rain_mm": null,
+      "drought_tolerance": "high",
+      "heat_tolerance": null,
+      "climate_smart": false,
+      "disease_tolerance": {},
+      "yield_potential_t_ha": null,
+      "yield_note": null,
+      "seed_rate_kg_ha": null,
+      "plant_population_per_ha": null,
+      "growth_habit": null,
+      "notes": "Drought-tolerant semi-flint white hybrid; strong stay-green; good disease resistance including grey leaf spot and maize streak virus. The company has claimed up to 15 t/ha (Manica Post, 2022), not independently confirmed.",
+      "source_url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+      "sources": [
+        {
+          "url": "https://repository.cimmyt.org/server/api/core/bitstreams/cb9456a8-07e1-404e-81eb-dd77da1ced22/content",
+          "what": "DT hybrid, 120 days, regions 2, 3 and 4"
+        },
+        {
+          "url": "https://www.pressreader.com/zimbabwe/the-manica-post/20220422/281694028334374",
+          "what": "company yield claim"
+        }
+      ],
+      "last_verified": "2026-11-30",
+      "active": true,
+      "needs_review": true
+    }
+  ]
+}
