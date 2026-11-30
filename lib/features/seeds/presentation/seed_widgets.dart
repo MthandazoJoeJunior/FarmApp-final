@@ -62,7 +62,7 @@ String maturityWithAnimal(AppLocalizations l10n, SeedVariety v, SeedCatalog cata
 
 /// Small facts as chips: maturity, days, yield, drought, disease tolerance.
 class VarietyChips extends StatelessWidget {
-  const VarietyChips({super.key, required this.variety, required this.catalog, this.days, this.band, this.crops});
+  const VarietyChips({super.key, required this.variety, required this.catalog, this.days, this.band, this.crops, this.maxDiseaseChips});
 
   final SeedVariety variety;
   final SeedCatalog catalog;
@@ -70,10 +70,17 @@ class VarietyChips extends StatelessWidget {
   final AltitudeBand? band;
   final CropCatalog? crops;
 
+  /// Cards show only a few disease chips (tolerant first); the detail page shows all.
+  final int? maxDiseaseChips;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final v = variety;
+    final diseases = v.diseaseTolerance.entries.toList()
+      ..sort((a, b) => a.value.index.compareTo(b.value.index));
+    final shown = maxDiseaseChips == null ? diseases : diseases.take(maxDiseaseChips!).toList();
+    final hidden = diseases.length - shown.length;
     Widget chip(String text) => Chip(label: Text(text), visualDensity: VisualDensity.compact);
     final maturity = maturityWithAnimal(l10n, v, catalog);
     return Wrap(
@@ -91,13 +98,14 @@ class VarietyChips extends StatelessWidget {
         else if (v.droughtTolerance == StressTolerance.medium)
           StatusChip(status: CropStatus.watch, label: l10n.seedDroughtMedium),
         if (v.climateSmart) chip(l10n.seedClimateSmart),
-        for (final e in v.diseaseTolerance.entries)
+        for (final e in shown)
           StatusChip(
             status: e.value == DiseaseLevel.tolerant ? CropStatus.good : CropStatus.watch,
             label: e.value == DiseaseLevel.tolerant
                 ? l10n.seedDiseaseT(diseaseName(crops, v.cropId, e.key))
                 : l10n.seedDiseaseMT(diseaseName(crops, v.cropId, e.key)),
           ),
+        if (hidden > 0) chip('+$hidden'),
       ],
     );
   }
@@ -146,7 +154,7 @@ class VarietyCard extends StatelessWidget {
           ],
           if (showChips) ...[
             const SizedBox(height: Spacing.sm),
-            VarietyChips(variety: v, catalog: catalog, days: pick.days, band: band, crops: crops),
+            VarietyChips(variety: v, catalog: catalog, days: pick.days, band: band, crops: crops, maxDiseaseChips: 2),
           ],
         ],
       ),

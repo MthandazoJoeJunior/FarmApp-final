@@ -73,6 +73,18 @@ void main() {
       await tester.tap(find.text('Maize').first);
       await settle(tester);
       await shot('crop_guide_maize');
+      final seedTab = find.widgetWithText(Tab, 'Seed varieties');
+      await tester.ensureVisible(seedTab);
+      await tester.tap(seedTab);
+      await settle(tester);
+      await shot('seed_varieties_maize');
+      await tester.tap(find
+          .byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('variety_'))
+          .first);
+      await settle(tester);
+      await shot('variety_detail');
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
       await tester.tap(tab('More'));
       await settle(tester);
       await shot('more');
