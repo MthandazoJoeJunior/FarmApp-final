@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class GroundNutsRegion2 extends StatefulWidget {
   static const String id = 'GroundNutsRegion2';
-  const GroundNutsRegion2({Key key}) : super(key: key);
+  const GroundNutsRegion2({Key? key}) : super(key: key);
   @override
   _GroundNutsRegion2State createState() => _GroundNutsRegion2State();
 }
@@ -43,7 +43,7 @@ class _GroundNutsRegion2State extends State<GroundNutsRegion2> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -242,7 +242,7 @@ Early maturing groundnuts have a bunch growth habit, while medium and late matur
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

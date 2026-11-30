@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 class Contacts extends StatefulWidget {
   static const String id = 'contacts';
-  const Contacts({Key key}) : super(key: key);
+  const Contacts({Key? key}) : super(key: key);
 
   @override
   State<Contacts> createState() => _ContactsState();
@@ -43,8 +43,9 @@ class _ContactsState extends State<Contacts> {
 }
 _sendingMails() async {
   const url = 'mailto:nicolafaith0@gmail.com';
-  if (await canLaunch(url)) {
-    await launch(url);
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
@@ -52,8 +53,9 @@ _sendingMails() async {
 
 _launchCaller() async {
   const url = "tel:+263 777 916 312";
-  if (await canLaunch(url)) {
-    await launch(url);
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
@@ -61,8 +63,9 @@ _launchCaller() async {
 
 _launchCallerSeedco() async {
   const url = "tel:+263 242 308881";
-  if (await canLaunch(url)) {
-    await launch(url);
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
@@ -70,8 +73,9 @@ _launchCallerSeedco() async {
 
 _launchCallerFC() async {
   const url = "tel:+263 292 882871";
-  if (await canLaunch(url)) {
-    await launch(url);
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
@@ -79,15 +83,16 @@ _launchCallerFC() async {
 
 _launchCallerAMA() async {
   const url = "tel:+263 242 308 662";
-  if (await canLaunch(url)) {
-    await launch(url);
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
 }
 
   class ContactDetails extends StatefulWidget {
-  const ContactDetails({Key key}) : super(key: key);
+  const ContactDetails({Key? key}) : super(key: key);
 
   @override
   State<ContactDetails> createState() => _ContactDetailsState();

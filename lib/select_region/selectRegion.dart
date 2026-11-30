@@ -12,7 +12,7 @@ import 'package:plant_app/navigation_screens/contacts.dart';
 import 'package:plant_app/navigation_screens/help_support.dart';
 
 class FormPage extends StatefulWidget {
-  FormPage({Key key, this.title}) : super(key: key);
+  FormPage({Key? key, this.title = FormPage._title}) : super(key: key);
   static const String id = 'regionSelection';
   static const String _title = 'Easy Farm';
   final String title;
@@ -88,26 +88,24 @@ class _FormPageState extends State<FormPage> {
                     children: _buildForm(context),
                     onChanged: (value) {
                       // ignore: avoid_print
-                      region_value = value.toString().substring(
-                          value.toString().length - 9,
-                          value.toString().length - 1);
+                      region_value = value["region"]?.toString() ?? "";
                       // region_value = value.toString();
                       print(region_value);
                     },
                   ),
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(primary: Colors.green),
+                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                     child: const Text('Next'),
                     onPressed: () => {
                       if (region_value == "Region 1")
                         {
                           _home_screen(context),
                         }
-                      else if (region_value == "egion 2A")
+                      else if (region_value == "Region 2A")
                         {
                           _region2(context),
                         }
-                      else if (region_value == "egion 2B")
+                      else if (region_value == "Region 2B")
                         {
                           _region2(context),
                         }
@@ -123,7 +121,7 @@ class _FormPageState extends State<FormPage> {
                         {
                           _region5(context),
                         }
-                      else if (region_value == "y Region")
+                      else if (region_value == "My Region")
                         {
                           print("nothing"),
                         }
@@ -157,18 +155,14 @@ class _FormPageState extends State<FormPage> {
                 ),
                 ListTile(
                   title: const Text('Home'),
-                  leading: IconButton(
-                    icon: Icon(Icons.home),
-                  ),
+                  leading: Icon(Icons.home),
                   onTap: () {
                     Navigator.pop(context);
                   },
                 ),
                 ListTile(
                   title: const Text('Contact Us'),
-                  leading: IconButton(
-                    icon: Icon(Icons.contact_phone),
-                  ),
+                  leading: Icon(Icons.contact_phone),
                   onTap: () {
                     _contacts(context);
                     // Navigator.pop(context);
@@ -176,9 +170,7 @@ class _FormPageState extends State<FormPage> {
                 ),
                 ListTile(
                   title: const Text('Help & Support'),
-                  leading: IconButton(
-                    icon: Icon(Icons.contact_support),
-                  ),
+                  leading: Icon(Icons.contact_support),
                   onTap: () {
                     _help_support(context);
                   },
@@ -198,9 +190,9 @@ List<Widget> _buildForm(BuildContext context) {
         padding: EdgeInsets.all(12.0),
       ),
       children: [
-        FastDropdown(
-          id: 'province',
-          label: 'Select Your Province',
+        FastDropdown<String>(
+          name: 'province',
+          labelText: 'Select Your Province',
           items: const [
             'My Province',
             'Bulawayo Province',
@@ -216,9 +208,9 @@ List<Widget> _buildForm(BuildContext context) {
           ],
           initialValue: 'My Province',
         ),
-        FastDropdown(
-          id: 'region',
-          label: 'Select Your Region',
+        FastDropdown<String>(
+          name: 'region',
+          labelText: 'Select Your Region',
           items: const [
             'My Region',
             'Region 1',

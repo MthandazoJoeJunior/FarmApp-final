@@ -11,7 +11,7 @@ import 'package:plant_app/screens/region4/region4.dart';
 import 'package:plant_app/screens/region5/region5.dart';
 
 class SelectYourRegion extends StatefulWidget {
-  const SelectYourRegion({Key key}) : super(key: key);
+  const SelectYourRegion({Key? key}) : super(key: key);
   static const String id = 'selectYourRegion';
 
   @override
@@ -104,7 +104,7 @@ class _SelectYourRegionState extends State<SelectYourRegion> {
                         value: selectedValue,
                         icon: const Icon(Icons.arrow_downward),
                         style: const TextStyle(color: Colors.black),
-                        onChanged: (String newValue) {
+                        onChanged: (String? newValue) {
                           //change the region you are in
                           switch (newValue) {
                             case "Bulawayo Province":
@@ -142,7 +142,7 @@ class _SelectYourRegionState extends State<SelectYourRegion> {
                           }
 
                           setState(() {
-                            selectedValue = newValue;
+                            selectedValue = newValue ?? selectedValue;
                             currentRegion = currentRegion;
                           });
                         },
@@ -169,7 +169,7 @@ class _SelectYourRegionState extends State<SelectYourRegion> {
                   SizedBox(height: 30),
                   Center(
                     child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(primary: Colors.green),
+                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                         child: const Text('Next'),
                         onPressed: () {
                           switch (currentRegion) {
@@ -224,18 +224,14 @@ class _SelectYourRegionState extends State<SelectYourRegion> {
               ),
               ListTile(
                 title: const Text('Home'),
-                leading: IconButton(
-                  icon: Icon(Icons.home),
-                ),
+                leading: Icon(Icons.home),
                 onTap: () {
                   Navigator.pop(context);
                 },
               ),
               ListTile(
                 title: const Text('Contact Us'),
-                leading: IconButton(
-                  icon: Icon(Icons.contact_phone),
-                ),
+                leading: Icon(Icons.contact_phone),
                 onTap: () {
                   _contacts(context);
                   // Navigator.pop(context);
@@ -243,9 +239,7 @@ class _SelectYourRegionState extends State<SelectYourRegion> {
               ),
               ListTile(
                 title: const Text('Help & Support'),
-                leading: IconButton(
-                  icon: Icon(Icons.contact_support),
-                ),
+                leading: Icon(Icons.contact_support),
                 onTap: () {
                   _help_support(context);
                 },

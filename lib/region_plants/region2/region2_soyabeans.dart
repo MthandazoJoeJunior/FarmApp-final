@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class SoyaBeansRegion2 extends StatefulWidget {
   static const String id = 'SoyaBeansRegion2';
-  const SoyaBeansRegion2({Key key}) : super(key: key);
+  const SoyaBeansRegion2({Key? key}) : super(key: key);
   @override
   _SoyaBeansRegion2State createState() => _SoyaBeansRegion2State();
 }
@@ -43,7 +43,7 @@ class _SoyaBeansRegion2State extends State<SoyaBeansRegion2> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -247,7 +247,7 @@ The crop is also sensitive to soil acidity.
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

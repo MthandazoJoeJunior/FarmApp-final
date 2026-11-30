@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class MaizeRegion4 extends StatefulWidget {
   static const String id = 'MaizeRegion4';
-  const MaizeRegion4({Key key}) : super(key: key);
+  const MaizeRegion4({Key? key}) : super(key: key);
   @override
   _MaizeRegion4State createState() => _MaizeRegion4State();
 }
@@ -43,7 +43,7 @@ class _MaizeRegion4State extends State<MaizeRegion4> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -278,7 +278,7 @@ You can contact your regional farmer ( umlimisi / mudhumeni ) for assistance. ''
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

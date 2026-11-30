@@ -29,7 +29,7 @@ class Body extends StatelessWidget {
           SizedBox(height: kDefaultPadding),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () =>{
                 _selectRegion(context)

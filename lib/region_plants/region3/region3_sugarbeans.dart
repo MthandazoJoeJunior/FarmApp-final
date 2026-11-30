@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class SugarBeansRegion3 extends StatefulWidget {
   static const String id = 'SugarBeansRegion3';
-  const SugarBeansRegion3({Key key}) : super(key: key);
+  const SugarBeansRegion3({Key? key}) : super(key: key);
   @override
   _SugarBeansRegion3State createState() => _SugarBeansRegion3State();
 }
@@ -42,7 +42,7 @@ class _SugarBeansRegion3State extends State<SugarBeansRegion3> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -226,7 +226,7 @@ Management:
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

@@ -41,3 +41,9 @@ app.*.map.json
 
 # Exceptions to above rules.
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
+
+# Generated iOS ephemeral files
+ios/Flutter/ephemeral/
+
+# Seed Co reference PDFs: third-party copyright, kept locally only (see docs/sources/README.md)
+docs/sources/*.pdf

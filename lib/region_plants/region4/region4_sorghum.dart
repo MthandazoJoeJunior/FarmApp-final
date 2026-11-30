@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class SorghumRegion4 extends StatefulWidget {
   static const String id = 'sorghumscreen_region4';
-  const SorghumRegion4({Key key}) : super(key: key);
+  const SorghumRegion4({Key? key}) : super(key: key);
   @override
   _SorghumScreenState createState() => _SorghumScreenState();
 }
@@ -42,7 +42,7 @@ class _SorghumScreenState extends State<SorghumRegion4> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -249,7 +249,7 @@ Harvest early to minimise bird damage.''',
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

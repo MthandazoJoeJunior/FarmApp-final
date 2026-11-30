@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class MaizeScreen extends StatefulWidget {
   static const String id = 'maizescreen';
-  const MaizeScreen({Key key}) : super(key: key);
+  const MaizeScreen({Key? key}) : super(key: key);
   @override
   _MaizeScreenState createState() => _MaizeScreenState();
 }
@@ -34,7 +34,7 @@ class MaizeScreen extends StatefulWidget {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -223,7 +223,7 @@ Management and Control:
         ),
         Center(
           child: ElevatedButton(
-            style: ElevatedButton.styleFrom(primary: Colors.green),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
             child: const Text('Back'),
             onPressed: () =>{
               _selectRegion(context)

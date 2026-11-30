@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class MilletScreen extends StatefulWidget {
   static const String id = 'milletscreen';
-  const MilletScreen({Key key}) : super(key: key);
+  const MilletScreen({Key? key}) : super(key: key);
   @override
   _MilletScreenState createState() => _MilletScreenState();
 }
@@ -34,7 +34,7 @@ class _MilletScreenState extends State<MilletScreen> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -188,7 +188,7 @@ class _PlantDetailsState extends State<PlantDetails> {
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () =>{
                 _selectRegion(context)

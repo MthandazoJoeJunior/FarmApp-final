@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class WheatRegion2 extends StatefulWidget {
   static const String id = 'WheatRegion2';
-  const WheatRegion2({Key key}) : super(key: key);
+  const WheatRegion2({Key? key}) : super(key: key);
   @override
   _WheatRegion2State createState() => _WheatRegion2State();
 }
@@ -42,7 +42,7 @@ class _WheatRegion2State extends State<WheatRegion2> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -255,7 +255,7 @@ Plan ahead: evaluate available water resources in order to calculate wheat area 
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

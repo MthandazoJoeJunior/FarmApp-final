@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 class HelpSupport extends StatefulWidget {
   static const String id = 'helpsupport';
-  const HelpSupport({Key key}) : super(key: key);
+  const HelpSupport({Key? key}) : super(key: key);
 
   @override
   State<HelpSupport> createState() => _HelpSupportState();
@@ -44,16 +44,17 @@ class _HelpSupportState extends State<HelpSupport> {
 }
 
 _sendingMails() async {
-  const url = 'mailto:nicolafaith0.com';
-  if (await canLaunch(url)) {
-    await launch(url);
+  const url = 'mailto:nicolafaith0@gmail.com';
+  final uri = Uri.parse(url.replaceAll(" ", ""));
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
   } else {
     throw 'Could not launch $url';
   }
 }
 
 class HelpSupportDetails extends StatefulWidget {
-  const HelpSupportDetails({Key key}) : super(key: key);
+  const HelpSupportDetails({Key? key}) : super(key: key);
 
   @override
   State<HelpSupportDetails> createState() => _HelpSupportDetailsState();
@@ -224,7 +225,7 @@ Talk of FARMING MADE EASY!''',
             ),
             Center(
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(primary: Colors.green),
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                 child: const Text('Submit'),
                 onPressed: () =>{
                   _sendingMails()

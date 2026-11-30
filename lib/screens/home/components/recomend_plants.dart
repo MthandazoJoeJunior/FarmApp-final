@@ -10,7 +10,7 @@ import '../../../constants.dart';
 class RecomendsPlants extends StatelessWidget {
   static const String id = 'RecR1';
   const RecomendsPlants({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -60,14 +60,14 @@ class RecomendsPlants extends StatelessWidget {
 
 class RecomendPlantCard extends StatelessWidget {
   const RecomendPlantCard({
-    Key key,
-    this.image,
-    this.title,
+    Key? key,
+    required this.image,
+    required this.title,
     this.press,
   }) : super(key: key);
 
   final String image, title;
-  final Function press;
+  final VoidCallback? press;
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +107,7 @@ class RecomendPlantCard extends StatelessWidget {
                       children: [
                         TextSpan(
                             text: "$title\n".toUpperCase(),
-                            style: Theme.of(context).textTheme.button),
+                            style: Theme.of(context).textTheme.labelLarge),
                       ],
                     ),
                   ),

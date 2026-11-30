@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class SunflowerScreen extends StatefulWidget {
   static const String id = 'sunflowerscreen';
-  const SunflowerScreen({Key key}) : super(key: key);
+  const SunflowerScreen({Key? key}) : super(key: key);
   @override
   _SunflowerScreenState createState() => _SunflowerScreenState();
 }
@@ -33,7 +33,7 @@ class _SunflowerScreenState extends State<SunflowerScreen> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();

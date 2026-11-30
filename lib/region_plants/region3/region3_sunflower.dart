@@ -3,7 +3,7 @@ import 'package:plant_app/screens/region3/region3.dart';
 
 class SunFlowerRegion3 extends StatefulWidget {
   static const String id = 'SunFlowerRegion3';
-  const SunFlowerRegion3({Key key}) : super(key: key);
+  const SunFlowerRegion3({Key? key}) : super(key: key);
   @override
   _SunFlowerRegion3State createState() => _SunFlowerRegion3State();
 }
@@ -42,7 +42,7 @@ class _SunFlowerRegion3State extends State<SunFlowerRegion3> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -203,7 +203,7 @@ The oil seed crop sunflower is sensitive to frost.
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),

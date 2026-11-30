@@ -4,7 +4,7 @@ import 'package:plant_app/select_region/selectRegion.dart';
 
 class MilletRegion4 extends StatefulWidget {
   static const String id = 'millet4';
-  const MilletRegion4({Key key}) : super(key: key);
+  const MilletRegion4({Key? key}) : super(key: key);
   @override
   _MilletScreenState createState() => _MilletScreenState();
 }
@@ -43,7 +43,7 @@ class _MilletScreenState extends State<MilletRegion4> {
 }
 
 class PlantDetails extends StatefulWidget {
-  const PlantDetails({Key key}) : super(key: key);
+  const PlantDetails({Key? key}) : super(key: key);
 
   @override
   State<PlantDetails> createState() => _PlantDetailsState();
@@ -234,7 +234,7 @@ There are 2 types of millet:
           ),
           Center(
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: Colors.green),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               child: const Text('Back'),
               onPressed: () => {_selectRegion(context)},
             ),
