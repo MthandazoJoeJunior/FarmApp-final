@@ -1,0 +1,100 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Easy Farm",
+  "@appTitle": {"description": "App name. Must stay \"Easy Farm\" in every language."},
+
+  "next": "Next",
+  "back": "Back",
+  "submit": "Submit",
+  "yes": "Yes",
+  "no": "No",
+
+  "exitDialogTitle": "Are you sure?",
+  "exitDialogBody": "Do you want to exit Easy Farm",
+
+  "drawerHome": "Home",
+  "drawerContactUs": "Contact Us",
+  "drawerHelpSupport": "Help & Support",
+
+  "myProvince": "My Province",
+  "myRegion": "My Region",
+  "selectYourProvince": "Select Your Province",
+  "selectYourRegion": "Select Your Region",
+  "regionOption": "Region {code}",
+  "@regionOption": {"placeholders": {"code": {"type": "String", "example": "2A"}}},
+  "estimateRegion": "Estimate Region {code}",
+  "@estimateRegion": {
+    "description": "Shown under the province picker. code is empty until a province is chosen.",
+    "placeholders": {"code": {"type": "String", "example": "2A"}}
+  },
+
+  "recommended": "Recommended",
+  "searchHint": "Search",
+
+  "contactUsTitle": "Contact Us",
+  "callUs": "Call Us",
+  "emailUs": "Email Us",
+  "callSeedCo": "Call SeedCo",
+  "callFarmAndCity": "Call Farm and City",
+  "callAma": "Call AMA",
+  "couldNotOpen": "Could not open {target}",
+  "@couldNotOpen": {"placeholders": {"target": {"type": "String"}}},
+
+  "helpSupportTitle": "Help & Support",
+  "faqTitle": "Frequently Asked Questions",
+  "faqSubtitle": "Do you have any questions for Easy Farm? Use the answers below.",
+  "faq1Question": "Where can I get the appropriate fertilizers, seeds and agrochemicals?",
+  "faq1Answer": "There are a number of shops that sell fertilizers, seeds and agrochemicals in Zimbabwe. Amongst them are:\nSeedco\nFarm and City\nVeterinary\n\nYou can contact your regional farmer for more assistance.",
+  "faq2Question": "Who do I contact when I want to sell my produce?",
+  "faq2Answer": "After harvesting your crops, you can sell your produce to the Grain Marketing Board.\nYou can contact them on the following numbers:\n+263 24 2701870-95,\n+263 24 2701898\n\nAlternatively you can contact your regional farmer for assistance.",
+  "faq3Question": "Is the Easy Farm app right for me?",
+  "faq3Answer": "The Easy Farm app is a MUST for all the youth in farming and farmers wishing to improve the quality of their produce and increase productivity.\n\nTalk of FARMING MADE EASY!",
+  "cantFindAnswer": "Couldn't get your answer?",
+  "submitQueryBelow": "Submit your query below.",
+  "enterYourName": "Enter Your Name",
+  "enterYourContact": "Enter Your Contact",
+  "enterYourQuery": "Enter Your Query",
+  "queryEmailSubject": "Easy Farm query",
+  "queryEmailBody": "Name: {name}\nContact: {contact}\n\n{query}",
+  "@queryEmailBody": {"placeholders": {"name": {"type": "String"}, "contact": {"type": "String"}, "query": {"type": "String"}}},
+
+  "loadError": "Could not load farm information. Please restart Easy Farm.",
+  "sourceRef": "Source: {file}, page {page}",
+  "@sourceRef": {"placeholders": {"file": {"type": "String"}, "page": {"type": "int"}}},
+  "guidanceNote": "This is guidance, not a guarantee. For advice on your farm, talk to your AGRITEX extension officer or a seed company agronomist.",
+
+  "soilAndLimeTitle": "Soil and lime",
+  "soilAndLimeOpen": "Soil and lime: why pH matters",
+
+  "calculatorsTitle": "Farm calculators",
+  "calcEnterNumbers": "Enter numbers to see the answer.",
+
+  "calcPopulationTitle": "Plant population",
+  "calcRowSpacingCm": "Row spacing (cm)",
+  "calcStationSpacingCm": "Spacing between plant stations (cm)",
+  "calcPlantsPerStation": "Plants per station",
+  "calcPopulationResult": "{plants} plants per hectare",
+  "@calcPopulationResult": {"placeholders": {"plants": {"type": "String"}}},
+
+  "calcFertilizerTitle": "Fertiliser converter",
+  "calcKgPerHa": "kg per hectare",
+  "calcFertilizerResult": "{bags} bags (50 kg) per hectare\n{kgAcre} kg per acre",
+  "@calcFertilizerResult": {"placeholders": {"bags": {"type": "String"}, "kgAcre": {"type": "String"}}},
+
+  "calcKnapsackTitle": "Knapsack mix",
+  "calcSprayVolume": "Spray volume (litres per hectare)",
+  "calcTankSize": "Knapsack size (litres)",
+  "calcLabelRate": "Label rate per hectare (mL or g)",
+  "calcLabelRateNote": "Use the rate printed on the product label. Easy Farm never suggests a rate.",
+  "calcKnapsackResult": "{tanks} knapsacks per hectare\n{product} mL or g of product per knapsack",
+  "@calcKnapsackResult": {"placeholders": {"tanks": {"type": "String"}, "product": {"type": "String"}}},
+
+  "calcYieldTitle": "Maize yield forecast",
+  "calcYieldHelp": "Reap the cobs from 20 m² (22 m of row at 90 cm, or 26.6 m at 75 cm). Shell, weigh and measure moisture. Do 3–4 samples far apart.",
+  "calcYieldSample": "Sample {n}: grain from 20 m² (kg)",
+  "@calcYieldSample": {"placeholders": {"n": {"type": "int"}}},
+  "calcMoisture": "Grain moisture (%)",
+  "calcYieldResult": "About {tonnes} tonnes per hectare at 12.5% moisture",
+  "@calcYieldResult": {"placeholders": {"tonnes": {"type": "String"}}}
+}

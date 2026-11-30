@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "regions": [
+    {
+      "id": "I",
+      "code": "1",
+      "label": "Region 1",
+      "rainfall_mm": {
+        "min": 1000,
+        "max": null
+      },
+      "description": "High rainfall: more than 1000 mm a year.",
+      "guide_key": "I",
+      "recommendations": [
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "potatoes",
+          "card_image": "assets/images/image_2.png"
+        },
+        {
+          "crop_id": "peas",
+          "card_image": "assets/images/image_3.png"
+        }
+      ]
+    },
+    {
+      "id": "IIA",
+      "code": "2A",
+      "label": "Region 2",
+      "rainfall_mm": {
+        "min": 750,
+        "max": 1000
+      },
+      "description": "Good rainfall: 750–1000 mm a year (sub-region IIA).",
+      "guide_key": "II",
+      "recommendations": [
+        {
+          "crop_id": "wheat",
+          "card_image": "assets/images/wheat.jpg"
+        },
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "groundnuts",
+          "card_image": "assets/images/groundnuts.jpg"
+        },
+        {
+          "crop_id": "sorghum",
+          "card_image": "assets/images/sorghum.jpg"
+        },
+        {
+          "crop_id": "soyabeans",
+          "card_image": "assets/images/soyabeans.png"
+        }
+      ]
+    },
+    {
+      "id": "IIB",
+      "code": "2B",
+      "label": "Region 2",
+      "rainfall_mm": {
+        "min": 750,
+        "max": 1000
+      },
+      "description": "Good rainfall: 750–1000 mm a year (sub-region IIB).",
+      "guide_key": "II",
+      "recommendations": [
+        {
+          "crop_id": "wheat",
+          "card_image": "assets/images/wheat.jpg"
+        },
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "groundnuts",
+          "card_image": "assets/images/groundnuts.jpg"
+        },
+        {
+          "crop_id": "sorghum",
+          "card_image": "assets/images/sorghum.jpg"
+        },
+        {
+          "crop_id": "soyabeans",
+          "card_image": "assets/images/soyabeans.png"
+        }
+      ]
+    },
+    {
+      "id": "III",
+      "code": "3",
+      "label": "Region 3",
+      "rainfall_mm": {
+        "min": 650,
+        "max": 800
+      },
+      "description": "Moderate rainfall: 650–800 mm a year, with mid-season dry spells.",
+      "guide_key": "III",
+      "recommendations": [
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "groundnuts",
+          "card_image": "assets/images/groundnuts.jpg"
+        },
+        {
+          "crop_id": "sunflower",
+          "card_image": "assets/images/sunflower.jpg"
+        }
+      ]
+    },
+    {
+      "id": "IV",
+      "code": "4",
+      "label": "Region 4",
+      "rainfall_mm": {
+        "min": 450,
+        "max": 650
+      },
+      "description": "Low rainfall: 450–650 mm a year, with frequent droughts.",
+      "guide_key": "IV",
+      "recommendations": [
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "sorghum",
+          "card_image": "assets/images/sorghum.jpg"
+        },
+        {
+          "crop_id": "millet",
+          "card_image": "assets/images/millet.jpg"
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "code": "5",
+      "label": "Region 5",
+      "rainfall_mm": {
+        "min": null,
+        "max": 450
+      },
+      "description": "Very low rainfall: less than 450 mm a year.",
+      "guide_key": "V",
+      "recommendations": [
+        {
+          "crop_id": "maize",
+          "card_image": "assets/images/image_1.png"
+        },
+        {
+          "crop_id": "millet",
+          "card_image": "assets/images/millet.jpg"
+        },
+        {
+          "crop_id": "sorghum",
+          "card_image": "assets/images/image_1.png"
+        }
+      ]
+    }
+  ],
+  "province_estimates": {
+    "notes": "Province to region estimate copied unchanged from the old app. Needs agronomist review: every province spans several natural regions.",
+    "needs_agronomist_review": true,
+    "provinces": [
+      {
+        "name": "Bulawayo Province",
+        "region_id": "IV"
+      },
+      {
+        "name": "Harare Province",
+        "region_id": "IIA"
+      },
+      {
+        "name": "Manicaland Province",
+        "region_id": "IIB"
+      },
+      {
+        "name": "Mashonaland Central Province",
+        "region_id": "IIA"
+      },
+      {
+        "name": "Mashonaland East Province",
+        "region_id": "IIB"
+      },
+      {
+        "name": "Mashonaland West Province",
+        "region_id": "III"
+      },
+      {
+        "name": "Masvingo Province",
+        "region_id": "I"
+      },
+      {
+        "name": "Matabeleland North Province",
+        "region_id": "III"
+      },
+      {
+        "name": "Matabeleland South Province",
+        "region_id": "V"
+      },
+      {
+        "name": "Midlands Province",
+        "region_id": "III"
+      }
+    ]
+  }
+}

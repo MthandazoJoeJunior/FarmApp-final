@@ -1,0 +1,2750 @@
+{
+  "schema_version": 1,
+  "notes": "Legacy guide text was moved verbatim from the old Dart widgets (see legacy_file). Agronomy facts cite docs/sources/<file> and the PDF page index. An empty list means the sources do not cover that field yet.",
+  "sources": {
+    "Agronomy-Manual.pdf": "Seed Co Farmers Guide – Grain Crops",
+    "Seedco.pdf": "Seed Co Maize Growers Guide",
+    "Maize Disease.pdf": "Maize Diseases and Nutrient Deficiencies – A Farmer's Guide",
+    "Sugar beans.pdf": "Sugar Bean Agronomy Manual",
+    "wheat.pdf": "Seed Co Wheat Growers Guide",
+    "wheat 2.pdf": "Seed Co wheat variety brochure"
+  },
+  "soil_and_lime": {
+    "title": "Soil and lime",
+    "facts": [
+      {
+        "text": "Acid soil wastes fertiliser. At pH 4.5 a crop takes up only about 30% of nitrogen, 23% of phosphorus and 33% of potassium, compared with 100% at pH 6.5.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 7
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Test your soil every 3–4 years. The best time to sample is the week after harvesting a summer crop.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 7
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Apply lime 3–6 months before planting. Lime applied at planting still helps, but works more slowly.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 9
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Rough guide to raise pH by 0.1 unit: sandy soils 100 kg/ha, sandy loams 120 kg/ha, clays 200 kg/ha of lime. Example: a sandy soil needs about 1 tonne/ha to go from pH 4.5 to 5.5.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 9
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Maintenance lime: about 1.8 kg of lime for every 1 kg of nitrogen applied, if no soil test is done.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 9
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Use dolomitic lime on magnesium-deficient soils and calcitic lime on calcium-deficient soils. Do not lime blindly – follow the soil test.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 9
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Gypsum supplies calcium and sulphur and improves soil structure, but it does not change soil pH.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 9
+        },
+        "needs_agronomist_review": false
+      },
+      {
+        "text": "Legumes such as soyabeans need pH 5.2–6 for their Rhizobium bacteria to fix nitrogen.",
+        "source": {
+          "file": "Agronomy-Manual.pdf",
+          "page": 10
+        },
+        "needs_agronomist_review": false
+      }
+    ]
+  },
+  "crops": [
+    {
+      "id": "maize",
+      "name": "Maize",
+      "image": "assets/maize.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Maize",
+        "image": "assets/maize.jpg",
+        "legacy_file": "lib/plant _screens/maize_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Highest yields are obtained with October plantings, but these can usually only be sustained with irrigation\nNovember planting with the onset of the first rains is the safest under dry land conditions.\nPlanting in December will produce low yields, and is very risky, because the crop may suffer from drought stress at the end of the season"
+          },
+          {
+            "title": "Fertilization",
+            "body": "The fertiliser requirements of maize depends on the soil fertility and yield target. Infertile soils require more fertiliser, as does a higher yield target.\nThe two most important nutrients for maize are nitrogen and phosphorous.\nThe first consideration for fertilising maize is manure.\nYou may be guided by your regional farmer on the type of inorganic fertilizer to use."
+          },
+          {
+            "title": "Weed Control",
+            "body": "The crop must have a good head start ahead of weeds.\nThe crop must be weed free for the first 10 weeks of the crop cycle after crop emergence.\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+          },
+          {
+            "title": "Disease Control",
+            "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "I": {
+          "title": "Maize",
+          "image": "assets/maize.jpg",
+          "legacy_file": "lib/region_plants/region1/region1_maize.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "October plantings - Highest yields when sustained with irrigation\n\nNovember planting - onset of the first rains, safe under dry land conditions.\n\nDecember planting - low yields, and very risky, crop may suffer from drought stress."
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC 727,\nSC 719,\nSC 649,\nSC 637,\nSC 627,\nSC 643,\n\nFor late planting use:\nSC 513,\nSC 529.\n\nFor more information visit: https://www.seedcogroup.com/zw/farmer-s-hub/maize/region-1"
+            },
+            {
+              "title": "Fertilization",
+              "body": "For region 1 apply -\n\nBasal fertilizer (e.g. 7:14:7)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\nYield potential of maize: 8 to > 12 t/ha  - use (300 to 600kg/ha)\n\nTop dressing fertilizer (high N) e.g ammonium nitrate (34.5% N)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\nYield potential of maize: 8 to > 12 t/ha  - use (250 to 500kg/ha)\n\nFollow this link to see video of application - https://youtu.be/WkbPCUo60EQ"
+            },
+            {
+              "title": "Weed Control",
+              "body": "The crop must have a good head start ahead of weeds.\nThe crop must be WEED FREE for the FIRST 10 WEEKS after crop emergence.\n\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+            },
+            {
+              "title": "General tips",
+              "body": "To increase yield make sure you plant the seed sustainable for your region.\nYou can contact your regional farmer ( umlimisi / mudhumeni ) for assistance."
+            }
+          ]
+        },
+        "II": {
+          "title": "Maize",
+          "image": "assets/maize.jpg",
+          "legacy_file": "lib/region_plants/region2/region2_maize.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "October plantings - Highest yields when sustained with irrigation\n\nNovember planting - onset of the first rains, safe under dry land conditions.\n\nDecember planting - low yields, and very risky, crop may suffer from drought stress."
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC 727,\nSC 719,\nSC 649,\nSC 637,\nSC 627,\nSC 643,\nSC 513,\nSC 529,\n\nFor more information visit: https://www.seedcogroup.com/zw/farmer-s-hub/maize/region-2a"
+            },
+            {
+              "title": "Fertilization",
+              "body": "For region 2A and 2B apply -\n\nBasal fertilizer (e.g. 7:14:7) :\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\nYield potential of maize: 8 to > 12 t/ha  - use (300 to 600kg/ha)\n\nTop dressing fertilizer (high N) e.g ammonium nitrate (34.5% N) :\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\nYield potential of maize: 8 to > 12 t/ha  - use (250 to 500kg/ha)\n\nFollow this link to see video of application - https://youtu.be/WkbPCUo60EQ"
+            },
+            {
+              "title": "Weed Control",
+              "body": "The crop must have a good head start ahead of weeds.\nThe crop must be WEED FREE for the FIRST 10 WEEKS after crop emergence.\n\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+            },
+            {
+              "title": "General tips",
+              "body": "To increase yield make sure you plant the seed sustainable for your region.\nYou can contact your regional farmer ( umlimisi / mudhumeni ) for assistance."
+            }
+          ]
+        },
+        "III": {
+          "title": "Maize",
+          "image": "assets/maize.jpg",
+          "legacy_file": "lib/region_plants/region3/region3_maize.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "October plantings - Highest yields when sustained with irrigation\n\nNovember planting - onset of the first rains, safe under dry land conditions.\n\nDecember planting - low yields, and very risky, crop may suffer from drought stress."
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC 727,\nSC 719,\nSC 649,\nSC 627,\nSC 643,\nSC 513,\nSC 529,\nSC 403,\nSC 301\n\nFor more information visit: https://www.seedcogroup.com/zw/farmer-s-hub/maize/region-3"
+            },
+            {
+              "title": "Fertilization",
+              "body": "For region 3 apply -\n\nBasal fertilizer (e.g. 7:14:7) :\nYield potential of maize:  < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\n\nTop dressing fertilizer (high N) e.g ammonium nitrate (34.5% N) :\nYield potential of maize: < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\n\nFollow this link to see video of application - https://youtu.be/WkbPCUo60EQ"
+            },
+            {
+              "title": "Weed Control",
+              "body": "The crop must have a good head start ahead of weeds.\nThe crop must be WEED FREE for the FIRST 10 WEEKS after crop emergence.\n\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+            },
+            {
+              "title": "General tips",
+              "body": "To increase yield make sure you plant the seed sustainable for your region.\nYou can contact your regional farmer ( umlimisi / mudhumeni ) for assistance."
+            }
+          ]
+        },
+        "IV": {
+          "title": "Maize",
+          "image": "assets/maize.jpg",
+          "legacy_file": "lib/region_plants/region4/region4_maize.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "October plantings - Highest yields when sustained with irrigation\n\nNovember planting - onset of the first rains, safe under dry land conditions.\n\nDecember planting - low yields, and very risky, crop may suffer from drought stress."
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC 513,\nSC 533,\nSC403,\nSC 419 (coming soon),\nSC 301\n\nFor more information visit: https://www.seedcogroup.com/zw/farmer-s-hub/maize/region-4"
+            },
+            {
+              "title": "Fertilization",
+              "body": "For region 4 apply -\n\nBasal fertilizer (e.g. 7:14:7) :\nYield potential of maize:  < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\n\nTop dressing fertilizer (high N) e.g ammonium nitrate (34.5% N) :\nYield potential of maize: < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\nYield potential of maize: 5 to 8 t/ha  - use (250 to 350kg/ha)\n\nFollow this link to see video of application - https://youtu.be/WkbPCUo60EQ"
+            },
+            {
+              "title": "Weed Control",
+              "body": "The crop must have a good head start ahead of weeds.\nThe crop must be WEED FREE for the FIRST 10 WEEKS after crop emergence.\n\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+            },
+            {
+              "title": "General tips",
+              "body": "To increase yield make sure you plant the seed sustainable for your region.\nYou can contact your regional farmer ( umlimisi / mudhumeni ) for assistance."
+            }
+          ]
+        },
+        "V": {
+          "title": "Maize",
+          "image": "assets/maize.jpg",
+          "legacy_file": "lib/region_plants/region5/region5_maize.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "October plantings - Highest yields when sustained with irrigation\n\nNovember planting - onset of the first rains, safe under dry land conditions.\n\nDecember planting - low yields, and very risky, crop may suffer from drought stress."
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC 513,\nSC 533,\nSC403,\nSC 419 (coming soon),\nSC 301\n\nFor more information visit: https://www.seedcogroup.com/zw/farmer-s-hub/maize/region-5"
+            },
+            {
+              "title": "Fertilization",
+              "body": "For region 5 apply -\n\nBasal fertilizer (e.g. 7:14:7) :\nYield potential of maize:  < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\n\nTop dressing fertilizer (high N) e.g ammonium nitrate (34.5% N) :\nYield potential of maize: < 3 t/ha  - use (0 to 150kg/ha)\nYield potential of maize: 3 to 5 t/ha  - use (100 to 250kg/ha)\n\nFollow this link to see video of application - https://youtu.be/WkbPCUo60EQ"
+            },
+            {
+              "title": "Weed Control",
+              "body": "The crop must have a good head start ahead of weeds.\nThe crop must be WEED FREE for the FIRST 10 WEEKS after crop emergence.\n\nIf you fail to control weeds in maize in the first 5 weeks of the crop cycle, then 50% of the yields will be lost."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Grey Leaf Spot.\nCauses:\nFungus- Cercospora zea-maydis\nSymptoms:\nLesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins\nManagement:\n-Clean ploughing with crop rotation will reduce disease severity\n-Apply foliar fungicide sprays e.g Tilt, Amistar, Bravo, Duett and Score\n\n2. Phaesosphaeria Leaf Spot.\nCauses:\nFungus- Phaeosphaeria maydis and Phoma sorghina\nSymptoms:\ni. Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to\nherbicide damage\nii. Lesions can coalesce and blight the entire leaf, black fungi fruiting bodies develop within lesions\nManagement and Control:\n- Destroy infected crop residues to reduce disease inoculum\n- Apply foliar fungicide sprays e.g Abacus, Amistar, Bravo, Duett and Score\n\n3. Northern Corn Leaf Blight (NCL/Ht)\nCauses:\nFungus- Helminthosporium turcicum (Syn. Exserohilum turcicum)\nSymptoms:\n1. Long, elliptical, grayish-green or tan lesions ranging from 2.5 to 15cm in length develop first on the lower leaves\n2. Severe infection causes premature death and gray appearance that resembles frost or drought injury\nManagement and Control:\n- Clean ploughing, crop rotation, or both may reduce early season inoculum levels."
+            },
+            {
+              "title": "General tips",
+              "body": "To increase yield make sure you plant the seed sustainable for your region.\nYou can contact your regional farmer ( umlimisi / mudhumeni ) for assistance."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "grey_leaf_spot",
+          "name": "Grey Leaf Spot",
+          "cause": "Fungus – Cercospora zea-maydis",
+          "symptoms": "Lesions are pale brown or grey to tan, long, narrow and rectangular, being characteristically restricted by veins.",
+          "treatment": "Apply foliar fungicide sprays e.g. Tilt, Amistar, Bravo, Duett and Score.",
+          "prevention": "Clean ploughing with crop rotation will reduce disease severity. Grow Seed Co tolerant hybrids.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 4
+          }
+        },
+        {
+          "id": "phaeosphaeria_leaf_spot",
+          "name": "Phaeosphaeria Leaf Spot",
+          "cause": "Fungus – Phaeosphaeria maydis and Phoma sorghina",
+          "symptoms": "Circular or oval necrotic lesions, bleached, and dried with dark brown margins, similar to herbicide damage. Lesions can coalesce and blight the entire leaf; black fungal fruiting bodies develop within lesions.",
+          "treatment": "Apply foliar fungicide sprays e.g. Abacus, Amistar, Bravo, Duett and Score.",
+          "prevention": "Destroy infected crop residues to reduce disease inoculum. Grow Seed Co tolerant hybrids.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 6
+          }
+        },
+        {
+          "id": "northern_corn_leaf_blight",
+          "name": "Northern Corn Leaf Blight (NCLB/Ht)",
+          "cause": "Fungus – Helminthosporium turcicum (syn. Exserohilum turcicum)",
+          "symptoms": "Long, elliptical, greyish-green or tan lesions 2.5–15 cm long, first on the lower leaves. Severe infection causes premature death and a grey look like frost or drought injury.",
+          "treatment": "Foliar fungicide (e.g. Abacus, Amistar, Bravo, Duett, Score) when lesions are on 1/3 of leaves before pollination.",
+          "prevention": "Clean ploughing, crop rotation, or both may reduce early season inoculum levels. Grow Seed Co tolerant hybrids.",
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 8
+          }
+        }
+      ],
+      "varieties": [],
+      "agronomy": {
+        "soil_ph_range": [],
+        "water_need_mm": [
+          {
+            "text": "Grows best where total seasonal rainfall is more than 500 mm.",
+            "min": 500,
+            "unit": "mm",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 2
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_window": [
+          {
+            "text": "October planting gives the highest yields but usually needs irrigation to establish the crop (or more than 50 mm of early rain, or vlei land).",
+            "band": "all",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 12
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "November planting with the first rains is the safest under dryland conditions.",
+            "band": "all",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 12
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "December planting gives low yields and is very risky: drought at the end of the season, more stalk borer, maize streak virus and leaf blight.",
+            "band": "all",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 12
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Every day of delay costs about one 50 kg bag per hectare.",
+            "band": "all",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 13
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_rain_rule": [
+          {
+            "text": "Do not plant in October unless more than 50 mm of rain fell within 3 days and the soil is wet down to 45 cm on clays or 60 cm on sands.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 16
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "In November, plant when the soil is wet down to 30 cm on clay or 50 cm on sand. If more than 25 mm fell, plant as much as you can in two days, then wait for more rain.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 16
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "If no planting rain has fallen by the second week of November, dry plant 5–6 cm deep.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 16
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "spacing_cm": [
+          {
+            "text": "Hand planting, low-rainfall areas (e.g. Regions 4 and 5): 90 x 30 cm, 1 plant per station (37,000 plants/ha).",
+            "condition": "Regions IV–V",
+            "note": "The table key on PDF page 10 marks which spacings suit low and high rainfall areas.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 9
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Hand planting examples: 90 x 50 cm with 2 plants per station gives 44,400 plants/ha; 75 x 25 cm with 1 plant gives 53,333 plants/ha.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 9
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "seed_rate_kg_ha": [
+          {
+            "text": "About 25 kg/ha, depending on seed size (10 kg plants about 1 acre).",
+            "min": 25,
+            "max": 25,
+            "unit": "kg/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 9
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [
+          {
+            "text": "Dryland, drought-prone areas: about 37,000–40,000 plants/ha.",
+            "min": 37000,
+            "max": 40000,
+            "condition": "dryland / Regions IV–V",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 7
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Never below 36,000 plants/ha. Recommended range is 36,000–60,000 depending on yield potential and hybrid.",
+            "min": 36000,
+            "max": 60000,
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 6
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "Yield target under 3 t/ha: 0–150 kg/ha basal (e.g. 7:14:7).",
+            "min": 0,
+            "max": 150,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "timing": "Before or at planting, cupped into the hole or banded below and beside the seed.",
+            "condition": "yield < 3 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 3–5 t/ha: 100–250 kg/ha basal.",
+            "min": 100,
+            "max": 250,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "timing": "Before or at planting.",
+            "condition": "yield 3–5 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 5–8 t/ha: 250–350 kg/ha basal.",
+            "min": 250,
+            "max": 350,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "timing": "Before or at planting.",
+            "condition": "yield 5–8 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 8–12+ t/ha: 300–600 kg/ha basal.",
+            "min": 300,
+            "max": 600,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "timing": "Before or at planting.",
+            "condition": "yield 8–12+ t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "Yield target under 3 t/ha: 50–150 kg/ha ammonium nitrate (34.5% N).",
+            "min": 50,
+            "max": 150,
+            "unit": "kg/ha",
+            "product": "Ammonium nitrate (34.5% N)",
+            "condition": "yield < 3 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 3–5 t/ha: 100–250 kg/ha.",
+            "min": 100,
+            "max": 250,
+            "unit": "kg/ha",
+            "product": "Ammonium nitrate (34.5% N)",
+            "condition": "yield 3–5 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 5–8 t/ha: 250–350 kg/ha.",
+            "min": 250,
+            "max": 350,
+            "unit": "kg/ha",
+            "product": "Ammonium nitrate (34.5% N)",
+            "condition": "yield 5–8 t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield target 8–12+ t/ha: 250–500 kg/ha.",
+            "min": 250,
+            "max": 500,
+            "unit": "kg/ha",
+            "product": "Ammonium nitrate (34.5% N)",
+            "condition": "yield 8–12+ t/ha",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Top-dress with ammonium nitrate or urea when the maize is 4–6 weeks old. On sandy soils split it: half at 4 weeks and half at 7 weeks after emergence.",
+            "timing": "4–6 weeks after emergence; on sands 4 and 7 weeks",
+            "note": "PDF page 4 says 3.5–6 weeks after crop emergence.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 17
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Drought in the four weeks around flowering (tasselling and silking) causes serious yield loss. Use pot-holing, mulching or tied ridges in dry areas.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 2
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Temperatures above 38 °C damage pollen and cut yield. Below 10 °C growth slows.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 2
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Keep the crop weed free for the first 10 weeks after emergence. Weeds left for the first 5 weeks can cost 50% of the yield.",
+            "week_from": 0,
+            "week_to": 10,
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 18
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Fall armyworm: start checking 2–3 weeks after planting. Look for \"window pane\" damage, bullet-shot holes and sawdust-like droppings (frass) in the funnel.",
+            "week_from": 2,
+            "week_to": 3,
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 17
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Stalk borer: check 4–6 weeks after planting for many small holes in the new leaves in the funnel.",
+            "week_from": 4,
+            "week_to": 6,
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 17
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "From flowering: control late weeds with a hoe or herbicide.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 18
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": [
+          {
+            "text": "Harvest and dry when grain moisture is 20% or less.",
+            "max": 20,
+            "unit": "% moisture",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 14
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Store maize grain at 12.5% moisture or less.",
+            "max": 12.5,
+            "unit": "% moisture",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 14
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Harvest early to cut field losses, shell cobs as soon as possible against weevils, store in a cool dry room safe from rodents and use a grain protectant.",
+            "source": {
+              "file": "Seedco.pdf",
+              "page": 18
+            },
+            "needs_agronomist_review": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "image": "assets/wheat.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Wheat",
+        "image": "assets/wheat.jpg",
+        "legacy_file": "lib/plant _screens/wheat_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "II": {
+          "title": "Wheat",
+          "image": "assets/wheat.jpg",
+          "legacy_file": "lib/region_plants/region2/region2_wheat.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "The optimum time for planting winter wheat is between mid-April and the last week of May"
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC Nduna (White seeded)*,\nSC Sekuru (Red seeded),\nSC Smart (Red seeded),\nSC Stallion (red seeded),\nSky (Red seeded),\nSelect (White seeded)*,\nSerena (White seeded).\n\n*these are the reccomended as they are disease resistant."
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal Application\nwheat requires a basal application of 300 to 500 kg/ha of a compound fertiliser (such as 7-14-7).\n\nTop Dressing.\nApply a top dressing of 350 to 500 kg of Urea or Ammonium Nitrate per ha.\n\nFor a for information consult your head regional farmer."
+            },
+            {
+              "title": "Weed Control",
+              "body": "Banvel and MCPA combination covers a wide spectrum of broad leaf weeds and is recommended.\n\n\nFarmers are advised to use some wheat specific post-emergence herbicide which should be\napplied after a light irrigation which follows the hardening period (2 WACE-Weeks After Crop\nEmergence).\n\nIt is important for farmers to read labels whenever they are applying herbicides."
+            },
+            {
+              "title": "Disease Control",
+              "body": "Diseases such as Leaf rust, Stem rust, Powdery mildew, Fusarium head blight and Take-all may cause yield reduction.\nFarmers must seek professional advice on how to control these diseases.\n\nConsult Agrochemical companies for more information on chemicals."
+            },
+            {
+              "title": "General tips",
+              "body": "Plan ahead: evaluate available water resources in order to calculate wheat area based on proposed gross application."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "wheat_rusts_mildew",
+          "name": "Leaf rust, stem rust, powdery mildew, fusarium head blight, take-all",
+          "cause": "Fungal diseases",
+          "symptoms": null,
+          "treatment": "Seek professional advice; two preventive fungicide sprays are recommended in disease-prone areas.",
+          "prevention": "Grow resistant varieties such as SC Select.",
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          }
+        }
+      ],
+      "varieties": [
+        {
+          "text": "SC Select (135–140 days, up to 10.1 t/ha), SC Serena and SC W9101 (145–150 days); all with good leaf rust resistance.",
+          "source": {
+            "file": "wheat 2.pdf",
+            "page": 2
+          },
+          "needs_agronomist_review": false
+        },
+        {
+          "text": "SC Nduna, SC Sekuru, SC Smart, SC Stallion, Sky, Select, Serena. SC Sahai is a summer variety planted around January.",
+          "source": {
+            "file": "wheat.pdf",
+            "page": 2
+          },
+          "needs_agronomist_review": false
+        }
+      ],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "pH 5.5–6.5 (calcium chloride scale), well-drained soil.",
+            "min": 5.5,
+            "max": 6.5,
+            "source": {
+              "file": "wheat.pdf",
+              "page": 2
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "water_need_mm": [
+          {
+            "text": "450–600 mm per ha (4.5–6 megalitres) of irrigation in winter.",
+            "min": 450,
+            "max": 600,
+            "unit": "mm",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_window": [
+          {
+            "text": "Mid-April to the last week of May.",
+            "band": "all",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Highveld (>1200 m): the first two weeks of May give the best yields.",
+            "band": "highveld",
+            "note": "PDF page 2 uses >1200 m for highveld and 900–1250 m for middleveld.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Lowveld (<900 m): plant even earlier than mid-April.",
+            "band": "lowveld",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Yield drops by about 50 kg/ha for every day planting is delayed after May.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_rain_rule": [
+          {
+            "text": "Irrigated crop: bring the soil to field capacity down to the full rooting depth (about 1.2 m) at planting, then a light irrigation 4–5 days after sowing to break the crust.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "spacing_cm": [],
+        "seed_rate_kg_ha": [
+          {
+            "text": "110–125 kg/ha drilled; 125–135 kg/ha broadcast.",
+            "min": 110,
+            "max": 135,
+            "unit": "kg/ha",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [
+          {
+            "text": "220–250 plants per square metre (2.2–2.5 million per hectare).",
+            "min": 2200000,
+            "max": 2500000,
+            "source": {
+              "file": "wheat.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "300–500 kg/ha of a compound such as 7:14:7, disced in after primary tillage.",
+            "min": 300,
+            "max": 500,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 5
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "350–500 kg/ha urea or ammonium nitrate. Heavy soils: once, 14–21 days after emergence. Sands: two equal splits at 14 and 35 days. Apply after the hardening period.",
+            "min": 350,
+            "max": 500,
+            "unit": "kg/ha",
+            "product": "Urea or ammonium nitrate",
+            "timing": "Heavy soils 14–21 days; sands 14 and 35 days after emergence",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 5
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Tillering 4–5 weeks after emergence needs cool conditions (May–June). Flowering (60–90 days) and grain filling (>90 days) must not meet frost.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Light irrigation 14–17 days after emergence for crown roots and tillering. Hardening (no irrigation) 10 days on light soils, 14 on heavy soils.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 5
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Stop irrigating when the neck below the ear (peduncle) turns yellow.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Spray post-emergence herbicide after the light irrigation that follows hardening (about 2 weeks after emergence).",
+            "week_from": 2,
+            "week_to": 3,
+            "source": {
+              "file": "wheat.pdf",
+              "page": 6
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Aphids: soon after tillering.",
+            "week_from": 4,
+            "week_to": 6,
+            "note": "Weeks estimated from tillering at 4–5 weeks after emergence (PDF page 4); the guide only says \"soon after tillering\".",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 6
+            },
+            "needs_agronomist_review": true
+          },
+          {
+            "text": "Stalk borer and fall armyworm: from flowering onwards.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 6
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Quelea birds: late grain filling.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 6
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Leaf rust, stem rust, powdery mildew, fusarium head blight, take-all: scout and get professional advice.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 7
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": [
+          {
+            "text": "Harvest by combine (set it carefully to cut losses) or by hand on small areas.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 10
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Rain after maturity causes sprouting in the ear and lowers grade.",
+            "source": {
+              "file": "wheat.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "sorghum",
+      "name": "Sorghum",
+      "image": "assets/sorghum.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Sorghum",
+        "image": "assets/sorghum.jpg",
+        "legacy_file": "lib/plant _screens/sorghum_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "II": {
+          "title": "Sorghum",
+          "image": "assets/sorghum.jpg",
+          "legacy_file": "lib/region_plants/region2/region2_sorghum.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "May be planted after maize in early December"
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC Smile,\nSC Sila"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal fertilizer\nSorghum responds well to a low application of basal fertilizer (100 to 300 kg of 7.14.7 per ha)\n\nIt should be followed with a top dressing of 100 to 200 kg per ha of 28 - 34% N fertilizer"
+            },
+            {
+              "title": "Weed Control",
+              "body": "Sorghum is very sensitive to weed competition.\n\n Normally 2-3 hoe-weeding regimes are done.\n Use of pre-emergence herbicides like artrazine can be recommended in soils with greater than 25% clay content.\n\n Control weeds throughout, but especially in the early stages of crop growth."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Leaf Blight.\nManagement and Control:\n-Rotation with non-susceptible crops (non-grasses) aids in destruction of infected residue thereby reducing the level of primary infection.\n\n\n2. Downey mildew\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method.\n\n\n3. Smut\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method."
+            },
+            {
+              "title": "General tips",
+              "body": "Employ rain harvesting techniques (pot-holing or tied-ridging).\n\nHarvest early to minimise bird damage."
+            }
+          ]
+        },
+        "IV": {
+          "title": "Sorghum",
+          "image": "assets/sorghum.jpg",
+          "legacy_file": "lib/region_plants/region4/region4_sorghum.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "May be planted after maize in early December"
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC Smile,\nSC Sila"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal fertilizer\nSorghum responds well to a low application of basal fertilizer (100 to 300 kg of 7.14.7 per ha)\n\nIt should be followed with a top dressing of 100 to 200 kg per ha of 28 - 34% N fertilizer"
+            },
+            {
+              "title": "Weed Control",
+              "body": "Sorghum is very sensitive to weed competition.\n\n Normally 2-3 hoe-weeding regimes are done.\n Use of pre-emergence herbicides like artrazine can be recommended in soils with greater than 25% clay content.\n\n Control weeds throughout, but especially in the early stages of crop growth."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Leaf Blight.\nManagement and Control:\n-Rotation with non-susceptible crops (non-grasses) aids in destruction of infected residue thereby reducing the level of primary infection.\n\n\n2. Downey mildew\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method.\n\n\n3. Smut\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method."
+            },
+            {
+              "title": "General tips",
+              "body": "Employ rain harvesting techniques (pot-holing or tied-ridging).\n\nHarvest early to minimise bird damage."
+            }
+          ]
+        },
+        "V": {
+          "title": "Sorghum",
+          "image": "assets/sorghum.jpg",
+          "legacy_file": "lib/region_plants/region5/region5_sorghum.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "May be planted after maize in early December"
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC Smile,\nSC Sila"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal fertilizer\nSorghum responds well to a low application of basal fertilizer (100 to 300 kg of 7.14.7 per ha)\n\nIt should be followed with a top dressing of 100 to 200 kg per ha of 28 - 34% N fertilizer"
+            },
+            {
+              "title": "Weed Control",
+              "body": "Sorghum is very sensitive to weed competition.\n\n Normally 2-3 hoe-weeding regimes are done.\n Use of pre-emergence herbicides like artrazine can be recommended in soils with greater than 25% clay content.\n\n Control weeds throughout, but especially in the early stages of crop growth."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Leaf Blight.\nManagement and Control:\n-Rotation with non-susceptible crops (non-grasses) aids in destruction of infected residue thereby reducing the level of primary infection.\n\n\n2. Downey mildew\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method.\n\n\n3. Smut\nManagement and Control:\n- Use of Seed Co resistant varieties is the smartest control method."
+            },
+            {
+              "title": "General tips",
+              "body": "Employ rain harvesting techniques (pot-holing or tied-ridging).\n\nHarvest early to minimise bird damage."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "sorghum_leaf_blight",
+          "name": "Leaf Blight",
+          "cause": "Fungus; favoured by moderate temperatures, wet weather and heavy dew",
+          "symptoms": null,
+          "treatment": null,
+          "prevention": "Rotate with non-susceptible crops (non-grasses) to destroy infected residue and reduce primary infection.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_downy_mildew",
+          "name": "Downy Mildew",
+          "cause": null,
+          "symptoms": "Infected seedling leaves are yellow (chlorotic) and stunted; seedlings may die early.",
+          "treatment": null,
+          "prevention": "Use Seed Co resistant varieties.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_smut",
+          "name": "Smut",
+          "cause": null,
+          "symptoms": "The head becomes swollen and turns grey.",
+          "treatment": null,
+          "prevention": "Use Seed Co resistant varieties.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        }
+      ],
+      "varieties": [
+        {
+          "text": "SC Sila – white grain, meal; medium maturing, up to 6 t/ha.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 32
+          },
+          "needs_agronomist_review": false
+        },
+        {
+          "text": "SC Smile – brown grain for brewing; early maturing, good for heat and drought.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 32
+          },
+          "needs_agronomist_review": false
+        },
+        {
+          "text": "Macia – white grain, meal.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 32
+          },
+          "needs_agronomist_review": false
+        }
+      ],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "pH 5.5–6.8 (calcium chloride scale).",
+            "min": 5.5,
+            "max": 6.8,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "water_need_mm": [],
+        "planting_window": [
+          {
+            "text": "From end of November to end of December.",
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_rain_rule": [],
+        "spacing_cm": [
+          {
+            "text": "75 x 5 cm.",
+            "min": 75,
+            "max": 75,
+            "note": "Row 75 cm, in-row 5 cm.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Thin to 15–20 cm in the row about 4 weeks after emergence and fill gaps.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "seed_rate_kg_ha": [
+          {
+            "text": "5–7 kg/ha for small seed, up to 10 kg/ha for large seed.",
+            "min": 5,
+            "max": 10,
+            "unit": "kg/ha",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [
+          {
+            "text": "Final stand of about 200,000 plants/ha for SC Smile and about 250,000 plants/ha for SC Sila and Macia.",
+            "min": 200000,
+            "max": 250000,
+            "note": "Digits on this page do not copy cleanly from the PDF; check the printed figures.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "Where rainfall is favourable, a low basal rate of 100–300 kg/ha 7:14:7.",
+            "min": 100,
+            "max": 300,
+            "unit": "kg/ha",
+            "product": "7:14:7",
+            "timing": "Broadcast and disc in before planting.",
+            "note": "Rate digits do not copy cleanly from the PDF; matches the value given in the task brief.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "100–200 kg/ha of a 28–34% N fertiliser.",
+            "min": 100,
+            "max": 200,
+            "unit": "kg/ha",
+            "product": "28–34% N",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Do not grow sorghum continuously or in close rotation with maize (nematodes). Leave 2–3 years between sorghum crops; rotate with soyabeans or groundnuts.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Very sensitive to weed competition early in growth; usually 2–3 hoe weedings.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Control weeds throughout, but especially in the early stages of growth.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Shoot fly: weeks 1–4 – dead heart in seedlings.",
+            "week_from": 1,
+            "week_to": 4,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Stalk borer: weeks 3–6 after planting – granules or spray into the funnel.",
+            "week_from": 3,
+            "week_to": 6,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Aphids and bollworm: at head emergence and grain filling.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Birds: as the crop nears maturity.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": [
+          {
+            "text": "Harvest early to avoid bird damage; red/brown sorghum is bird resistant.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Harvest at physiological maturity. If drying red brewing sorghum artificially, keep air at 35–38 °C to protect grain quality.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "millet",
+      "name": "Millet",
+      "image": "assets/images/millet.jpg",
+      "needs_agronomist_review": true,
+      "general_guide": {
+        "title": "Millet",
+        "image": "assets/images/millet.jpg",
+        "legacy_file": "lib/plant _screens/millet_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "IV": {
+          "title": "Millet",
+          "image": "assets/images/millet.jpg",
+          "legacy_file": "lib/region_plants/region4/region4_millet.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "The best time for planting is as soon as the first effective rains (when\nthere is enough moisture in the soil for seed germination) have been received"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal Fertilizer\n-Basal fertilizer application for optimal yields is 200 kg/ha.\n-Basal fertilizer should always be applied before planting.\n\nTop dressing\nThe generally recommended top dressing (based on AN) application rate is 150 kg/ha.\n\nIn sandy soils, split application may be required, consult the regional farmer for instructions."
+            },
+            {
+              "title": "Weed Control",
+              "body": "- The first weeding should be done as soon as weeds start to emerge.\n- Use of pre-emergence herbicides like atrazine recommended in soils with greater than 25% clay content.\n\n- Young plants must be kept weed free for the first 45 days of growth."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Rust\nManagement:\n- -Spray crop with fungicides that are effective against the disease.\n-Rust tolerant cultivars should be grown if available\n\n2. Smut disease in pearl millet and finger millet.\nManagement:\n- Destroy affected plants by burning them or burying them outside the field.\n-Grow tolerant varieties like PMV 2, PMV 3, and Okashana 1.\n\n3. Blast\nManagement:\n-Use disease tolerant varieties\n\nFor more information on possible diseases and their management, contact regional farmer."
+            },
+            {
+              "title": "General Tips",
+              "body": "The harvested heads should be dried before threshing, by exposure to the sun.\n\nThere are 2 types of millet:\n1. Pearl Millet / Inyawuthi / Mhunga\n2. Finger millet/Rapoko / Uphoko / Zviyo, Rukweza"
+            }
+          ]
+        },
+        "V": {
+          "title": "Millet",
+          "image": "assets/images/millet.jpg",
+          "legacy_file": "lib/region_plants/region5/region5_millet.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "The best time for planting is as soon as the first effective rains (when\nthere is enough moisture in the soil for seed germination) have been received"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal Fertilizer\n-Basal fertilizer application for optimal yields is 200 kg/ha.\n-Basal fertilizer should always be applied before planting.\n\nTop dressing\nThe generally recommended top dressing (based on AN) application rate is 150 kg/ha.\n\nIn sandy soils, split application may be required, consult the regional farmer for instructions."
+            },
+            {
+              "title": "Weed Control",
+              "body": "- The first weeding should be done as soon as weeds start to emerge.\n- Use of pre-emergence herbicides like atrazine recommended in soils with greater than 25% clay content.\n\n- Young plants must be kept weed free for the first 45 days of growth."
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Rust\nManagement:\n- -Spray crop with fungicides that are effective against the disease.\n-Rust tolerant cultivars should be grown if available\n\n2. Smut disease in pearl millet and finger millet.\nManagement:\n- Destroy affected plants by burning them or burying them outside the field.\n-Grow tolerant varieties like PMV 2, PMV 3, and Okashana 1.\n\n3. Blast\nManagement:\n-Use disease tolerant varieties\n\nFor more information on possible diseases and their management, contact regional farmer."
+            },
+            {
+              "title": "General Tips",
+              "body": "The harvested heads should be dried before threshing, by exposure to the sun.\n\nThere are 2 types of millet:\n1. Pearl Millet / Inyawuthi / Mhunga\n2. Finger millet/Rapoko / Uphoko / Zviyo, Rukweza"
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "millet_rust",
+          "name": "Rust",
+          "cause": null,
+          "symptoms": null,
+          "treatment": "Spray with fungicides that are effective against the disease.",
+          "prevention": "Grow rust-tolerant cultivars if available.",
+          "source": null
+        },
+        {
+          "id": "millet_smut",
+          "name": "Smut (pearl and finger millet)",
+          "cause": null,
+          "symptoms": null,
+          "treatment": "Destroy affected plants by burning or burying them outside the field.",
+          "prevention": "Grow tolerant varieties like PMV 2, PMV 3 and Okashana 1.",
+          "source": null
+        },
+        {
+          "id": "millet_blast",
+          "name": "Blast",
+          "cause": null,
+          "symptoms": null,
+          "treatment": null,
+          "prevention": "Use disease-tolerant varieties.",
+          "source": null
+        }
+      ],
+      "varieties": [],
+      "agronomy": {
+        "soil_ph_range": [],
+        "water_need_mm": [],
+        "planting_window": [],
+        "planting_rain_rule": [],
+        "spacing_cm": [],
+        "seed_rate_kg_ha": [],
+        "target_population_per_ha": [],
+        "basal_fertilizer": [],
+        "top_dressing": [],
+        "critical_stages": [],
+        "weed_free_period": [],
+        "scouting_calendar": [],
+        "harvest_and_storage": []
+      }
+    },
+    {
+      "id": "groundnuts",
+      "name": "Groundnuts",
+      "image": "assets/images/groundnuts.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Groundnuts",
+        "image": "assets/images/groundnuts.jpg",
+        "legacy_file": "lib/plant _screens/groundnuts_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "II": {
+          "title": "Groundnuts",
+          "image": "assets/images/groundnuts.jpg",
+          "legacy_file": "lib/region_plants/region2/region2_groundnuts.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Should be planted as early as possible, at least before the end of November."
+            },
+            {
+              "title": "Seed Types",
+              "body": "Nyanda,\nMwenje"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal fertiliser\n- Groundnuts should be grown in rotation with cereals (e.g., maize and sorghum), which have been well fertilised.\n- where the soil is known to be infertile or deficient in some nutrients, manure or a low rate (150 to 300 kg/ha) of a\nbasal fertiliser (e.g. 7,14,7 or 5,18,10) or Single Super Phosphate may be applied.\n\n\nTop dressing.\nGroundnuts have a high requirement for calcium, especially during the pegging stage.\nCalcium may be supplied with Gypsum (calcium sulphate) at a rate of 250 kg per ha\nbroadcast over the plants at flowering (7 to 8 weeks after planting)."
+            },
+            {
+              "title": "Weed Control",
+              "body": "Should be done at early stages of crop growth.\nWeeding with hoes is possible up to the flowering stage.\nThereafter, weeds must be pulled out by hand to avoid disturbance of the pegs."
+            },
+            {
+              "title": "Disease Control",
+              "body": "Groundnuts are susceptible to a number of leaf diseases (e.g, Cercospora and Phoma)\n\nA single spray of a fungicide, for example, Mancozeb (Dithane M45) or Chlorothalonil (Bravo) at flowering or early pegging may be beneficial"
+            },
+            {
+              "title": "General tips",
+              "body": "Groundnuts may be divided into three types,\naccording to the time taken to maturity early, medium and late maturing.\nEarly maturing groundnuts have a bunch growth habit, while medium and late maturing groundnuts have a spreading growth habit."
+            }
+          ]
+        },
+        "III": {
+          "title": "Groundnuts",
+          "image": "assets/images/groundnuts.jpg",
+          "legacy_file": "lib/region_plants/region3/region3_groundnuts.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Should be planted as early as possible, at least before the end of November."
+            },
+            {
+              "title": "Seed Types",
+              "body": "Nyanda,\nMwenje"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal fertiliser\n- Groundnuts should be grown in rotation with cereals (e.g., maize and sorghum), which have been well fertilised.\n- where the soil is known to be infertile or deficient in some nutrients, manure or a low rate (150 to 300 kg/ha) of a\nbasal fertiliser (e.g. 7,14,7 or 5,18,10) or Single Super Phosphate may be applied.\n\n\nTop dressing.\nGroundnuts have a high requirement for calcium, especially during the pegging stage.\nCalcium may be supplied with Gypsum (calcium sulphate) at a rate of 250 kg per ha\nbroadcast over the plants at flowering (7 to 8 weeks after planting)."
+            },
+            {
+              "title": "Weed Control",
+              "body": "Should be done at early stages of crop growth.\nWeeding with hoes is possible up to the flowering stage.\nThereafter, weeds must be pulled out by hand to avoid disturbance of the pegs."
+            },
+            {
+              "title": "Disease Control",
+              "body": "Groundnuts are susceptible to a number of leaf diseases (e.g, Cercospora and Phoma)\n\nA single spray of a fungicide, for example, Mancozeb (Dithane M45) or Chlorothalonil (Bravo) at flowering or early pegging may be beneficial"
+            },
+            {
+              "title": "General tips",
+              "body": "Groundnuts may be divided into three types,\naccording to the time taken to maturity early, medium and late maturing.\nEarly maturing groundnuts have a bunch growth habit, while medium and late maturing groundnuts have a spreading growth habit."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "groundnut_leaf_spots",
+          "name": "Leaf spots (Cercospora, Phoma)",
+          "cause": "Fungi – Cercospora and Phoma",
+          "symptoms": null,
+          "treatment": "A single spray of Mancozeb (Dithane M45) or Chlorothalonil (Bravo) at flowering or early pegging may help, especially in wet years.",
+          "prevention": null,
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 42
+          }
+        }
+      ],
+      "varieties": [
+        {
+          "text": "SC Nyanda and SC Mwenje – short-season Valencia types.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 41
+          },
+          "needs_agronomist_review": false
+        }
+      ],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "Ideal pH 5.3–6.8; lime acid soils.",
+            "min": 5.3,
+            "max": 6.8,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "water_need_mm": [],
+        "planting_window": [
+          {
+            "text": "Plant as early as possible, before the end of November – but not so early that the crop is ready to lift while rains continue.",
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Days to maturity for SC Nyanda and SC Mwenje: 85–95 lowveld (<900 m), 95–105 middleveld, about 105–115 highveld.",
+            "note": "Altitude digits do not copy cleanly from this page.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "planting_rain_rule": [],
+        "spacing_cm": [
+          {
+            "text": "35–45 cm between rows, 5–10 cm between seeds. Plant 5 cm deep.",
+            "min": 35,
+            "max": 45,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "seed_rate_kg_ha": [
+          {
+            "text": "About 100 kg/ha.",
+            "min": 100,
+            "max": 100,
+            "unit": "kg/ha",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [],
+        "basal_fertilizer": [
+          {
+            "text": "Usually no basal fertiliser: fertilise the cereal before groundnuts instead. On infertile soils use manure or a low basal rate.",
+            "note": "The low-rate figures on this page do not copy cleanly from the PDF.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "Gypsum 250 kg/ha broadcast over the plants at flowering (7–8 weeks after planting): half at first, the other half 2 weeks later.",
+            "min": 250,
+            "max": 250,
+            "unit": "kg/ha",
+            "product": "Gypsum (calcium sulphate)",
+            "timing": "7–8 weeks after planting, split 2 weeks apart",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Do not grow on the same land more than once in four years. A good crop to grow before maize.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Needs calcium at pegging, or many shells will be empty. Needs sunshine and rain at pegging and pod filling.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Hoe weeds up to flowering; after that pull weeds by hand so pegs are not disturbed.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 41
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Flowering / early pegging: one fungicide spray against leaf spots may help in wet years.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 42
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Watch for aphids and leaf-eating pests.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 42
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": [
+          {
+            "text": "Start lifting when 40–50% of pods are mature; finish by 70–80% mature or before plants are 90% defoliated.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 42
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Wilt, then cure in airy cocks off the ground for 2–4 weeks. Pick when kernels rattle. Store dry, in the shell, in a cool ventilated store.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 42
+            },
+            "needs_agronomist_review": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "soyabeans",
+      "name": "Soyabeans",
+      "image": "assets/soya-beans.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Soya Beans",
+        "image": "assets/soya-beans.jpg",
+        "legacy_file": "lib/plant _screens/soyabeans_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "II": {
+          "title": "Soya Beans",
+          "image": "assets/soya-beans.jpg",
+          "legacy_file": "lib/region_plants/region2/region2_soyabeans.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Usually planted in late November"
+            },
+            {
+              "title": "Seed Types",
+              "body": "SC Serenade,\nSC Safari,\nSC Status,\nSC Sequel,\nSC Squire"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Before Planting\nApply a preplant application of 200 to 300 kg per ha of either a basal fertiliser (e.g. 7,14,7), Gypsum or Single Super Phosphate before planting\n\nSoyabean do not need much nitrogen in the basal fertiliser, and they do not require nitrogen fertiliser top dressing."
+            },
+            {
+              "title": "Pests Control",
+              "body": "Semi-looper caterpillars\n-  Insecticide spray may be required\n- Caterpillars may die natural from a virus disease"
+            },
+            {
+              "title": "Disease Control",
+              "body": "1.Frog Eye Leaf Spot\nManagement:\n- use cultivars that are resistant to Frog Eye Leaf Spot.\n\n2. Rust\nManagement:\n- Use Carbendazim / Flusilazole (Punch® Xtra at 350 to 500 mL/ha) and Triadimenol (Shavit® at 500 mL/ha)."
+            },
+            {
+              "title": "General tips",
+              "body": "Soyabean is suited to soils with  high clay content, as they do not do very well on weak sands.\nThe crop is also sensitive to soil acidity."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "frog_eye_leaf_spot",
+          "name": "Frog Eye Leaf Spot",
+          "cause": "Fungus – Cercospora sojina",
+          "symptoms": null,
+          "treatment": null,
+          "prevention": "Use cultivars that are resistant to frog eye leaf spot.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 35
+          }
+        },
+        {
+          "id": "soyabean_rust",
+          "name": "Rust",
+          "cause": "Fungus – Phakopsora pachyrhizi",
+          "symptoms": null,
+          "treatment": "Carbendazim/Flusilazole (Punch Xtra at 350–500 mL/ha) and Triadimenol (Shavit at 500 mL/ha).",
+          "prevention": null,
+          "source": null
+        }
+      ],
+      "varieties": [
+        {
+          "text": "Indeterminate: SC Serenade, SC Safari, SC Squire, SC Saga, SC Spike. Determinate: SC Status, SC Sequel, SC Sentinel, SC Santa.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 35
+          },
+          "needs_agronomist_review": false
+        }
+      ],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "pH 5.5–6.5 (CaCl2 scale). Lime if lower.",
+            "min": 5.5,
+            "max": 6.5,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 34
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "water_need_mm": [
+          {
+            "text": "About 550–650 mm to physiological maturity.",
+            "min": 550,
+            "max": 650,
+            "unit": "mm",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 34
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_window": [
+          {
+            "text": "Plant early, around mid-November in the highveld (day-length sensitive).",
+            "band": "highveld",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 34
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Plant after maize, preferably before mid-December. Late planting means fewer nodes and pods.",
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_rain_rule": [
+          {
+            "text": "Sow inoculated seed into cool moist soil and cover immediately.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "spacing_cm": [
+          {
+            "text": "Rows 25–90 cm. Seed 2.5–5 cm deep, never deeper than 5 cm.",
+            "min": 25,
+            "max": 90,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "seed_rate_kg_ha": [
+          {
+            "text": "About 90–100 kg/ha.",
+            "min": 90,
+            "max": 100,
+            "unit": "kg/ha",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [
+          {
+            "text": "About 350,000 plants/ha (minimum 200,000, maximum 550,000).",
+            "min": 200000,
+            "max": 550000,
+            "note": "Target 350,000.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "150–200 kg/ha Compound L (Cottonfert) or Soya Blend as basal. Cover the fertiliser with 2 cm of soil before sowing.",
+            "min": 150,
+            "max": 200,
+            "unit": "kg/ha",
+            "product": "Compound L or Soya Blend",
+            "note": "PDF page 34 gives a general pre-plant rate of 200–300 kg/ha.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Inoculate with Rhizobium: 100 g inoculant + 1 L water + 50 g sugar per 100 kg seed. Plant immediately and keep inoculated seed out of the sun.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "No nitrogen top-dressing if nodulation is good. Check nodules at 6 weeks (active ones are pink inside). If nodulation is weak, apply about 75 kg/ha before flowering.",
+            "min": 75,
+            "max": 75,
+            "unit": "kg/ha",
+            "timing": "6 weeks, before flowering, only if nodulation is weak",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Needs reliable rain from flowering to pod maturity. Ideal temperature 18–30 °C.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 34
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Very sensitive to weeds in the first six weeks.",
+            "week_from": 0,
+            "week_to": 6,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 36
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Week 6: cut open nodules to check nodulation.",
+            "week_from": 6,
+            "week_to": 6,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": []
+      }
+    },
+    {
+      "id": "sugar_beans",
+      "name": "Sugar Beans",
+      "image": "assets/sugarbeans.jpg",
+      "needs_agronomist_review": false,
+      "general_guide": {
+        "title": "Sugar Beans",
+        "image": "assets/sugarbeans.jpg",
+        "legacy_file": "lib/plant _screens/sugarbeans_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "III": {
+          "title": "Sugar Beans",
+          "image": "assets/sugarbeans.jpg",
+          "legacy_file": "lib/region_plants/region3/region3_sugarbeans.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Planting dates range from October to mid-January"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal dressing :\nCompound D (200 to 300kg/Ha), Cereal Blend (150-250kg/Ha),\nDouble D (100-150kg/Ha), SSP (225kg/Ha).\n\nTop dressing:\n150-200kg/Ha of AN is enough to avoid rank growth.\n\nApply top dressing at 2-6 weeks after emergence but before flowering after the rains/irrigation when the soil is moist"
+            },
+            {
+              "title": "Weed Control",
+              "body": "Always spray pre-emergence herbicides and pesticides (against early pests such as cutworm),\nsoon after planting (within 2 days) when the soil is moist"
+            },
+            {
+              "title": "Disease Control",
+              "body": "1.Bean Common Mosaic Virus\nSymptoms:\n-Curled and malformed leaves that have alternate dark green and light green areas.\nManagement:\n-Use fresh seed avoid susceptible cultivars.\n\n2.Common Blight\nSymptoms:\n– large necrotic lesions surrounded by bright yellow chlorotic areas.\nManagement:\n- Avoid excessive irrigation.\n\n3.Fungal diseases\nSymptoms:\n- Sclerotinias clerotiorum,Powdery mildew, cercospora leaf spot, rust.\nManagement:\n- Avoid over head irrigation and put a fungicide at first sign of disease."
+            },
+            {
+              "title": "General tips",
+              "body": "- Grow on wide range of soils, but pH of between 5.3 and 6.5 is ideal.\n\n- Requires a well prepared soil to a depth of 60-90cm\n\n- Best grown on heavier and sandy loam soils with a clay content of >20%"
+            }
+          ]
+        },
+        "IV": {
+          "title": "Sugar Beans",
+          "image": "assets/sugarbeans.jpg",
+          "legacy_file": "lib/region_plants/region4/region4_sugarbeans.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Planting dates range from October to mid-January"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal dressing :\nCompound D (200 to 300kg/Ha), Cereal Blend (150-250kg/Ha),\nDouble D (100-150kg/Ha), SSP (225kg/Ha).\n\nTop dressing:\n150-200kg/Ha of AN is enough to avoid rank growth.\n\nApply top dressing at 2-6 weeks after emergence but before flowering after the rains/irrigation when the soil is moist"
+            },
+            {
+              "title": "Weed Control",
+              "body": "Always spray pre-emergence herbicides and pesticides (against early pests such as cutworm),\nsoon after planting (within 2 days) when the soil is moist"
+            },
+            {
+              "title": "Disease Control",
+              "body": "1.Bean Common Mosaic Virus\nSymptoms:\n-Curled and malformed leaves that have alternate dark green and light green areas.\nManagement:\n-Use fresh seed avoid susceptible cultivars.\n\n2.Common Blight\nSymptoms:\n– large necrotic lesions surrounded by bright yellow chlorotic areas.\nManagement:\n- Avoid excessive irrigation.\n\n3.Fungal diseases\nSymptoms:\n- Sclerotinias clerotiorum,Powdery mildew, cercospora leaf spot, rust.\nManagement:\n- Avoid over head irrigation and put a fungicide at first sign of disease."
+            },
+            {
+              "title": "General tips",
+              "body": "- Grow on wide range of soils, but pH of between 5.3 and 6.5 is ideal.\n\n- Requires a well prepared soil to a depth of 60-90cm\n\n- Best grown on heavier and sandy loam soils with a clay content of >20%"
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "bean_common_mosaic_virus",
+          "name": "Bean Common Mosaic Virus",
+          "cause": "Virus, spread by aphids",
+          "symptoms": "Curled and malformed leaves with alternate dark green and light green (mosaic) areas.",
+          "treatment": "No treatment.",
+          "prevention": "Use fresh seed; avoid susceptible cultivars.",
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 17
+          }
+        },
+        {
+          "id": "common_blight",
+          "name": "Common Blight",
+          "cause": "Bacteria",
+          "symptoms": "Large necrotic lesions surrounded by bright yellow chlorotic areas; leaves drop early.",
+          "treatment": null,
+          "prevention": "Avoid excessive irrigation.",
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 18
+          }
+        },
+        {
+          "id": "bean_fungal_diseases",
+          "name": "Fungal diseases (Sclerotinia, powdery mildew, cercospora leaf spot, rust)",
+          "cause": "Fungi",
+          "symptoms": null,
+          "treatment": "Apply a fungicide at the first sign of disease.",
+          "prevention": "Avoid overhead irrigation.",
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 20
+          }
+        }
+      ],
+      "varieties": [
+        {
+          "text": "SC Bounty – red-speckled, 85–115 days, over 2 t/ha with good management.",
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 2
+          },
+          "needs_agronomist_review": false
+        },
+        {
+          "text": "SC Sharp – speckled type.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 43
+          },
+          "needs_agronomist_review": false
+        }
+      ],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "Optimum pH 5.5–6.5. Beans do not tolerate acid soils.",
+            "min": 5.5,
+            "max": 6.5,
+            "note": "The Sugar Bean Agronomy Manual (PDF pages 3 and 5) gives 5.3–6.5.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 43
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "water_need_mm": [
+          {
+            "text": "About 450–650 mm of rain and/or irrigation. No rain at flowering and maturity.",
+            "min": 450,
+            "max": 650,
+            "unit": "mm",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_window": [
+          {
+            "text": "Best in the cooler months of summer (January–April) in the highveld.",
+            "band": "highveld",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 43
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "In the lowveld grow in winter under irrigation, starting mid-February.",
+            "band": "lowveld",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "planting_rain_rule": [
+          {
+            "text": "Plant into cool moist soil after more than 35 mm of rain or irrigation.",
+            "min": 35,
+            "unit": "mm",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 7
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "spacing_cm": [
+          {
+            "text": "45–50 x 4–10 cm, giving 220,000–330,000 plants/ha. Plant 3.5–4.5 cm deep.",
+            "min": 45,
+            "max": 50,
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "seed_rate_kg_ha": [
+          {
+            "text": "80–100 kg/ha, dressed with Thiram or Captan (and Gaucho against leaf miner).",
+            "min": 80,
+            "max": 100,
+            "unit": "kg/ha",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "target_population_per_ha": [
+          {
+            "text": "220,000–330,000 plants/ha.",
+            "min": 220000,
+            "max": 330000,
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 8
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "Compound D 200–300 kg/ha (or Cereal Blend 150–250, Double D 100–150, SSP 225 kg/ha). Base it on a soil test.",
+            "min": 200,
+            "max": 300,
+            "unit": "kg/ha",
+            "product": "Compound D",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 9
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "top_dressing": [
+          {
+            "text": "Ammonium nitrate 150–200 kg/ha, 2–6 weeks after emergence and before flowering, on moist soil.",
+            "min": 150,
+            "max": 200,
+            "unit": "kg/ha",
+            "product": "Ammonium nitrate",
+            "timing": "2–6 weeks after emergence, before flowering",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 9
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "critical_stages": [
+          {
+            "text": "Flowering needs 15–30 °C: above 30 °C or below 15 °C flowers and pods abort.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 3
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Irrigation: wet to field capacity before planting, irrigate just before flowering (not during), and again at pod set. Stop when leaves turn yellow-brown.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 4
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Do not plant in a field treated with atrazine last season.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 10
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Do not plant beans in the same field as last season.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 43
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "weed_free_period": [
+          {
+            "text": "Spray pre-emergence herbicide within 2 days of planting while the soil is moist.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 10
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "scouting_calendar": [
+          {
+            "text": "Bean stem maggot: preventive sprays on days 3, 6, 13 and 20 after emergence.",
+            "week_from": 0,
+            "week_to": 3,
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 12
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Angular leaf spot usually shows at flowering.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 44
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Scout for rust, angular leaf spot, anthracnose, common and halo blight and bean common mosaic virus.",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 16
+            },
+            "needs_agronomist_review": false
+          }
+        ],
+        "harvest_and_storage": [
+          {
+            "text": "Harvest when leaves and pods are dry and yellow-brown (about 16% moisture); sun-dry on a sheet, not on the soil.",
+            "max": 16,
+            "unit": "% moisture",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 32
+            },
+            "needs_agronomist_review": false
+          },
+          {
+            "text": "Store and sell at 9% moisture.",
+            "max": 9,
+            "unit": "% moisture",
+            "source": {
+              "file": "Sugar beans.pdf",
+              "page": 33
+            },
+            "needs_agronomist_review": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "image": "assets/images/sunflower.jpg",
+      "needs_agronomist_review": true,
+      "general_guide": {
+        "title": "Sunflower",
+        "image": "assets/images/sunflower.jpg",
+        "legacy_file": "lib/plant _screens/sunflower_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "III": {
+          "title": "Sunflower",
+          "image": "assets/images/sunflower.jpg",
+          "legacy_file": "lib/region_plants/region3/region3_sunflower.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "It is best to grow it after winter."
+            },
+            {
+              "title": "Seed Types",
+              "body": "Oil seed\nNon-oil seed"
+            },
+            {
+              "title": "Climatic Requirements",
+              "body": "Sunflower strives well in climates ranging from arid under irrigation to temperate\nunder rain fed conditions.\n\nThe oil seed crop sunflower is sensitive to frost."
+            },
+            {
+              "title": "General tips",
+              "body": "For more information contact AMA"
+            }
+          ]
+        }
+      },
+      "diseases": [],
+      "varieties": [],
+      "agronomy": {
+        "soil_ph_range": [],
+        "water_need_mm": [],
+        "planting_window": [],
+        "planting_rain_rule": [],
+        "spacing_cm": [],
+        "seed_rate_kg_ha": [],
+        "target_population_per_ha": [],
+        "basal_fertilizer": [],
+        "top_dressing": [],
+        "critical_stages": [],
+        "weed_free_period": [],
+        "scouting_calendar": [],
+        "harvest_and_storage": []
+      }
+    },
+    {
+      "id": "peas",
+      "name": "Peas",
+      "image": "assets/cowpeas.jpg",
+      "needs_agronomist_review": true,
+      "general_guide": {
+        "title": "Peas",
+        "image": "assets/cowpeas.jpg",
+        "legacy_file": "lib/plant _screens/peas_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "I": {
+          "title": "Cowpeas",
+          "image": "assets/cowpeas.jpg",
+          "legacy_file": "lib/region_plants/region1/region1_peas.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Plant cowpeas anytime from the first rains until the end of December.\n\nIn high rainfall areas, plant cowpeas late to avoid diseases when the crop reaches maturity."
+            },
+            {
+              "title": "Seed Type",
+              "body": "IT18"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Cowpeas will respond to manure or low rates (100 to 200 kg per ha) of a compound fertiliser."
+            },
+            {
+              "title": "Pests Control",
+              "body": "Pests include Aphids, Heliothis bollworm, CMR beetle and Tip-wilter.\n\nAfter harvest, the seed is susceptible to bruchids, a grain borer.\n\nThese pests may be controlled with appropriate chemicals.\nFor more information on these chemicals, contact your regional farmer."
+            },
+            {
+              "title": "Disease Control",
+              "body": "Cowpeas are susceptible to a wide range of diseases especially virus diseases.\n\nThe best control measure is through the use of virus-free seed produced under strict roguing production\nsystems (i.e., removing and destroying any plants showing virus disease symptoms)."
+            },
+            {
+              "title": "General tips",
+              "body": "There are two basic types of cowpeas:\nupright, bunch types, used mainly for grain production;\nand spreading types, which may be used for grain, vegetable or fodder.\n\nPurchase fresh seed regularly to avoid build up of seed borne diseases\n\nFor more information consult your regional farmer"
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "cowpea_virus_diseases",
+          "name": "Virus diseases",
+          "cause": "Viruses, often carried in seed",
+          "symptoms": null,
+          "treatment": null,
+          "prevention": "Use virus-free seed produced under strict roguing (removing and destroying any plants showing virus symptoms).",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 46
+          }
+        }
+      ],
+      "varieties": [],
+      "agronomy": {
+        "soil_ph_range": [
+          {
+            "text": "Grows on a wide range of soils but is somewhat sensitive to acid soils.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "water_need_mm": [],
+        "planting_window": [
+          {
+            "text": "From the first rains until the end of December. In high rainfall areas plant late to avoid disease at maturity.",
+            "band": "all",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "planting_rain_rule": [],
+        "spacing_cm": [
+          {
+            "text": "Rows 45–90 cm: closer for upright bunch types, wider for spreading types. Plant 5–7 cm deep.",
+            "min": 45,
+            "max": 90,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "seed_rate_kg_ha": [],
+        "target_population_per_ha": [
+          {
+            "text": "Sole crop: about 60,000 plants/ha for spreading types and 120,000 plants/ha for upright bunch types.",
+            "min": 60000,
+            "max": 120000,
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "basal_fertilizer": [
+          {
+            "text": "Responds to manure or low rates of a compound fertiliser such as 7:14:7.",
+            "product": "7:14:7",
+            "note": "Rate digits do not copy cleanly from the PDF.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 46
+            },
+            "needs_agronomist_review": true
+          }
+        ],
+        "top_dressing": [],
+        "critical_stages": [],
+        "weed_free_period": [],
+        "scouting_calendar": [],
+        "harvest_and_storage": [
+          {
+            "text": "Cut and wind-row when pods are almost dry but before they shatter; thresh when fully dry; treat stored grain against bruchids and weevils.",
+            "source": {
+              "file": "Agronomy-Manual.pdf",
+              "page": 45
+            },
+            "needs_agronomist_review": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Potatoes",
+      "image": "assets/images/image_2.png",
+      "needs_agronomist_review": true,
+      "general_guide": {
+        "title": "Potatoes",
+        "image": "assets/images/image_2.png",
+        "legacy_file": "lib/plant _screens/potatoes_screen.dart",
+        "sections": [
+          {
+            "title": "Planting Dates",
+            "body": "Maize is best planted in December"
+          },
+          {
+            "title": "Fertilization",
+            "body": "type of fertilizer"
+          },
+          {
+            "title": "Weed Control",
+            "body": "weeds"
+          },
+          {
+            "title": "Disease Control",
+            "body": "diseases"
+          },
+          {
+            "title": "General tips",
+            "body": "Tips"
+          }
+        ]
+      },
+      "regional_guides": {
+        "I": {
+          "title": "Potatoes",
+          "image": "assets/images/image_2.png",
+          "legacy_file": "lib/region_plants/region1/region1_potato.dart",
+          "sections": [
+            {
+              "title": "Planting Dates",
+              "body": "Plant from late July to early August (late winter) after the last frost."
+            },
+            {
+              "title": "Seed Types",
+              "body": "‘1.Garnet’ late maturity (98-120 days)\n2. ‘Diamond’ early to medium maturity (14-15 weeks)\n3. ‘Monte Clare’ Late maturity (17-19 weeks)"
+            },
+            {
+              "title": "Fertilization",
+              "body": "Basal Fertilizer\n-apply a compound balanced fertiliser at the time of planting at about 170g per square metre.\n-basal fertiliser (Compound C) or (Compound S) recommendation is about 1000kg/ha.\n\nTop Dressing\n-Add Ammonium Nitrate (AN) at 290 kg/ha three weeks after emergence.\n-Top dress with Sulphate of Potash split into two applications first at flowering and then two weeks after flowering.\n\n*For more information contact your regional farmer or visit farmers.co.zw"
+            },
+            {
+              "title": "Weed Control",
+              "body": "-Manually weed using hand fork or hoe.\n-Solarize your soil before planting.\n-Use pre-and post-emergence herbicides (such as Topogard, Senco) if weeds are excessive,"
+            },
+            {
+              "title": "Disease Control",
+              "body": "1. Early Blight\nControl:\n-Manage water, mulch, weed.\n-Apply fungicides (Ridomil, Dithane) according to directions.\n\n2. Late Blight\nControl:\n-hill the rows to help prevent spores getting to the tubers\n-Remove all infected foliage at once and discard it, don’t compost it.\n\n3. Potato Scab\nControl:\n-Manage water, improve drainage, weed, mulch and don’t lime\n\n4. Leafminers\nControl:\n-weeding, rotating your crops, using pyrethrin, neem."
+            },
+            {
+              "title": "General tips",
+              "body": "-The best site for potatoes has full sun (6-8 hours of sun) and well-drained soils.\n-Potatoes can be grown in most soil types but prefer loose, well-drained sandy soils with good aeration.\n-Avoid heavy clay soils. Potatoes will rot in poorly drained soil or heavy clay soils."
+            }
+          ]
+        }
+      },
+      "diseases": [
+        {
+          "id": "early_blight",
+          "name": "Early Blight",
+          "cause": null,
+          "symptoms": null,
+          "treatment": "Apply fungicides (Ridomil, Dithane) according to directions.",
+          "prevention": "Manage water, mulch, weed.",
+          "source": null
+        },
+        {
+          "id": "late_blight",
+          "name": "Late Blight",
+          "cause": null,
+          "symptoms": null,
+          "treatment": "Remove all infected foliage at once and discard it; do not compost it.",
+          "prevention": "Hill the rows to help prevent spores getting to the tubers.",
+          "source": null
+        },
+        {
+          "id": "potato_scab",
+          "name": "Potato Scab",
+          "cause": null,
+          "symptoms": null,
+          "treatment": null,
+          "prevention": "Manage water, improve drainage, weed, mulch and do not lime.",
+          "source": null
+        },
+        {
+          "id": "leafminers",
+          "name": "Leafminers (pest)",
+          "cause": "Insect pest",
+          "symptoms": null,
+          "treatment": "Pyrethrin or neem.",
+          "prevention": "Weeding and crop rotation.",
+          "source": null
+        }
+      ],
+      "varieties": [],
+      "agronomy": {
+        "soil_ph_range": [],
+        "water_need_mm": [],
+        "planting_window": [],
+        "planting_rain_rule": [],
+        "spacing_cm": [],
+        "seed_rate_kg_ha": [],
+        "target_population_per_ha": [],
+        "basal_fertilizer": [],
+        "top_dressing": [],
+        "critical_stages": [],
+        "weed_free_period": [],
+        "scouting_calendar": [],
+        "harvest_and_storage": []
+      }
+    }
+  ]
+}

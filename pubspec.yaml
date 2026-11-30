@@ -1,5 +1,5 @@
 name: plant_app
-description: A new Flutter project.
+description: Easy Farm – crop guidance for Zimbabwean farmers, by agro-ecological region.
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -31,9 +31,20 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.0.10 #it helps us to use SVG
   flutter_fast_forms: ^18.1.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  shared_preferences: ^2.5.6
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
+  dio: ^5.11.1
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  shared_preferences_platform_interface: ^2.4.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -44,11 +55,13 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/icons/
     - assets/images/
     - assets/
+    - assets/data/
   #   - images/a_dot_ham.jpeg
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
