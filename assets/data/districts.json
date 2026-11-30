@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "notes": "Approximate district centres and the main natural region of each district, from general knowledge of Zimbabwe, not from docs/sources. Most districts cross region lines, so the app only suggests this region and the farmer confirms it. An AGRITEX officer must check these values.",
+  "needs_agronomist_review": true,
+  "districts": [
+    {
+      "name": "Bulawayo",
+      "province": "Bulawayo",
+      "lat": -20.15,
+      "lon": 28.58,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Harare",
+      "province": "Harare",
+      "lat": -17.83,
+      "lon": 31.05,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Buhera",
+      "province": "Manicaland",
+      "lat": -19.33,
+      "lon": 31.43,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Chimanimani",
+      "province": "Manicaland",
+      "lat": -19.8,
+      "lon": 32.87,
+      "natural_region": "I"
+    },
+    {
+      "name": "Chipinge",
+      "province": "Manicaland",
+      "lat": -20.19,
+      "lon": 32.62,
+      "natural_region": "I"
+    },
+    {
+      "name": "Makoni",
+      "province": "Manicaland",
+      "lat": -18.53,
+      "lon": 32.13,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Mutare",
+      "province": "Manicaland",
+      "lat": -18.97,
+      "lon": 32.67,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Mutasa",
+      "province": "Manicaland",
+      "lat": -18.63,
+      "lon": 32.72,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Nyanga",
+      "province": "Manicaland",
+      "lat": -18.22,
+      "lon": 32.75,
+      "natural_region": "I"
+    },
+    {
+      "name": "Bindura",
+      "province": "Mashonaland Central",
+      "lat": -17.3,
+      "lon": 31.33,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Guruve",
+      "province": "Mashonaland Central",
+      "lat": -16.66,
+      "lon": 30.7,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Mazowe",
+      "province": "Mashonaland Central",
+      "lat": -17.38,
+      "lon": 30.95,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Mbire",
+      "province": "Mashonaland Central",
+      "lat": -16.15,
+      "lon": 30.56,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Mount Darwin",
+      "province": "Mashonaland Central",
+      "lat": -16.77,
+      "lon": 31.58,
+      "natural_region": "III"
+    },
+    {
+      "name": "Muzarabani",
+      "province": "Mashonaland Central",
+      "lat": -16.4,
+      "lon": 31.02,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Rushinga",
+      "province": "Mashonaland Central",
+      "lat": -16.63,
+      "lon": 32.25,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Shamva",
+      "province": "Mashonaland Central",
+      "lat": -17.31,
+      "lon": 31.57,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Chikomba",
+      "province": "Mashonaland East",
+      "lat": -19.02,
+      "lon": 30.89,
+      "natural_region": "III"
+    },
+    {
+      "name": "Goromonzi",
+      "province": "Mashonaland East",
+      "lat": -17.87,
+      "lon": 31.38,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Hwedza",
+      "province": "Mashonaland East",
+      "lat": -18.62,
+      "lon": 31.57,
+      "natural_region": "III"
+    },
+    {
+      "name": "Marondera",
+      "province": "Mashonaland East",
+      "lat": -18.19,
+      "lon": 31.55,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Mudzi",
+      "province": "Mashonaland East",
+      "lat": -16.98,
+      "lon": 32.67,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Murehwa",
+      "province": "Mashonaland East",
+      "lat": -17.65,
+      "lon": 31.78,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Mutoko",
+      "province": "Mashonaland East",
+      "lat": -17.4,
+      "lon": 32.23,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Seke",
+      "province": "Mashonaland East",
+      "lat": -18.02,
+      "lon": 31.15,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Uzumba-Maramba-Pfungwe",
+      "province": "Mashonaland East",
+      "lat": -17.52,
+      "lon": 32.03,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Chegutu",
+      "province": "Mashonaland West",
+      "lat": -18.13,
+      "lon": 30.15,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Hurungwe",
+      "province": "Mashonaland West",
+      "lat": -16.81,
+      "lon": 29.69,
+      "natural_region": "IIB"
+    },
+    {
+      "name": "Kariba",
+      "province": "Mashonaland West",
+      "lat": -16.52,
+      "lon": 28.8,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Makonde",
+      "province": "Mashonaland West",
+      "lat": -17.36,
+      "lon": 30.2,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Mhondoro-Ngezi",
+      "province": "Mashonaland West",
+      "lat": -18.6,
+      "lon": 30.4,
+      "natural_region": "III"
+    },
+    {
+      "name": "Sanyati",
+      "province": "Mashonaland West",
+      "lat": -17.93,
+      "lon": 29.33,
+      "natural_region": "III"
+    },
+    {
+      "name": "Zvimba",
+      "province": "Mashonaland West",
+      "lat": -17.7,
+      "lon": 30.2,
+      "natural_region": "IIA"
+    },
+    {
+      "name": "Kadoma",
+      "province": "Mashonaland West",
+      "lat": -18.33,
+      "lon": 29.92,
+      "natural_region": "III"
+    },
+    {
+      "name": "Bikita",
+      "province": "Masvingo",
+      "lat": -20.08,
+      "lon": 31.62,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Chiredzi",
+      "province": "Masvingo",
+      "lat": -21.05,
+      "lon": 31.67,
+      "natural_region": "V"
+    },
+    {
+      "name": "Chivi",
+      "province": "Masvingo",
+      "lat": -20.33,
+      "lon": 30.53,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Gutu",
+      "province": "Masvingo",
+      "lat": -19.65,
+      "lon": 31.17,
+      "natural_region": "III"
+    },
+    {
+      "name": "Masvingo",
+      "province": "Masvingo",
+      "lat": -20.07,
+      "lon": 30.83,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Mwenezi",
+      "province": "Masvingo",
+      "lat": -21.4,
+      "lon": 30.73,
+      "natural_region": "V"
+    },
+    {
+      "name": "Zaka",
+      "province": "Masvingo",
+      "lat": -20.35,
+      "lon": 31.47,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Binga",
+      "province": "Matabeleland North",
+      "lat": -17.62,
+      "lon": 27.34,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Bubi",
+      "province": "Matabeleland North",
+      "lat": -19.67,
+      "lon": 28.87,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Hwange",
+      "province": "Matabeleland North",
+      "lat": -18.36,
+      "lon": 26.5,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Lupane",
+      "province": "Matabeleland North",
+      "lat": -18.93,
+      "lon": 27.8,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Nkayi",
+      "province": "Matabeleland North",
+      "lat": -19.0,
+      "lon": 28.9,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Tsholotsho",
+      "province": "Matabeleland North",
+      "lat": -19.77,
+      "lon": 27.75,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Umguza",
+      "province": "Matabeleland North",
+      "lat": -19.95,
+      "lon": 28.55,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Beitbridge",
+      "province": "Matabeleland South",
+      "lat": -22.22,
+      "lon": 30.0,
+      "natural_region": "V"
+    },
+    {
+      "name": "Bulilima",
+      "province": "Matabeleland South",
+      "lat": -20.48,
+      "lon": 27.8,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Gwanda",
+      "province": "Matabeleland South",
+      "lat": -20.94,
+      "lon": 29.0,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Insiza",
+      "province": "Matabeleland South",
+      "lat": -20.53,
+      "lon": 29.28,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Mangwe",
+      "province": "Matabeleland South",
+      "lat": -20.37,
+      "lon": 28.35,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Matobo",
+      "province": "Matabeleland South",
+      "lat": -21.07,
+      "lon": 28.48,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Umzingwane",
+      "province": "Matabeleland South",
+      "lat": -20.29,
+      "lon": 28.94,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Chirumhanzu",
+      "province": "Midlands",
+      "lat": -19.28,
+      "lon": 30.53,
+      "natural_region": "III"
+    },
+    {
+      "name": "Gokwe North",
+      "province": "Midlands",
+      "lat": -17.53,
+      "lon": 29.0,
+      "natural_region": "III"
+    },
+    {
+      "name": "Gokwe South",
+      "province": "Midlands",
+      "lat": -18.21,
+      "lon": 28.93,
+      "natural_region": "III"
+    },
+    {
+      "name": "Gweru",
+      "province": "Midlands",
+      "lat": -19.45,
+      "lon": 29.82,
+      "natural_region": "III"
+    },
+    {
+      "name": "Kwekwe",
+      "province": "Midlands",
+      "lat": -18.93,
+      "lon": 29.81,
+      "natural_region": "III"
+    },
+    {
+      "name": "Mberengwa",
+      "province": "Midlands",
+      "lat": -20.48,
+      "lon": 29.92,
+      "natural_region": "IV"
+    },
+    {
+      "name": "Shurugwi",
+      "province": "Midlands",
+      "lat": -19.67,
+      "lon": 30.0,
+      "natural_region": "III"
+    },
+    {
+      "name": "Zvishavane",
+      "province": "Midlands",
+      "lat": -20.33,
+      "lon": 30.03,
+      "natural_region": "IV"
+    }
+  ]
+}

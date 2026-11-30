@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "notes": "Thresholds and messages for the weather advice engine (lib/features/weather/domain). An agronomist can change any number or sentence here without code changes. Placeholders in {braces} are filled by the app. 'source' cites docs/sources file + PDF page; values without a source are starting values from the Easy Farm brief and need agronomist review.",
+
+  "cache_max_age_hours": 3,
+  "season_months": [11, 12, 1, 2, 3],
+  "altitude_bands": {"lowveld_below_m": 900, "highveld_above_m": 1250},
+
+  "rules": {
+    "planting_signal": {
+      "rain_last_days": 7,
+      "rain_last_mm": 25,
+      "rain_long_days": 15,
+      "rain_long_mm": 40,
+      "next_days": 10,
+      "next_days_dry_below_mm": 10,
+      "needs_agronomist_review": true
+    },
+    "dry_spell": {"min_days": 10, "dry_day_below_mm": 2, "needs_agronomist_review": true},
+    "heavy_rain": {"day_mm": 50, "forecast_days": 7, "needs_agronomist_review": true},
+    "spray_window": {"hours": 6, "max_rain_mm": 1, "max_wind_kmh": 15, "needs_agronomist_review": true},
+    "top_dressing": {"moist_days": 3, "moist_min_mm": 5, "next_days": 2, "heavy_day_mm": 20, "needs_agronomist_review": true},
+    "heat": {"forecast_days": 7, "default_max_c": 35, "needs_agronomist_review": true},
+    "cold": {"forecast_days": 7},
+    "frost": {"min_c": 2, "forecast_days": 7, "crops": ["wheat", "potatoes", "peas"], "needs_agronomist_review": true},
+    "seasonal": {
+      "months": 3,
+      "below_normal_percent": -15,
+      "above_normal_percent": 15,
+      "drought_tolerant_crops": ["sorghum", "millet", "peas"],
+      "needs_agronomist_review": true
+    }
+  },
+
+  "crops": {
+    "maize": {
+      "summer": true,
+      "heat_flowering_max_c": 38,
+      "heat_effect": "damage the pollen and cut the yield",
+      "cold_growth_min_c": 10,
+      "planting": {
+        "october_rain_days": 3,
+        "october_rain_mm": 50,
+        "november_rain_mm": 25,
+        "plant_within_days": 2,
+        "dry_plant_from": "11-08",
+        "dry_plant_depth": "5–6 cm",
+        "loss_from": "11-08",
+        "loss_kg_ha_per_day": 50
+      },
+      "sources": [
+        {"what": "38 °C pollen, 10 °C slow growth", "file": "Seedco.pdf", "page": 2},
+        {"what": "October >50 mm in 3 days; November 25 mm, plant within 2 days; dry plant 5–6 cm", "file": "Seedco.pdf", "page": 16},
+        {"what": "one 50 kg bag per ha lost per day of delay", "file": "Seedco.pdf", "page": 13}
+      ]
+    },
+    "soyabeans": {
+      "summer": true,
+      "plant_rain_mm": 30,
+      "window": {"start": "11-15", "end": "12-15"},
+      "late_message": "soy_late",
+      "sources": [{"what": "mid-November, before mid-December; late planting cuts nodes and pods", "file": "Agronomy-Manual.pdf", "page": 36}]
+    },
+    "groundnuts": {
+      "summer": true,
+      "window": {"end": "11-30"},
+      "late_message": "groundnuts_late",
+      "sources": [{"what": "plant before the end of November", "file": "Agronomy-Manual.pdf", "page": 41}]
+    },
+    "sorghum": {
+      "summer": true,
+      "window": {"start": "11-25", "end": "12-31"},
+      "sources": [{"what": "end of November to end of December", "file": "Agronomy-Manual.pdf", "page": 32}]
+    },
+    "peas": {"summer": true},
+    "millet": {"summer": true},
+    "sunflower": {"summer": true},
+    "sugar_beans": {
+      "summer": false,
+      "plant_rain_mm": 35,
+      "heat_flowering_max_c": 30,
+      "heat_compare": "gt",
+      "heat_effect": "make flowers and pods fail",
+      "cold_flowering_min_c": 15,
+      "flowering_from_day": 40,
+      "maturity_day": 115,
+      "rain_warning_mm": 5,
+      "sources": [
+        {"what": "plant after more than 35 mm of rain or irrigation", "file": "Sugar beans.pdf", "page": 7},
+        {"what": "flowers fail above 30 °C or below 15 °C; no rain at flowering and maturity", "file": "Sugar beans.pdf", "page": 3},
+        {"what": "matures in about 85–115 days", "file": "Sugar beans.pdf", "page": 2}
+      ],
+      "needs_agronomist_review": true,
+      "review_note": "flowering_from_day (40) is not in the sources."
+    },
+    "wheat": {
+      "summer": false,
+      "window": {"start": "04-15", "end": "05-31"},
+      "best": {"band": "highveld", "start": "05-01", "end": "05-14"},
+      "loss_kg_ha_per_day": 50,
+      "frost_min_c": 2,
+      "flowering_days": [60, 90],
+      "grain_fill_from_day": 90,
+      "maturity_day": 125,
+      "rain_warning_mm": 5,
+      "irrigation": {
+        "assumed_emergence_day": 7,
+        "crust_break_days": [4, 5],
+        "hardening_days": {"sand": 10, "clay": 14},
+        "crown_root_days_after_emergence": [14, 17],
+        "cycle": {
+          "sand": {"mm": [30, 35], "every_days": [7, 9]},
+          "clay": {"mm": [40, 45], "every_days": [10, 14]}
+        }
+      },
+      "sources": [
+        {"what": "mid-April to last week of May; first two weeks of May best on highveld; 50 kg/ha/day after May; rain after maturity sprouts grain", "file": "wheat.pdf", "page": 3},
+        {"what": "flowering 60–90 days, grain filling >90 days, no frost", "file": "wheat.pdf", "page": 4},
+        {"what": "field capacity ~1.2 m, light irrigation day 4–5", "file": "wheat.pdf", "page": 4},
+        {"what": "hardening 10/14 days, 14–17 days light irrigation, cycles 30–35 mm every 7–9 days on sands, 40–45 mm every 10–14 days on clays", "file": "wheat.pdf", "page": 5},
+        {"what": "stop when the peduncle turns yellow", "file": "wheat.pdf", "page": 5}
+      ],
+      "review_note": "assumed_emergence_day (7) is not in the sources."
+    },
+    "potatoes": {"summer": false}
+  },
+
+  "labels": {
+    "rain_last": "Rain, last {days} days",
+    "rain_next": "Rain forecast, next {days} days",
+    "rain_day": "Biggest forecast day",
+    "rain_hours": "Rain, next {hours} hours",
+    "wind_hours": "Wind, next {hours} hours",
+    "temp_max": "Highest forecast",
+    "temp_min": "Lowest forecast",
+    "dry_run": "Dry days in a row",
+    "gauge_days": "Days from your rain gauge",
+    "seasonal": "Rain next {months} months vs normal",
+    "days_since_planting": "Days since planting",
+    "date": "Date",
+    "band": "Farm altitude band",
+    "source": "Source"
+  },
+
+  "messages": {
+    "gauge_note": " Your rain gauge readings were used.",
+    "plant_now": {"severity": "good", "title": "{crop}: plant now", "body": "{rain} mm of rain in the last {days} days and more rain on the way means the soil is likely ready — check with a hoe before planting.{gauge}"},
+    "wait_for_rain": {"severity": "watch", "title": "{crop}: wait", "body": "Only {rain} mm fell in the last {days} days; wait until at least {need} mm has fallen before planting.{gauge}"},
+    "wait_dry_ahead": {"severity": "watch", "title": "{crop}: wait", "body": "Only {next} mm of rain is forecast for the next {days} days, so young plants could dry out; wait for steadier rain.{gauge}"},
+    "maize_october_go": {"severity": "good", "title": "Maize: early planting possible", "body": "{rain} mm fell in {days} days, more than the {need} mm October planting needs — likely ready, but check the soil is wet to 45 cm on clay or 60 cm on sand.{gauge}"},
+    "maize_october_wait": {"severity": "watch", "title": "Maize: wait or irrigate", "body": "October planting needs more than {need} mm of rain within {days} days, or irrigation; only {rain} mm has fallen.{gauge}"},
+    "maize_november_go": {"severity": "good", "title": "Maize: plant in the next 2 days", "body": "{rain} mm has fallen: if a hoe test shows wet soil to 30 cm on clay or 50 cm on sand, plant as much as you can in {within} days, then wait for more rain.{gauge}"},
+    "maize_dry_plant": {"severity": "act_now", "title": "Maize: dry plant now", "body": "No planting rain has come by the second week of November, so dry plant at {depth} deep and the seed will wait for rain."},
+    "maize_cost_of_waiting": {"severity": "watch", "title": "Maize: each day of waiting costs yield", "body": "After the first week of November you lose about {kg} kg/ha for every day you wait — about {total} kg/ha so far."},
+    "soy_late": {"severity": "watch", "title": "Soyabeans: late planting", "body": "Planting after mid-December means fewer nodes and pods, so plant as soon as you can or choose another crop."},
+    "groundnuts_late": {"severity": "watch", "title": "Groundnuts: late planting", "body": "Groundnuts should be planted before the end of November; late crops may not fill their pods before the rains end."},
+    "sugar_beans_go": {"severity": "good", "title": "Sugar beans: plant now", "body": "{rain} mm of rain in the last {days} days is more than the {need} mm sugar beans need — plant into the cool, moist soil.{gauge}"},
+    "sugar_beans_wait": {"severity": "watch", "title": "Sugar beans: wait or irrigate", "body": "Sugar beans need more than {need} mm of rain or irrigation before planting; only {rain} mm has fallen.{gauge}"},
+    "sugar_beans_rain_flowering": {"severity": "watch", "title": "Sugar beans: rain at flowering or maturity", "body": "{rain} mm of rain is forecast while your beans are flowering or ripening, which can make flowers drop and pods rot — do not irrigate now."},
+    "wheat_window": {"severity": "good", "title": "Wheat: planting time", "body": "Mid-April to the end of May is the time to plant wheat{best}."},
+    "wheat_best_note": ", and the first two weeks of May give the best yields on the highveld",
+    "wheat_late": {"severity": "act_now", "title": "Wheat: late planting", "body": "Every day after May costs about {kg} kg/ha — about {total} kg/ha so far."},
+    "wheat_sprouting": {"severity": "act_now", "title": "Wheat: rain on ripe grain", "body": "{rain} mm of rain is forecast while your wheat is mature, which can make grain sprout in the ear — harvest as soon as you can."},
+    "wheat_frost_stage": {"severity": "act_now", "title": "Wheat: frost at {stage}", "body": "A low of {temp} °C is forecast on {date} while your wheat is {stage}, which can leave the ears empty."},
+    "stage_flowering": "flowering",
+    "stage_grain_fill": "filling grain",
+    "dry_spell": {"severity": "act_now", "title": "Dry spell ahead", "body": "{days} days in a row with less than {mm} mm each are forecast from {date}: mulch (Pfumvudza/Intwasa), delay top-dressing and scout for crop stress."},
+    "heavy_rain": {"severity": "act_now", "title": "Heavy rain forecast", "body": "{rain} mm is forecast on {date}: check drainage and hold back fertiliser so it does not wash away."},
+    "spray_good": {"severity": "good", "title": "Good time to spray", "body": "The next {hours} hours look dry ({rain} mm) and calm (wind up to {wind} km/h)."},
+    "spray_bad": {"severity": "watch", "title": "Not a good time to spray", "body": "{rain} mm of rain or wind up to {wind} km/h in the next {hours} hours could wash off or blow away the spray."},
+    "topdress_good": {"severity": "good", "title": "Good time to top-dress", "body": "The soil is moist ({rain} mm in the last {days} days) and no heavy rain is forecast for the next {next} days.{gauge}"},
+    "topdress_dry": {"severity": "watch", "title": "Wait to top-dress", "body": "Only {rain} mm fell in the last {days} days, so the soil may be too dry for fertiliser to work; wait for rain.{gauge}"},
+    "topdress_heavy": {"severity": "watch", "title": "Wait to top-dress", "body": "{rain} mm of rain is forecast in the next {next} days, which could wash fertiliser away; wait until it has passed."},
+    "heat": {"severity": "watch", "title": "{crop}: heat stress risk", "body": "Up to {temp} °C is forecast on {date}; at flowering, more than {limit} °C can {effect}."},
+    "heat_effect_default": "stress the crop and cut the yield",
+    "cold_flowering": {"severity": "watch", "title": "{crop}: too cold for flowering", "body": "A low of {temp} °C is forecast on {date}; below {limit} °C flowers and pods can fail."},
+    "cold_growth": {"severity": "watch", "title": "{crop}: slow growth", "body": "A low of {temp} °C is forecast on {date}; growth slows below {limit} °C."},
+    "frost": {"severity": "act_now", "title": "Frost risk", "body": "A low of {temp} °C is forecast on {date}: protect {crops} from frost."},
+    "seasonal_below": {"severity": "watch", "title": "Drier season ahead", "body": "Rain over the next {months} months looks below normal for your area ({percent}%), so choose earlier-maturing varieties and drought-tolerant crops such as {crops}."},
+    "irrigation": {"severity": "good", "title": "Wheat irrigation: day {day}", "body": "{instruction}"},
+    "irr_field_capacity": "Wet the soil to field capacity, about 1.2 m deep, so the seed can germinate.",
+    "irr_crust": "Give a light irrigation now to break any crust so seedlings can come up.",
+    "irr_establish": "Keep the topsoil moist until the crop has emerged.",
+    "irr_hardening": "Hardening: do not irrigate until about day {until}, so roots grow down.",
+    "irr_crown": "Give a light irrigation now to help crown roots and tillers grow; this is also the time to top-dress.",
+    "irr_cycle": "Apply about {mm} mm every {every} days ({rain} mm of rain fell in the last {window} days, already taken off). Stop when the neck below the ear turns yellow.",
+    "irr_stop": "If the neck below the ear has turned yellow, stop irrigating — more water will not help the grain."
+  }
+}
