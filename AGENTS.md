@@ -53,3 +53,18 @@ PROJECT CONTEXT — Easy Farm
 - Regenerate icon/splash: `flutter test tool/generate_brand_assets_test.dart`, then
   `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
 - Regenerate screenshots: `flutter test tool/screenshots_test.dart --update-goldens`.
+
+## Notes added after the weather task (Prompt 3)
+
+- Weather advice engine: `lib/features/weather/domain/` (pure Dart). All thresholds, crop rules and
+  advice sentences are in `assets/data/weather_rules.json` — change values there, not in code.
+  Tests use the real JSON plus fixtures in `test/fixtures/weather/` (regenerate with
+  `dart run tool/make_weather_fixtures.dart`).
+- `WeatherRepository` (`lib/features/weather/data/weather_repository.dart`) hides the source.
+  Today: Open-Meteo direct (free, no key, CC BY 4.0 — keep the attribution on the weather screen).
+  For commercial use or the Easy Farm backend (Prompt 8), implement another `WeatherSource`.
+- Farms (location, elevation, soil, irrigation, crops + planting dates) and the rain gauge are in the
+  Hive-backed `JsonStore` (`lib/core/storage/json_store.dart`); tests use `MemoryJsonStore`.
+- `assets/data/districts.json` coordinates and regions are approximate and need AGRITEX review.
+- `flutter_local_notifications` is pinned to 22.x: 23.x needs compileSdk 37 / AGP 9.1.
+- Weather alerts are evaluated only while the app is open (no background job yet).

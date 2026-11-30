@@ -1,15 +1,13 @@
 // Renders screenshots of the main screens to docs/screens/ with the real
-// bundled font. Not part of `flutter test`; run when the UI changes:
+// bundled font and fixture weather (no network). Not part of `flutter test`:
 //
 //   flutter test tool/screenshots_test.dart --update-goldens
 import 'dart:io';
 
-import 'package:easy_farm/app/app.dart';
 import 'package:easy_farm/core/settings/app_settings.dart';
-import 'package:easy_farm/data/providers.dart';
+import 'package:easy_farm/core/storage/json_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/helpers.dart';
@@ -45,22 +43,16 @@ void main() {
 
   for (final (mode, name) in [(ThemeMode.light, 'light'), (ThemeMode.dark, 'dark')]) {
     testWidgets('screens in $name mode', (tester) async {
-      tester.view.physicalSize = const Size(1080, 2340);
-      tester.view.devicePixelRatio = 2.625;
-      addTearDown(tester.view.reset);
-      final container = ProviderContainer(overrides: [
-        assetBundleProvider.overrideWithValue(DiskBundle()),
-        initialSettingsProvider.overrideWithValue(
-          const AppSettings(regionId: 'IV', onboardingDone: true).copyWith(themeMode: mode),
-        ),
-      ]);
-      addTearDown(container.dispose);
       const key = Key('screen');
-      await tester.pumpWidget(UncontrolledProviderScope(
-        container: container,
-        child: const RepaintBoundary(key: key, child: EasyFarmApp()),
-      ));
-      await settle(tester);
+      final store = MemoryJsonStore();
+      await seedFarm(store);
+      await pumpEasyFarm(
+        tester,
+        settings: const AppSettings(regionId: 'IIA', onboardingDone: true),
+        themeMode: mode,
+        store: store,
+        boundaryKey: key,
+      );
 
       Future<void> shot(String file) async {
         await _precacheImages(tester);
@@ -70,6 +62,11 @@ void main() {
       Finder tab(String label) => find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
       await shot('home');
+      await tester.tap(find.byKey(const Key('weatherCard')));
+      await settle(tester);
+      await shot('weather');
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
       await tester.tap(tab('Crops'));
       await settle(tester);
       await shot('crops');

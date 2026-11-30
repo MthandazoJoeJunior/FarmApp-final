@@ -105,6 +105,7 @@ Future<ProviderContainer> pumpEasyFarm(
   LocationService? location,
   NotificationService? notifications,
   DateTime? now,
+  Key? boundaryKey,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 2.625;
@@ -123,7 +124,9 @@ Future<ProviderContainer> pumpEasyFarm(
   addTearDown(container.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(
     container: container,
-    child: EasyFarmApp(initialLocation: initialLocation),
+    child: boundaryKey == null
+        ? EasyFarmApp(initialLocation: initialLocation)
+        : RepaintBoundary(key: boundaryKey, child: EasyFarmApp(initialLocation: initialLocation)),
   ));
   await settle(tester);
   return container;

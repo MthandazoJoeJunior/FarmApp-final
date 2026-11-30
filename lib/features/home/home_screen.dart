@@ -13,7 +13,9 @@ import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
 import '../crop_guides/planting_calendar.dart';
+import '../weather/domain/advice.dart';
 import '../weather/presentation/weather_summary_card.dart';
+import '../weather/weather_providers.dart';
 
 /// Home tab: greeting, region chip, weather, what to plant now, and the
 /// single primary action "Check my crop".
@@ -30,6 +32,7 @@ class HomeScreen extends ConsumerWidget {
     final settings = ref.watch(appSettingsProvider);
     final data = combineAsync(ref.watch(regionCatalogProvider), ref.watch(cropCatalogProvider));
     final time = now ?? DateTime.now();
+    final report = ref.watch(adviceProvider).value;
     final greeting = time.hour < 12
         ? l10n.greetingMorning
         : time.hour < 17
@@ -59,9 +62,13 @@ class HomeScreen extends ConsumerWidget {
               for (final rec in region?.recommendations ?? const <RegionRecommendation>[])
                 ?crops.byId(rec.cropId),
             ];
+            // With weather for the farm, use the live planting signal; otherwise the calendar.
             final plantNow = [
               for (final c in regionCrops)
-                if (plantingTiming(c, time.month) == PlantingTiming.now) c,
+                if (report != null
+                    ? report.plantingFor(c.id).signal == PlantingSignal.plantNow
+                    : plantingTiming(c, time.month) == PlantingTiming.now)
+                  c,
             ];
             final upcoming = plantNow.isEmpty ? nextToPlant(regionCrops, time.month) : const <Crop>[];
 

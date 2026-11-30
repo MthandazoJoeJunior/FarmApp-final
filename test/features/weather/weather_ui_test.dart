@@ -44,6 +44,9 @@ void main() {
     expect(find.text('Next 3 days: 10 mm of rain'), findsOneWidget);
     expect(find.text('Maize: plant in the next 2 days'), findsOneWidget);
     expect(find.text('Updated just now'), findsOneWidget);
+    // "What to plant now" follows the live signal: sorghum opens on 25 November.
+    expect(find.widgetWithText(ActionChip, 'Soyabeans'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'Sorghum'), findsNothing);
 
     await tester.tap(find.byKey(const Key('weatherCard')));
     await settle(tester);
