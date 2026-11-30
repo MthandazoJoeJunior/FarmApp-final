@@ -258,10 +258,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDiseaseInfo => 'No disease information yet for this crop.';
 
   @override
-  String get seedCatalogueComingSoon =>
-      'A full seed catalogue with prices and suppliers is coming soon.';
-
-  @override
   String get guidanceNote =>
       'This is guidance, not a guarantee. For advice on your farm, talk to your AGRITEX extension officer or a seed company agronomist.';
 
@@ -787,4 +783,328 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weatherAlertsDenied =>
       'Notifications are not allowed on this phone.';
+
+  @override
+  String get seedTopPicks => 'Top picks for your farm';
+
+  @override
+  String get seedTopPicksNeedRegion =>
+      'Choose your region to see the best varieties for your farm.';
+
+  @override
+  String seedReasonLateStart(int days) {
+    return 'Matures in about $days days, which suits your late start';
+  }
+
+  @override
+  String get seedReasonDrought =>
+      'Drought tolerant, which helps if the season is drier than normal';
+
+  @override
+  String seedReasonHighYield(String yield) {
+    return 'High yield potential (up to $yield t/ha) for a wetter season';
+  }
+
+  @override
+  String seedReasonDisease(String disease) {
+    return 'Tolerates $disease, a concern on your farm';
+  }
+
+  @override
+  String seedReasonFits(int days, int left) {
+    return 'Matures in about $days days, which fits the $left days left in your season';
+  }
+
+  @override
+  String seedReasonListed(String region, String water) {
+    return 'Listed by the seed company for $region ($water)';
+  }
+
+  @override
+  String get seedReasonRegionUnknown =>
+      'The seed company does not say which regions it suits — check before buying';
+
+  @override
+  String get seedReasonDaysUnknown => 'Days to maturity are not published';
+
+  @override
+  String seedReasonNoneFit(int days, int left) {
+    return 'Even this needs about $days days and only $left are left — think about irrigation or another crop';
+  }
+
+  @override
+  String get seedSpreadTitle => 'Spread the risk';
+
+  @override
+  String seedSpreadFull(String main, String earlier, String later) {
+    return 'Plant about half your maize with $main, a quarter with the earlier $earlier and a quarter with the later $later. Plant $later first and $earlier last.';
+  }
+
+  @override
+  String seedSpreadEarlier(String main, String earlier) {
+    return 'Plant about three quarters of your maize with $main and a quarter with the earlier $earlier. Plant $earlier last.';
+  }
+
+  @override
+  String seedSpreadLater(String main, String later) {
+    return 'Plant about three quarters of your maize with $main and a quarter with the later $later. Plant $later first.';
+  }
+
+  @override
+  String get seedTryNew =>
+      'Try a new hybrid on a small area to compare it with the ones you know.';
+
+  @override
+  String get seedCertifiedTip =>
+      'Buy certified seed in sealed, labelled bags from registered agro-dealers.';
+
+  @override
+  String get seedNotSponsored =>
+      'Easy Farm is not sponsored by any seed company. Varieties are ranked on how well they fit your farm only.';
+
+  @override
+  String get seedSponsored => 'Sponsored';
+
+  @override
+  String get seedNoVarieties =>
+      'No checked varieties yet for this crop. Ask your agro-dealer or AGRITEX officer.';
+
+  @override
+  String get seedAllVarieties => 'All varieties';
+
+  @override
+  String get seedFilterCompany => 'Company';
+
+  @override
+  String get seedFilterMaturity => 'Maturity';
+
+  @override
+  String get seedFilterWater => 'Water';
+
+  @override
+  String get seedAny => 'Any';
+
+  @override
+  String get seedDryland => 'dryland';
+
+  @override
+  String get seedIrrigated => 'irrigated';
+
+  @override
+  String get seedDrylandLabel => 'Dryland';
+
+  @override
+  String get seedIrrigatedLabel => 'Irrigated';
+
+  @override
+  String get maturityUltraEarly => 'Ultra-early';
+
+  @override
+  String get maturityVeryEarly => 'Very early';
+
+  @override
+  String get maturityEarly => 'Early';
+
+  @override
+  String get maturityMedium => 'Medium';
+
+  @override
+  String get maturityLate => 'Late';
+
+  @override
+  String get bandLowveld => 'lowveld';
+
+  @override
+  String get bandMiddleveld => 'middleveld';
+
+  @override
+  String get bandHighveld => 'highveld';
+
+  @override
+  String seedDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String seedDaysBand(String days, String band) {
+    return '$days days in the $band';
+  }
+
+  @override
+  String seedYield(String t) {
+    return 'Up to $t t/ha';
+  }
+
+  @override
+  String get seedDroughtHigh => 'Drought tolerant';
+
+  @override
+  String get seedDroughtMedium => 'Some drought tolerance';
+
+  @override
+  String get seedClimateSmart => 'Climate-smart';
+
+  @override
+  String seedDiseaseT(String disease) {
+    return '$disease: tolerant';
+  }
+
+  @override
+  String seedDiseaseMT(String disease) {
+    return '$disease: moderately tolerant';
+  }
+
+  @override
+  String get seedInactive =>
+      'Not on the company\'s current list — it may no longer be sold.';
+
+  @override
+  String get seedNeedsReview => 'Some details are still being checked.';
+
+  @override
+  String get seedCompanyUnknown => 'Seed company not named';
+
+  @override
+  String get seedDetailCompany => 'Company';
+
+  @override
+  String get seedDetailMaturity => 'Maturity';
+
+  @override
+  String get seedDetailDays => 'Days to maturity';
+
+  @override
+  String get seedDetailRegionsDryland => 'Regions (dryland)';
+
+  @override
+  String get seedDetailRegionsIrrigated => 'Regions (irrigated)';
+
+  @override
+  String get seedNotPublished => 'Not published';
+
+  @override
+  String get seedDetailYield => 'Yield potential';
+
+  @override
+  String get seedDetailSeedRate => 'Seed rate';
+
+  @override
+  String seedKgHa(String range) {
+    return '$range kg/ha';
+  }
+
+  @override
+  String get seedDetailPopulation => 'Plant population';
+
+  @override
+  String seedPlantsHa(String plants) {
+    return '$plants plants/ha';
+  }
+
+  @override
+  String seedPopulationForYield(int t, String plants) {
+    return 'For $t t/ha: about $plants plants per hectare';
+  }
+
+  @override
+  String seedPopulationNoValue(int t) {
+    return 'The Seed Co table has no figure for this hybrid at $t t/ha.';
+  }
+
+  @override
+  String get seedExpectedYield => 'Your expected yield';
+
+  @override
+  String get seedDetailGrowth => 'Growth habit';
+
+  @override
+  String get seedDetailDiseases => 'Disease tolerance';
+
+  @override
+  String seedNoTolerantFor(String disease) {
+    return 'No variety is tolerant to $disease.';
+  }
+
+  @override
+  String get seedDetailNotes => 'Notes';
+
+  @override
+  String get seedDetailSources => 'Sources';
+
+  @override
+  String seedLastChecked(String date) {
+    return 'Last checked $date';
+  }
+
+  @override
+  String get seedCallAgronomist => 'Call agronomist';
+
+  @override
+  String get seedContactAgronomist => 'Contact an agronomist';
+
+  @override
+  String get seedWhereToBuy => 'Where to buy';
+
+  @override
+  String get seedAskAgroDealer =>
+      'Ask your agro-dealer or AGRITEX officer where to buy this seed.';
+
+  @override
+  String seedDocPage(String file, int page) {
+    return '$file, page $page';
+  }
+
+  @override
+  String get finderTitle => 'Variety finder';
+
+  @override
+  String get finderIntro =>
+      'Find seed varieties that suit your area, season and water.';
+
+  @override
+  String get finderProvince => 'Province';
+
+  @override
+  String get finderDistrict => 'District';
+
+  @override
+  String get finderRegion => 'Natural region';
+
+  @override
+  String get finderCrop => 'Crop';
+
+  @override
+  String get finderSeason => 'Season';
+
+  @override
+  String get seasonSummer => 'Summer';
+
+  @override
+  String get seasonWinter => 'Winter';
+
+  @override
+  String get finderWater => 'Water source';
+
+  @override
+  String get finderDroughtOnly => 'Drought-resilient only';
+
+  @override
+  String get finderPlantingDate => 'Planting date';
+
+  @override
+  String finderResults(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n varieties',
+      one: '1 variety',
+      zero: 'No varieties match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantNowVariety(String variety) {
+    return 'Try $variety';
+  }
 }

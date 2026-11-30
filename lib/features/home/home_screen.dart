@@ -13,6 +13,7 @@ import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
 import '../crop_guides/planting_calendar.dart';
+import '../seeds/seed_providers.dart';
 import '../weather/domain/advice.dart';
 import '../weather/presentation/weather_summary_card.dart';
 import '../weather/weather_providers.dart';
@@ -100,15 +101,10 @@ class HomeScreen extends ConsumerWidget {
                       : null,
                   child: plantNow.isEmpty
                       ? null
-                      : Wrap(
-                          spacing: Spacing.sm,
-                          runSpacing: Spacing.sm,
+                      : Column(
                           children: [
-                            for (final c in plantNow)
-                              ActionChip(
-                                label: Text(c.name),
-                                onPressed: () => context.go(AppRoutes.crop(c.id)),
-                              ),
+                            // Region crop + weather signal + top seed variety for the farm.
+                            for (final c in plantNow.take(4)) _PlantNowRow(crop: c),
                           ],
                         ),
                 ),
@@ -131,6 +127,28 @@ class HomeScreen extends ConsumerWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+class _PlantNowRow extends ConsumerWidget {
+  const _PlantNowRow({required this.crop});
+
+  final Crop crop;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final top = ref.watch(seedRecommendationProvider(crop.id)).value?.top;
+    final variety = top == null || top.isEmpty ? null : top.first.variety;
+    return ListTile(
+      key: Key('plantNow_${crop.id}'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.grass_outlined),
+      title: Text(crop.name),
+      subtitle: variety == null ? null : Text(l10n.plantNowVariety(variety.name)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.go(AppRoutes.crop(crop.id)),
     );
   }
 }

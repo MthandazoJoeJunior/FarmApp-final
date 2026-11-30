@@ -203,11 +203,11 @@ class SeedRecommender {
         reasons.add(SeedReason(ReasonCode.lateStart, {'days': dMax}));
       }
       if (below) {
-        if (v.droughtTolerance == Tolerance.high) score += 3;
-        if (v.droughtTolerance == Tolerance.medium) score += 1;
+        if (v.droughtTolerance == StressTolerance.high) score += 3;
+        if (v.droughtTolerance == StressTolerance.medium) score += 1;
         if (v.climateSmart) score += 1;
         if (dMax != null) score += (170 - dMax) * 0.05;
-        if (v.droughtTolerance == Tolerance.high || v.climateSmart) reasons.add(const SeedReason(ReasonCode.droughtTolerant));
+        if (v.droughtTolerance == StressTolerance.high || v.climateSmart) reasons.add(const SeedReason(ReasonCode.droughtTolerant));
       } else if (above) {
         score += (v.yieldPotentialTHa ?? 0) * 0.3;
         if (dMax != null) score += (dMax - 120) * 0.05;

@@ -26,7 +26,17 @@ class CropsScreen extends ConsumerWidget {
 
     return BackToHomeTab(
       child: Scaffold(
-        appBar: EasyFarmAppBar(title: l10n.cropsTitle),
+        appBar: EasyFarmAppBar(
+          title: l10n.cropsTitle,
+          actions: [
+            IconButton(
+              key: const Key('openVarietyFinder'),
+              tooltip: l10n.finderTitle,
+              icon: const Icon(Icons.manage_search),
+              onPressed: () => context.push(AppRoutes.varietyFinder),
+            ),
+          ],
+        ),
         body: AsyncValueView<(RegionCatalog, CropCatalog)>(
           value: data,
           onRetry: () => ref

@@ -526,12 +526,6 @@ abstract class AppLocalizations {
   /// **'No disease information yet for this crop.'**
   String get noDiseaseInfo;
 
-  /// No description provided for @seedCatalogueComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'A full seed catalogue with prices and suppliers is coming soon.'**
-  String get seedCatalogueComingSoon;
-
   /// No description provided for @guidanceNote.
   ///
   /// In en, this message translates to:
@@ -1407,6 +1401,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are not allowed on this phone.'**
   String get weatherAlertsDenied;
+
+  /// No description provided for @seedTopPicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Top picks for your farm'**
+  String get seedTopPicks;
+
+  /// No description provided for @seedTopPicksNeedRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your region to see the best varieties for your farm.'**
+  String get seedTopPicksNeedRegion;
+
+  /// No description provided for @seedReasonLateStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures in about {days} days, which suits your late start'**
+  String seedReasonLateStart(int days);
+
+  /// No description provided for @seedReasonDrought.
+  ///
+  /// In en, this message translates to:
+  /// **'Drought tolerant, which helps if the season is drier than normal'**
+  String get seedReasonDrought;
+
+  /// No description provided for @seedReasonHighYield.
+  ///
+  /// In en, this message translates to:
+  /// **'High yield potential (up to {yield} t/ha) for a wetter season'**
+  String seedReasonHighYield(String yield);
+
+  /// No description provided for @seedReasonDisease.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerates {disease}, a concern on your farm'**
+  String seedReasonDisease(String disease);
+
+  /// No description provided for @seedReasonFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures in about {days} days, which fits the {left} days left in your season'**
+  String seedReasonFits(int days, int left);
+
+  /// No description provided for @seedReasonListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed by the seed company for {region} ({water})'**
+  String seedReasonListed(String region, String water);
+
+  /// No description provided for @seedReasonRegionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The seed company does not say which regions it suits — check before buying'**
+  String get seedReasonRegionUnknown;
+
+  /// No description provided for @seedReasonDaysUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Days to maturity are not published'**
+  String get seedReasonDaysUnknown;
+
+  /// No description provided for @seedReasonNoneFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Even this needs about {days} days and only {left} are left — think about irrigation or another crop'**
+  String seedReasonNoneFit(int days, int left);
+
+  /// No description provided for @seedSpreadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread the risk'**
+  String get seedSpreadTitle;
+
+  /// No description provided for @seedSpreadFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant about half your maize with {main}, a quarter with the earlier {earlier} and a quarter with the later {later}. Plant {later} first and {earlier} last.'**
+  String seedSpreadFull(String main, String earlier, String later);
+
+  /// No description provided for @seedSpreadEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant about three quarters of your maize with {main} and a quarter with the earlier {earlier}. Plant {earlier} last.'**
+  String seedSpreadEarlier(String main, String earlier);
+
+  /// No description provided for @seedSpreadLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant about three quarters of your maize with {main} and a quarter with the later {later}. Plant {later} first.'**
+  String seedSpreadLater(String main, String later);
+
+  /// No description provided for @seedTryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a new hybrid on a small area to compare it with the ones you know.'**
+  String get seedTryNew;
+
+  /// No description provided for @seedCertifiedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy certified seed in sealed, labelled bags from registered agro-dealers.'**
+  String get seedCertifiedTip;
+
+  /// No description provided for @seedNotSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm is not sponsored by any seed company. Varieties are ranked on how well they fit your farm only.'**
+  String get seedNotSponsored;
+
+  /// No description provided for @seedSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get seedSponsored;
+
+  /// No description provided for @seedNoVarieties.
+  ///
+  /// In en, this message translates to:
+  /// **'No checked varieties yet for this crop. Ask your agro-dealer or AGRITEX officer.'**
+  String get seedNoVarieties;
+
+  /// No description provided for @seedAllVarieties.
+  ///
+  /// In en, this message translates to:
+  /// **'All varieties'**
+  String get seedAllVarieties;
+
+  /// No description provided for @seedFilterCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get seedFilterCompany;
+
+  /// No description provided for @seedFilterMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity'**
+  String get seedFilterMaturity;
+
+  /// No description provided for @seedFilterWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get seedFilterWater;
+
+  /// No description provided for @seedAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get seedAny;
+
+  /// No description provided for @seedDryland.
+  ///
+  /// In en, this message translates to:
+  /// **'dryland'**
+  String get seedDryland;
+
+  /// No description provided for @seedIrrigated.
+  ///
+  /// In en, this message translates to:
+  /// **'irrigated'**
+  String get seedIrrigated;
+
+  /// No description provided for @seedDrylandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dryland'**
+  String get seedDrylandLabel;
+
+  /// No description provided for @seedIrrigatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigated'**
+  String get seedIrrigatedLabel;
+
+  /// No description provided for @maturityUltraEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra-early'**
+  String get maturityUltraEarly;
+
+  /// No description provided for @maturityVeryEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Very early'**
+  String get maturityVeryEarly;
+
+  /// No description provided for @maturityEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Early'**
+  String get maturityEarly;
+
+  /// No description provided for @maturityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get maturityMedium;
+
+  /// No description provided for @maturityLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get maturityLate;
+
+  /// No description provided for @bandLowveld.
+  ///
+  /// In en, this message translates to:
+  /// **'lowveld'**
+  String get bandLowveld;
+
+  /// No description provided for @bandMiddleveld.
+  ///
+  /// In en, this message translates to:
+  /// **'middleveld'**
+  String get bandMiddleveld;
+
+  /// No description provided for @bandHighveld.
+  ///
+  /// In en, this message translates to:
+  /// **'highveld'**
+  String get bandHighveld;
+
+  /// No description provided for @seedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String seedDays(String days);
+
+  /// No description provided for @seedDaysBand.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days in the {band}'**
+  String seedDaysBand(String days, String band);
+
+  /// No description provided for @seedYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {t} t/ha'**
+  String seedYield(String t);
+
+  /// No description provided for @seedDroughtHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Drought tolerant'**
+  String get seedDroughtHigh;
+
+  /// No description provided for @seedDroughtMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Some drought tolerance'**
+  String get seedDroughtMedium;
+
+  /// No description provided for @seedClimateSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Climate-smart'**
+  String get seedClimateSmart;
+
+  /// No description provided for @seedDiseaseT.
+  ///
+  /// In en, this message translates to:
+  /// **'{disease}: tolerant'**
+  String seedDiseaseT(String disease);
+
+  /// No description provided for @seedDiseaseMT.
+  ///
+  /// In en, this message translates to:
+  /// **'{disease}: moderately tolerant'**
+  String seedDiseaseMT(String disease);
+
+  /// No description provided for @seedInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the company\'s current list — it may no longer be sold.'**
+  String get seedInactive;
+
+  /// No description provided for @seedNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details are still being checked.'**
+  String get seedNeedsReview;
+
+  /// No description provided for @seedCompanyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed company not named'**
+  String get seedCompanyUnknown;
+
+  /// No description provided for @seedDetailCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get seedDetailCompany;
+
+  /// No description provided for @seedDetailMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity'**
+  String get seedDetailMaturity;
+
+  /// No description provided for @seedDetailDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days to maturity'**
+  String get seedDetailDays;
+
+  /// No description provided for @seedDetailRegionsDryland.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions (dryland)'**
+  String get seedDetailRegionsDryland;
+
+  /// No description provided for @seedDetailRegionsIrrigated.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions (irrigated)'**
+  String get seedDetailRegionsIrrigated;
+
+  /// No description provided for @seedNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published'**
+  String get seedNotPublished;
+
+  /// No description provided for @seedDetailYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Yield potential'**
+  String get seedDetailYield;
+
+  /// No description provided for @seedDetailSeedRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed rate'**
+  String get seedDetailSeedRate;
+
+  /// No description provided for @seedKgHa.
+  ///
+  /// In en, this message translates to:
+  /// **'{range} kg/ha'**
+  String seedKgHa(String range);
+
+  /// No description provided for @seedDetailPopulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant population'**
+  String get seedDetailPopulation;
+
+  /// No description provided for @seedPlantsHa.
+  ///
+  /// In en, this message translates to:
+  /// **'{plants} plants/ha'**
+  String seedPlantsHa(String plants);
+
+  /// No description provided for @seedPopulationForYield.
+  ///
+  /// In en, this message translates to:
+  /// **'For {t} t/ha: about {plants} plants per hectare'**
+  String seedPopulationForYield(int t, String plants);
+
+  /// No description provided for @seedPopulationNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'The Seed Co table has no figure for this hybrid at {t} t/ha.'**
+  String seedPopulationNoValue(int t);
+
+  /// No description provided for @seedExpectedYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Your expected yield'**
+  String get seedExpectedYield;
+
+  /// No description provided for @seedDetailGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth habit'**
+  String get seedDetailGrowth;
+
+  /// No description provided for @seedDetailDiseases.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease tolerance'**
+  String get seedDetailDiseases;
+
+  /// No description provided for @seedNoTolerantFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No variety is tolerant to {disease}.'**
+  String seedNoTolerantFor(String disease);
+
+  /// No description provided for @seedDetailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get seedDetailNotes;
+
+  /// No description provided for @seedDetailSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get seedDetailSources;
+
+  /// No description provided for @seedLastChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked {date}'**
+  String seedLastChecked(String date);
+
+  /// No description provided for @seedCallAgronomist.
+  ///
+  /// In en, this message translates to:
+  /// **'Call agronomist'**
+  String get seedCallAgronomist;
+
+  /// No description provided for @seedContactAgronomist.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact an agronomist'**
+  String get seedContactAgronomist;
+
+  /// No description provided for @seedWhereToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to buy'**
+  String get seedWhereToBuy;
+
+  /// No description provided for @seedAskAgroDealer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agro-dealer or AGRITEX officer where to buy this seed.'**
+  String get seedAskAgroDealer;
+
+  /// No description provided for @seedDocPage.
+  ///
+  /// In en, this message translates to:
+  /// **'{file}, page {page}'**
+  String seedDocPage(String file, int page);
+
+  /// No description provided for @finderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety finder'**
+  String get finderTitle;
+
+  /// No description provided for @finderIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find seed varieties that suit your area, season and water.'**
+  String get finderIntro;
+
+  /// No description provided for @finderProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'Province'**
+  String get finderProvince;
+
+  /// No description provided for @finderDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get finderDistrict;
+
+  /// No description provided for @finderRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural region'**
+  String get finderRegion;
+
+  /// No description provided for @finderCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get finderCrop;
+
+  /// No description provided for @finderSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get finderSeason;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get seasonWinter;
+
+  /// No description provided for @finderWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water source'**
+  String get finderWater;
+
+  /// No description provided for @finderDroughtOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Drought-resilient only'**
+  String get finderDroughtOnly;
+
+  /// No description provided for @finderPlantingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting date'**
+  String get finderPlantingDate;
+
+  /// No description provided for @finderResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No varieties match} =1{1 variety} other{{n} varieties}}'**
+  String finderResults(int n);
+
+  /// No description provided for @plantNowVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {variety}'**
+  String plantNowVariety(String variety);
 }
 
 class _AppLocalizationsDelegate

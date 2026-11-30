@@ -17,6 +17,8 @@ import '../features/support/help_support_screen.dart';
 import '../features/farm/presentation/farm_screen.dart';
 import '../features/weather/presentation/rain_gauge_form_screen.dart';
 import '../features/weather/presentation/weather_screen.dart';
+import '../features/seeds/presentation/variety_detail_screen.dart';
+import '../features/seeds/presentation/variety_finder_screen.dart';
 import 'shell.dart';
 
 /// Route paths.
@@ -37,7 +39,10 @@ abstract final class AppRoutes {
   static const rainGauge = '/weather/rain-gauge';
   static const farm = '/farm';
 
+  static const varietyFinder = '/crops/variety-finder';
+
   static String crop(String cropId) => '/crops/$cropId';
+  static String variety(String varietyId) => '/crops/variety/$varietyId';
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -97,6 +102,11 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
                 builder: (context, state) => const CropsScreen(),
                 routes: [
                   GoRoute(path: 'soil-and-lime', builder: (context, state) => const SoilLimeScreen()),
+                  GoRoute(path: 'variety-finder', builder: (context, state) => const VarietyFinderScreen()),
+                  GoRoute(
+                    path: 'variety/:varietyId',
+                    builder: (context, state) => VarietyDetailScreen(varietyId: state.pathParameters['varietyId']!),
+                  ),
                   GoRoute(
                     path: ':cropId',
                     builder: (context, state) => CropGuideScreen(cropId: state.pathParameters['cropId']!),

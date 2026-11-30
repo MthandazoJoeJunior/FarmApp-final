@@ -21,12 +21,12 @@ enum MaturityGroup {
   }
 }
 
-enum Tolerance { low, medium, high }
+enum StressTolerance { low, medium, high }
 
-Tolerance? _tolerance(String? s) => switch (s) {
-      'low' => Tolerance.low,
-      'medium' => Tolerance.medium,
-      'high' => Tolerance.high,
+StressTolerance? _tolerance(String? s) => switch (s) {
+      'low' => StressTolerance.low,
+      'medium' => StressTolerance.medium,
+      'high' => StressTolerance.high,
       _ => null,
     };
 
@@ -176,8 +176,8 @@ class SeedVariety {
   final List<String>? regionsIrrigated;
   final num? minRainMm;
   final num? maxRainMm;
-  final Tolerance? droughtTolerance;
-  final Tolerance? heatTolerance;
+  final StressTolerance? droughtTolerance;
+  final StressTolerance? heatTolerance;
 
   /// Named on Seed Co's climate-smart list (early/very early or drought tolerant).
   final bool climateSmart;
@@ -203,7 +203,7 @@ class SeedVariety {
 
   List<String>? regionsFor({required bool irrigated}) => irrigated ? regionsIrrigated : regionsDryland;
 
-  bool get droughtResilient => droughtTolerance == Tolerance.high || climateSmart;
+  bool get droughtResilient => droughtTolerance == StressTolerance.high || climateSmart;
 }
 
 class SeedCompany {

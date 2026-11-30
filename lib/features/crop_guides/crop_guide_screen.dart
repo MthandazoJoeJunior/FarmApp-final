@@ -10,6 +10,7 @@ import '../../core/widgets/common.dart';
 import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
+import '../seeds/presentation/seed_varieties_section.dart';
 import '../weather/presentation/planting_status_card.dart';
 import 'widgets/calculators.dart';
 
@@ -124,11 +125,7 @@ class CropGuideScreen extends ConsumerWidget {
                   sections: sections(GuideTab.varieties),
                   facts: crop.varieties,
                   sources: crops.sources,
-                  header: InfoCard(
-                    icon: Icons.inventory_2_outlined,
-                    title: l10n.comingSoon,
-                    body: l10n.seedCatalogueComingSoon,
-                  ),
+                  header: SeedVarietiesSection(cropId: crop.id),
                 ),
               ],
             ),
