@@ -140,3 +140,22 @@ PROJECT CONTEXT — Easy Farm
   same slots for every company, alphabetical, never paid placement. Add only checked official pages.
 - Voice typing: `speech_to_text` behind the `voiceInput` setting (off by default); `SpeechInput` is faked in tests.
 - Chat widget tests: use `waitForReply()` (settle() stops during the pauses between stream events).
+
+## Notes added after the backend and release task (Prompt 8)
+
+- Backend: `backend/` (Dart + shelf, own pubspec; `cd backend && dart test`). Docs: `docs/BACKEND.md`. Claude is
+  called over HTTPS (`lib/src/llm/anthropic.dart`); model, effort and provider are env config; secrets only in env.
+- `contract/` holds the backend's golden responses. `backend/test/contract_test.dart` writes/compares them
+  (`UPDATE_CONTRACT=1 dart test test/contract_test.dart`); `test/integration/backend_integration_test.dart` parses them
+  with the app's own code. Change both sides together.
+- App with `USE_MOCKS=false` + `API_BASE_URL`: `DeviceTokenInterceptor` registers and sends `X-Device-Token`;
+  server errors (`{"error": {code, message}}`) reach the farmer via `ApiError`. Vision calls time out after 20 s.
+- Content updates: `lib/features/content/content_updates.dart` checks `/v1/content/manifest` 5 s after start; files
+  are sha256-checked and parsed with the app's models before `ContentAssetBundle` serves them instead of the bundle.
+  Add a validator there when a new content file is added.
+- Retries: `Outbox` (feedback, ratings, deletions) and queued health scans use `retryDelay` back-off; the runner in
+  `health_providers.dart` retries on reconnect (forced) and every minute (`retryTickProvider`, off in tests).
+- Privacy: consent screen in onboarding (`privacyVersion` in `lib/features/privacy/privacy.dart`; bump it when the
+  notice changes), policy text in `assets/legal/privacy_policy.md`, Settings -> Delete my data.
+- Journeys: `test/journeys/journeys.dart` runs in `flutter test` and on a phone via
+  `integration_test/app_journeys_test.dart`. Release hand-over: `docs/RELEASE_CHECKLIST.md`.

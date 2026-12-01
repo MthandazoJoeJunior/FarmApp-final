@@ -1,8 +1,9 @@
 # `POST /v1/vision/health`: contract for the Easy Farm backend (Prompt 8)
 
 The app never calls a disease provider or an AI model directly, and it holds
-no keys. Until the backend exists, `lib/features/health/data/mock_health_backend.dart`
-answers this endpoint in the app (`USE_MOCKS=true`). Every mock answer has
+no keys. The backend implements this endpoint in `backend/lib/src/vision.dart`.
+With `USE_MOCKS=true`, `lib/features/health/data/mock_health_backend.dart`
+answers in the app instead. Every mock answer has
 `"mock": true`, and the result screen then says "Demo result … do not act on
 this result".
 

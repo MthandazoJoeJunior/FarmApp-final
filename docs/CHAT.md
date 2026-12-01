@@ -1,9 +1,9 @@
 # Easy Farm Assistant (Chat tab): backend contract and guardrails
 
 The app holds no AI keys and never calls a model directly. It sends the
-conversation and the farm's context to the Easy Farm backend (Prompt 8).
-Until the backend exists, `lib/features/chat/data/mock_chat_backend.dart`
-answers in the app. The mock recognises the test questions below and replies
+conversation and the farm's context to the Easy Farm backend, which is now
+built: `backend/lib/src/chat/` (see `docs/BACKEND.md`). With `USE_MOCKS=true`,
+`lib/features/chat/data/mock_chat_backend.dart` still answers in the app. The mock recognises the test questions below and replies
 with checked text. Every mock reply has `"mock": true`, and the chat shows
 "Demo answer: the Easy Farm Assistant is not connected yet".
 
@@ -70,8 +70,11 @@ and down.
    by the backend so they can be updated. Give them to the model as the main
    source of truth, each with its id and source page.
 2. **Index the PDFs.** Index the PDFs in `docs/sources/` on the backend only.
-   Split them into chunks of about 500 words with file name and PDF page, and
-   retrieve the top few chunks by embedding similarity.
+   Split them into chunks of about 500 words with file name and PDF page
+   (`backend/tool/build_pdf_index.dart`), and retrieve the top few chunks by
+   BM25 keyword search, the same as the content files. That needs no
+   embedding service; embeddings can be added later if search quality needs
+   it.
    - Never send whole PDFs to the model, and never quote long passages.
    - When an answer uses a chunk, end it with one short source line, e.g.
      "Source: Seed Co Maize Growers Guide, p. 16". Use the document titles

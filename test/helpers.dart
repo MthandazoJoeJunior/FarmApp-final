@@ -36,6 +36,9 @@ class DiskBundle extends CachingAssetBundle {
 
 const setUpSettings = AppSettings(regionId: 'IV', onboardingDone: true);
 
+/// Which bundle pumpEasyFarm uses by default; integration_test sets rootBundle.
+AssetBundle Function() defaultTestBundle = DiskBundle.new;
+
 void useInMemoryPrefs() {
   SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
 }
@@ -111,12 +114,14 @@ Future<ProviderContainer> pumpEasyFarm(
   Key? boundaryKey,
   List<Override> overrides = const [],
   Stream<bool>? online,
+  AssetBundle? bundle,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
   final container = ProviderContainer(overrides: [
-    assetBundleProvider.overrideWithValue(DiskBundle()),
+    // On a device (integration_test) the real bundle is passed in; files on disk otherwise.
+    assetBundleProvider.overrideWithValue(bundle ?? defaultTestBundle()),
     initialSettingsProvider.overrideWithValue(
       themeMode == null ? settings : settings.copyWith(themeMode: themeMode),
     ),
