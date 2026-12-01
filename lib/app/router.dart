@@ -29,11 +29,14 @@ import '../features/growth/data/photo_service.dart';
 import '../features/health/presentation/health_capture_screen.dart';
 import '../features/health/presentation/health_result_screen.dart';
 import '../features/health/presentation/symptom_checker_screen.dart';
+import '../features/privacy/privacy.dart';
 import 'shell.dart';
 
 /// Route paths.
 abstract final class AppRoutes {
   static const onboarding = '/welcome';
+  static const consent = '/consent';
+  static const privacy = '/privacy';
   static const regionPicker = '/region';
   static const home = '/home';
   static const crops = '/crops';
@@ -91,7 +94,10 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
       initialLocation: initialLocation,
       redirect: (context, state) {
         final path = state.uri.path;
-        final open = path == AppRoutes.onboarding || path == AppRoutes.regionPicker;
+        final open = path == AppRoutes.onboarding ||
+            path == AppRoutes.regionPicker ||
+            path == AppRoutes.consent ||
+            path == AppRoutes.privacy;
         if (!isSetUp() && !open) return AppRoutes.onboarding;
         return null;
       },
@@ -99,6 +105,12 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
         GoRoute(
           path: AppRoutes.onboarding,
           builder: (context, state) => const OnboardingScreen(),
+        ),
+        GoRoute(path: AppRoutes.consent, builder: (context, state) => const ConsentScreen()),
+        GoRoute(
+          path: AppRoutes.privacy,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => const PrivacyPolicyScreen(),
         ),
         GoRoute(
           path: AppRoutes.regionPicker,

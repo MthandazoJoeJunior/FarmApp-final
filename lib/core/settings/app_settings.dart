@@ -12,6 +12,7 @@ class AppSettings {
     this.themeMode = ThemeMode.system,
     this.weatherAlerts = false,
     this.voiceInput = false,
+    this.privacyAccepted,
   });
 
   /// Natural region id: I, IIA, IIB, III, IV or V. Null until chosen.
@@ -25,16 +26,27 @@ class AppSettings {
   /// Microphone button in the chat (speech to text). Off by default.
   final bool voiceInput;
 
+  /// Version of the privacy notice the farmer agreed to (first-run consent).
+  final String? privacyAccepted;
+
   /// Onboarding is finished only once a region has been chosen.
   bool get isSetUp => onboardingDone && regionId != null;
 
-  AppSettings copyWith({String? regionId, bool? onboardingDone, ThemeMode? themeMode, bool? weatherAlerts, bool? voiceInput}) =>
+  AppSettings copyWith({
+    String? regionId,
+    bool? onboardingDone,
+    ThemeMode? themeMode,
+    bool? weatherAlerts,
+    bool? voiceInput,
+    String? privacyAccepted,
+  }) =>
       AppSettings(
         regionId: regionId ?? this.regionId,
         onboardingDone: onboardingDone ?? this.onboardingDone,
         themeMode: themeMode ?? this.themeMode,
         weatherAlerts: weatherAlerts ?? this.weatherAlerts,
         voiceInput: voiceInput ?? this.voiceInput,
+        privacyAccepted: privacyAccepted ?? this.privacyAccepted,
       );
 
   static Future<AppSettings> load(SettingsStore store) async {
@@ -45,6 +57,7 @@ class AppSettings {
         themeMode: await store.themeMode(),
         weatherAlerts: await store.weatherAlerts(),
         voiceInput: await store.voiceInput(),
+        privacyAccepted: await store.privacyAccepted(),
       );
     } catch (_) {
       return const AppSettings();
@@ -78,6 +91,17 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> setWeatherAlerts(bool on) async {
     state = state.copyWith(weatherAlerts: on);
     await _save(() => _store.setWeatherAlerts(on));
+  }
+
+  Future<void> acceptPrivacy(String version) async {
+    state = state.copyWith(privacyAccepted: version);
+    await _save(() => _store.setPrivacyAccepted(version));
+  }
+
+  /// Back to first launch ("Delete my data").
+  Future<void> resetAll() async {
+    state = const AppSettings();
+    await _save(_store.clearAll);
   }
 
   Future<void> setVoiceInput(bool on) async {

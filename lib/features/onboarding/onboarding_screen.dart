@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/router.dart';
 import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/settings/app_settings.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../privacy/privacy.dart';
 
 /// First launch only: three short pages, then region selection.
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _controller = PageController();
   int _page = 0;
 
@@ -24,7 +27,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _chooseRegion() => context.push('${AppRoutes.regionPicker}?onboarding=1');
+  /// The consent screen comes first until the farmer has agreed to this version.
+  void _chooseRegion() => ref.read(appSettingsProvider).privacyAccepted == privacyVersion
+      ? context.push('${AppRoutes.regionPicker}?onboarding=1')
+      : context.push(AppRoutes.consent);
 
   @override
   Widget build(BuildContext context) {

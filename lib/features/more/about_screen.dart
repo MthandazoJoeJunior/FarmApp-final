@@ -42,6 +42,16 @@ class AboutScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: Spacing.lg),
+          Card(
+            child: ListTile(
+              key: const Key('aboutPrivacy'),
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: Text(l10n.privacyTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.privacy),
+            ),
+          ),
+          const SizedBox(height: Spacing.md),
           DisclaimerBanner(onTalkToExpert: () => context.push(AppRoutes.contacts)),
           const SizedBox(height: Spacing.lg),
           OutlinedButton.icon(

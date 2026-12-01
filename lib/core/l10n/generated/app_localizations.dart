@@ -3730,6 +3730,138 @@ abstract class AppLocalizations {
   /// **'Shows a microphone button. Your phone\'s speech service turns what you say into text.'**
   String get voiceInputBody;
 
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data and Easy Farm'**
+  String get consentTitle;
+
+  /// No description provided for @consentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start, here is what Easy Farm uses and why. You can delete it at any time.'**
+  String get consentIntro;
+
+  /// No description provided for @consentLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get consentLocationTitle;
+
+  /// No description provided for @consentLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you allow it. Rounded to about 1 km and used for your weather and natural region.'**
+  String get consentLocationBody;
+
+  /// No description provided for @consentPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get consentPhotosTitle;
+
+  /// No description provided for @consentPhotosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when you check a crop. Location data is removed first. The checking service deletes them after the check, unless you agree to share them.'**
+  String get consentPhotosBody;
+
+  /// No description provided for @consentChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat questions'**
+  String get consentChatTitle;
+
+  /// No description provided for @consentChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to Easy Farm\'s assistant with your region, district and crops so it can answer. Never your name or phone number.'**
+  String get consentChatBody;
+
+  /// No description provided for @consentPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone'**
+  String get consentPhoneTitle;
+
+  /// No description provided for @consentPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm, plantings, rain readings and chat history stay on this phone.'**
+  String get consentPhoneBody;
+
+  /// No description provided for @consentDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it'**
+  String get consentDeleteTitle;
+
+  /// No description provided for @consentDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, then \"Delete my data\" removes everything on the phone and on Easy Farm\'s server.'**
+  String get consentDeleteBody;
+
+  /// No description provided for @readPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full privacy policy'**
+  String get readPrivacyPolicy;
+
+  /// No description provided for @consentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get consentAgree;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacySettingsTitle;
+
+  /// No description provided for @deleteDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my data'**
+  String get deleteDataTitle;
+
+  /// No description provided for @deleteDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes your farm, checks, photos and chat from this phone and from Easy Farm\'s server'**
+  String get deleteDataSubtitle;
+
+  /// No description provided for @deleteDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your farm, plantings, rain readings, crop checks, photos and chat history from this phone, and asks Easy Farm\'s server to delete what it holds for this phone. It cannot be undone.'**
+  String get deleteDataBody;
+
+  /// No description provided for @deleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteDataConfirm;
+
+  /// No description provided for @deleteDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was deleted.'**
+  String get deleteDataDone;
+
+  /// No description provided for @deleteDataQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted on this phone. Easy Farm\'s server will delete its copy when you are back online.'**
+  String get deleteDataQueued;
+
   /// No description provided for @healthCheckSoonTitle.
   ///
   /// In en, this message translates to:

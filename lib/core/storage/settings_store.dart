@@ -12,6 +12,7 @@ class SettingsStore {
   static const _themeKey = 'theme_mode';
   static const _alertsKey = 'weather_alerts';
   static const _voiceKey = 'chat_voice_input';
+  static const _privacyKey = 'privacy_accepted_version';
 
   Future<String?> selectedRegionId() => _prefs.getString(_regionKey);
 
@@ -35,4 +36,11 @@ class SettingsStore {
   Future<bool> voiceInput() async => await _prefs.getBool(_voiceKey) ?? false;
 
   Future<void> setVoiceInput(bool on) => _prefs.setBool(_voiceKey, on);
+
+  Future<String?> privacyAccepted() => _prefs.getString(_privacyKey);
+
+  Future<void> setPrivacyAccepted(String version) => _prefs.setString(_privacyKey, version);
+
+  /// "Delete my data": every setting goes back to first-launch values.
+  Future<void> clearAll() => _prefs.clear();
 }

@@ -3,6 +3,7 @@ import 'package:easy_farm/features/crop_guides/crop_guide_screen.dart';
 import 'package:easy_farm/features/crop_guides/crops_screen.dart';
 import 'package:easy_farm/features/home/home_screen.dart';
 import 'package:easy_farm/features/onboarding/onboarding_screen.dart';
+import 'package:easy_farm/features/privacy/privacy.dart';
 import 'package:easy_farm/features/region/region_picker_screen.dart';
 import 'package:easy_farm/features/support/help_support_screen.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,12 @@ void main() {
 
       await tester.tap(find.text('Skip'));
       await settle(tester);
+      // Consent comes before anything is chosen or sent.
+      expect(find.byType(ConsentScreen), findsOneWidget);
+      expect(find.text('Your data and Easy Farm'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('acceptPrivacy')));
+      await settle(tester);
+      expect(container.read(appSettingsProvider).privacyAccepted, privacyVersion);
       expect(find.byType(RegionPickerScreen), findsOneWidget);
 
       // A province narrows the list; Matabeleland South only has IV and V.

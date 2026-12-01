@@ -2210,6 +2210,81 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shows a microphone button. Your phone\'s speech service turns what you say into text.';
 
   @override
+  String get consentTitle => 'Your data and Easy Farm';
+
+  @override
+  String get consentIntro =>
+      'Before you start, here is what Easy Farm uses and why. You can delete it at any time.';
+
+  @override
+  String get consentLocationTitle => 'Location';
+
+  @override
+  String get consentLocationBody =>
+      'Only if you allow it. Rounded to about 1 km and used for your weather and natural region.';
+
+  @override
+  String get consentPhotosTitle => 'Photos';
+
+  @override
+  String get consentPhotosBody =>
+      'Only when you check a crop. Location data is removed first. The checking service deletes them after the check, unless you agree to share them.';
+
+  @override
+  String get consentChatTitle => 'Chat questions';
+
+  @override
+  String get consentChatBody =>
+      'Sent to Easy Farm\'s assistant with your region, district and crops so it can answer. Never your name or phone number.';
+
+  @override
+  String get consentPhoneTitle => 'On your phone';
+
+  @override
+  String get consentPhoneBody =>
+      'Your farm, plantings, rain readings and chat history stay on this phone.';
+
+  @override
+  String get consentDeleteTitle => 'Delete it';
+
+  @override
+  String get consentDeleteBody =>
+      'Settings, then \"Delete my data\" removes everything on the phone and on Easy Farm\'s server.';
+
+  @override
+  String get readPrivacyPolicy => 'Read the full privacy policy';
+
+  @override
+  String get consentAgree => 'I agree';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacySettingsTitle => 'Your data';
+
+  @override
+  String get deleteDataTitle => 'Delete my data';
+
+  @override
+  String get deleteDataSubtitle =>
+      'Removes your farm, checks, photos and chat from this phone and from Easy Farm\'s server';
+
+  @override
+  String get deleteDataBody =>
+      'This deletes your farm, plantings, rain readings, crop checks, photos and chat history from this phone, and asks Easy Farm\'s server to delete what it holds for this phone. It cannot be undone.';
+
+  @override
+  String get deleteDataConfirm => 'Delete everything';
+
+  @override
+  String get deleteDataDone => 'Your data was deleted.';
+
+  @override
+  String get deleteDataQueued =>
+      'Deleted on this phone. Easy Farm\'s server will delete its copy when you are back online.';
+
+  @override
   String get healthCheckSoonTitle => 'Health check is coming';
 
   @override

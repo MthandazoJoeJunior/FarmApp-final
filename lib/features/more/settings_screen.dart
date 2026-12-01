@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../app/router.dart';
 
 import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/widgets/common.dart';
+import '../privacy/privacy.dart';
 import '../weather/weather_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -56,6 +60,21 @@ class SettingsScreen extends ConsumerWidget {
                   messenger.showSnackBar(SnackBar(content: Text(l10n.weatherAlertsDenied)));
                 }
               },
+            ),
+          ),
+          SectionHeader(title: l10n.privacySettingsTitle),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  key: const Key('privacyPolicyTile'),
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(l10n.privacyTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(AppRoutes.privacy),
+                ),
+                const DeleteMyDataTile(),
+              ],
             ),
           ),
           SectionHeader(title: l10n.tabChat),
