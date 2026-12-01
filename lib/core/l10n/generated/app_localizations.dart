@@ -2998,6 +2998,18 @@ abstract class AppLocalizations {
   /// **'There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.'**
   String get diseaseNoCure;
 
+  /// No description provided for @healthReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop check is ready'**
+  String get healthReadyTitle;
+
+  /// No description provided for @healthReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm checked {count, plural, =1{your {crop} photos} other{{count} crop checks}}.'**
+  String healthReadyBody(int count, String crop);
+
   /// No description provided for @healthCheckSoonTitle.
   ///
   /// In en, this message translates to:

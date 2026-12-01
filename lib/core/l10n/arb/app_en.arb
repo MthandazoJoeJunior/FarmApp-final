@@ -593,6 +593,9 @@
   "diseaseThreshold": "When to spray",
   "diseaseNoCureLabel": "No cure",
   "diseaseNoCure": "There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.",
+  "healthReadyTitle": "Your crop check is ready",
+  "healthReadyBody": "Easy Farm checked {count, plural, =1{your {crop} photos} other{{count} crop checks}}.",
+  "@healthReadyBody": {"placeholders": {"count": {"type": "int"}, "crop": {"type": "String"}}},
   "healthCheckSoonTitle": "Health check is coming",
   "healthCheckSoonPage": "Soon you will be able to photograph a leaf and check it for pests, diseases and nutrient shortages. Until then, compare with the pictures in the crop guide's Diseases tab or ask your AGRITEX officer."
 }

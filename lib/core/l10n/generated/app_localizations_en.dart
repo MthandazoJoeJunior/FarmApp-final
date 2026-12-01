@@ -1753,6 +1753,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.';
 
   @override
+  String get healthReadyTitle => 'Your crop check is ready';
+
+  @override
+  String healthReadyBody(int count, String crop) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count crop checks',
+      one: 'your $crop photos',
+    );
+    return 'Easy Farm checked $_temp0.';
+  }
+
+  @override
   String get healthCheckSoonTitle => 'Health check is coming';
 
   @override
