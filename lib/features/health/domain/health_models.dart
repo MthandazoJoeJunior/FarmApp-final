@@ -202,6 +202,7 @@ class HealthScan {
     this.followUpAnswers = const {},
     this.feedback,
     this.feedbackSent = false,
+    this.plantPhotoIndex,
   });
 
   factory HealthScan.fromJson(Map<String, dynamic> j) => HealthScan(
@@ -222,6 +223,7 @@ class HealthScan {
         },
         feedback: j['feedback'] == null ? null : HealthFeedback.fromJson((j['feedback'] as Map).cast<String, dynamic>()),
         feedbackSent: j['feedback_sent'] as bool? ?? false,
+        plantPhotoIndex: j['plant_photo'] as int?,
       );
 
   final String id;
@@ -241,6 +243,10 @@ class HealthScan {
   final Map<String, bool> followUpAnswers;
   final HealthFeedback? feedback;
   final bool feedbackSent;
+
+  /// Index in [photoPaths] of the whole-plant photo, if one was taken
+  /// (it can also be used for the Growth check).
+  final int? plantPhotoIndex;
 
   HealthScan copyWith({
     HealthScanState? state,
@@ -263,6 +269,7 @@ class HealthScan {
         followUpAnswers: followUpAnswers ?? this.followUpAnswers,
         feedback: feedback ?? this.feedback,
         feedbackSent: feedbackSent ?? this.feedbackSent,
+        plantPhotoIndex: plantPhotoIndex,
       );
 
   Map<String, dynamic> toJson() => {
@@ -279,5 +286,6 @@ class HealthScan {
         'follow_up_answers': followUpAnswers,
         'feedback': feedback?.toJson(),
         'feedback_sent': feedbackSent,
+        'plant_photo': plantPhotoIndex,
       };
 }

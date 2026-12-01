@@ -25,6 +25,10 @@ import '../features/growth/presentation/planting_detail_screen.dart';
 import '../features/growth/presentation/planting_form_screen.dart';
 import '../features/growth/presentation/scan_result_screen.dart';
 import '../features/growth/presentation/survey_screen.dart';
+import '../features/growth/data/photo_service.dart';
+import '../features/health/presentation/health_capture_screen.dart';
+import '../features/health/presentation/health_result_screen.dart';
+import '../features/health/presentation/symptom_checker_screen.dart';
 import 'shell.dart';
 
 /// Route paths.
@@ -52,7 +56,15 @@ abstract final class AppRoutes {
 
   // Growth check (Scan tab).
   static const newPlanting = '/scan/planting/new';
-  static const healthCheck = '/scan/health';
+  /// Health check capture, optionally for a planting (pre-fills the crop).
+  static String healthCheck({String? plantingId, String? cropId}) {
+    final q = {'planting': ?plantingId, 'crop': ?cropId};
+    return q.isEmpty ? '/scan/health' : Uri(path: '/scan/health', queryParameters: q).toString();
+  }
+
+  static String healthResult(String scanId) => '/scan/health/result/$scanId';
+  static String symptomChecker(String? cropId) =>
+      cropId == null ? '/scan/health/symptoms' : '/scan/health/symptoms?crop=$cropId';
   static String planting(String id) => '/scan/planting/$id';
   static String editPlanting(String id) => '/scan/planting/$id/edit';
   static String measure(String id) => '/scan/planting/$id/measure';
@@ -60,9 +72,11 @@ abstract final class AppRoutes {
   static String survey(String scanId) => '/scan/check/$scanId/survey';
   static String causes(String scanId) => '/scan/check/$scanId/causes';
 
-  /// Contacts, showing the AGRITEX note for [district] when known.
-  static String contactsFor(String? district) =>
-      district == null ? contacts : Uri(path: contacts, queryParameters: {'district': district}).toString();
+  /// Expert directory, the farmer's [district] first; with [scanId] each
+  /// contact can be sent that Health check.
+  static String contactsFor(String? district, {String? scanId}) => district == null && scanId == null
+      ? contacts
+      : Uri(path: contacts, queryParameters: {'district': ?district, 'scan': ?scanId}).toString();
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -139,7 +153,24 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
                 path: AppRoutes.scan,
                 builder: (context, state) => const ScanScreen(),
                 routes: [
-                  GoRoute(path: 'health', builder: (context, state) => const HealthCheckScreen()),
+                  GoRoute(
+                    path: 'health',
+                    builder: (context, state) => HealthCaptureScreen(
+                      plantingId: state.uri.queryParameters['planting'],
+                      cropId: state.uri.queryParameters['crop'],
+                      mockScenario: state.uri.queryParameters['scenario'],
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'result/:scanId',
+                        builder: (context, state) => HealthResultScreen(scanId: state.pathParameters['scanId']!),
+                      ),
+                      GoRoute(
+                        path: 'symptoms',
+                        builder: (context, state) => SymptomCheckerScreen(cropId: state.uri.queryParameters['crop']),
+                      ),
+                    ],
+                  ),
                   GoRoute(path: 'planting/new', builder: (context, state) => const PlantingFormScreen()),
                   GoRoute(
                     path: 'planting/:plantingId',
@@ -151,7 +182,10 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
                       ),
                       GoRoute(
                         path: 'measure',
-                        builder: (context, state) => MeasureScreen(plantingId: state.pathParameters['plantingId']!),
+                        builder: (context, state) => MeasureScreen(
+                          plantingId: state.pathParameters['plantingId']!,
+                          initialPhoto: state.extra is PreparedPhoto ? state.extra! as PreparedPhoto : null,
+                        ),
                       ),
                     ],
                   ),
@@ -182,7 +216,10 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
                 routes: [
                   GoRoute(
                     path: 'contacts',
-                    builder: (context, state) => ContactsScreen(district: state.uri.queryParameters['district']),
+                    builder: (context, state) => ContactsScreen(
+                      district: state.uri.queryParameters['district'],
+                      scanId: state.uri.queryParameters['scan'],
+                    ),
                   ),
                   GoRoute(path: 'help', builder: (context, state) => const HelpSupportScreen()),
                   GoRoute(path: 'about', builder: (context, state) => const AboutScreen()),

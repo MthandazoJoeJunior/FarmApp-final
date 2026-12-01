@@ -9,8 +9,11 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/navigation_guards.dart';
 import '../growth/growth_providers.dart';
 import '../growth/presentation/growth_widgets.dart';
+import '../health/domain/health_models.dart';
+import '../health/health_providers.dart';
+import '../health/presentation/health_widgets.dart';
 
-/// Scan tab: Growth check (plantings and their scans) and the Health check (Prompt 6).
+/// Scan tab: Growth check (plantings and their scans) and Health check.
 class ScanScreen extends ConsumerWidget {
   const ScanScreen({super.key});
 
@@ -18,6 +21,7 @@ class ScanScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final health = ref.watch(healthProvider).value ?? const <HealthScan>[];
     return BackToHomeTab(
       child: Scaffold(
         appBar: EasyFarmAppBar(title: l10n.scanTitle),
@@ -25,9 +29,40 @@ class ScanScreen extends ConsumerWidget {
           value: ref.watch(growthDepsProvider),
           builder: (context, deps) {
             final plantings = [...deps.growth.plantings]..sort((a, b) => b.plantingDate.compareTo(a.plantingDate));
+            final recent = [...health]..sort((a, b) => b.date.compareTo(a.date));
+            final queued = health.where((s) => s.state == HealthScanState.queued).length;
             return ListView(
               padding: Spacing.screen,
               children: [
+                SectionHeader(title: l10n.healthCheckTitle),
+                Text(l10n.healthIntro, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: Spacing.md),
+                FilledButton.icon(
+                  key: const Key('checkMyCrop'),
+                  onPressed: () => context.push(AppRoutes.healthCheck()),
+                  icon: const Icon(Icons.healing_outlined),
+                  label: Text(l10n.checkMyCropButton),
+                ),
+                const SizedBox(height: Spacing.sm),
+                OutlinedButton.icon(
+                  key: const Key('symptomChecker'),
+                  onPressed: () => context.push(AppRoutes.symptomChecker(null)),
+                  icon: const Icon(Icons.checklist),
+                  label: Text(l10n.symptomCheckerButton),
+                ),
+                if (queued > 0) ...[
+                  const SizedBox(height: Spacing.md),
+                  InfoCard(key: const Key('queuedNotice'), icon: Icons.cloud_off_outlined, body: l10n.healthQueuedCount(queued)),
+                ],
+                if (recent.isNotEmpty) ...[
+                  SectionHeader(title: l10n.healthRecent),
+                  for (final s in recent.take(5))
+                    HealthScanTile(
+                      scan: s,
+                      cropName: deps.cropName(s.cropId),
+                      onTap: () => context.push(AppRoutes.healthResult(s.id)),
+                    ),
+                ],
                 SectionHeader(title: l10n.growthCheckTitle),
                 Text(l10n.growthCheckIntro, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: Spacing.md),
@@ -49,42 +84,16 @@ class ScanScreen extends ConsumerWidget {
                     ),
                   ),
                 const SizedBox(height: Spacing.md),
-                FilledButton.icon(
+                FilledButton.tonalIcon(
                   key: const Key('addPlanting'),
                   onPressed: () => context.push(AppRoutes.newPlanting),
                   icon: const Icon(Icons.add),
                   label: Text(l10n.addPlanting),
                 ),
-                SectionHeader(title: l10n.healthCheckTitle),
-                InfoCard(
-                  icon: Icons.healing_outlined,
-                  title: l10n.healthCheckTitle,
-                  body: l10n.healthCheckSoonBody,
-                  trailing: Text(l10n.comingSoon, style: theme.textTheme.labelMedium),
-                  onTap: () => context.push(AppRoutes.healthCheck),
-                ),
               ],
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-/// Placeholder until the Health check is built (Prompt 6).
-class HealthCheckScreen extends StatelessWidget {
-  const HealthCheckScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: EasyFarmAppBar(title: l10n.healthCheckTitle),
-      body: EmptyState(
-        icon: Icons.healing_outlined,
-        title: l10n.healthCheckSoonTitle,
-        message: l10n.healthCheckSoonPage,
       ),
     );
   }

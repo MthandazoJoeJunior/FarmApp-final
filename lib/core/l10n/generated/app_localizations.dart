@@ -3010,6 +3010,528 @@ abstract class AppLocalizations {
   /// **'Easy Farm checked {count, plural, =1{your {crop} photos} other{{count} crop checks}}.'**
   String healthReadyBody(int count, String crop);
 
+  /// No description provided for @checkMyCropButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my crop'**
+  String get checkMyCropButton;
+
+  /// No description provided for @symptomCheckerButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom checker (works offline)'**
+  String get symptomCheckerButton;
+
+  /// No description provided for @healthIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a sick plant. Easy Farm looks for diseases, pests and nutrient shortages and tells you what to do.'**
+  String get healthIntro;
+
+  /// No description provided for @healthRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent crop checks'**
+  String get healthRecent;
+
+  /// No description provided for @healthQueuedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 check is waiting for internet} other{{count} checks are waiting for internet}}'**
+  String healthQueuedCount(int count);
+
+  /// No description provided for @healthCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my crop'**
+  String get healthCaptureTitle;
+
+  /// No description provided for @healthCaptureIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 1–3 photos in daylight: the worst-affected leaf close up (both sides if you can), and the whole plant.'**
+  String get healthCaptureIntro;
+
+  /// No description provided for @healthSlotLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Worst leaf, close up'**
+  String get healthSlotLeaf;
+
+  /// No description provided for @healthSlotLeafBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back of the same leaf (optional)'**
+  String get healthSlotLeafBack;
+
+  /// No description provided for @healthSlotPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole plant (optional)'**
+  String get healthSlotPlant;
+
+  /// No description provided for @healthPhotoOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Good photo'**
+  String get healthPhotoOk;
+
+  /// No description provided for @healthTipBlurry.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is blurry. Hold the phone still, tap the screen on the leaf to focus, and try again.'**
+  String get healthTipBlurry;
+
+  /// No description provided for @healthTipDark.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too dark. Stand with the sun behind you or move into daylight.'**
+  String get healthTipDark;
+
+  /// No description provided for @healthTipSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'The plant is too small in the photo. Move closer so the leaf fills most of the picture.'**
+  String get healthTipSmall;
+
+  /// No description provided for @useAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it anyway'**
+  String get useAnyway;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @healthPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are sent to Easy Farm to check them. Location data is removed first, and photos are not kept unless you agree.'**
+  String get healthPrivacy;
+
+  /// No description provided for @healthSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your photos…'**
+  String get healthSending;
+
+  /// No description provided for @healthQueuedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will check this when you are back online'**
+  String get healthQueuedTitle;
+
+  /// No description provided for @healthQueuedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos are saved on the phone. Easy Farm sends them as soon as you have internet and tells you when the result is ready.'**
+  String get healthQueuedBody;
+
+  /// No description provided for @healthTryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again now'**
+  String get healthTryNow;
+
+  /// No description provided for @healthFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not check these photos'**
+  String get healthFailedTitle;
+
+  /// No description provided for @healthFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong at Easy Farm. Try again later, or use the symptom checker.'**
+  String get healthFailedBody;
+
+  /// No description provided for @healthNotPlantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t see a crop in this photo'**
+  String get healthNotPlantTitle;
+
+  /// No description provided for @healthNotPlantBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a close photo of one leaf in daylight, so the leaf fills most of the picture.'**
+  String get healthNotPlantBody;
+
+  /// No description provided for @healthRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take new photos'**
+  String get healthRetake;
+
+  /// No description provided for @healthDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo result: the Easy Farm checking service is not connected yet. Do not act on this result.'**
+  String get healthDemo;
+
+  /// No description provided for @healthResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop check result'**
+  String get healthResultTitle;
+
+  /// No description provided for @healthStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get healthStatusHealthy;
+
+  /// No description provided for @healthHeadlineHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} looks healthy.'**
+  String healthHeadlineHealthy(String crop);
+
+  /// No description provided for @healthHeadlineLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} shows signs that look like {problem}.'**
+  String healthHeadlineLikely(String crop, String problem);
+
+  /// No description provided for @healthHeadlinePossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} may have {problem}.'**
+  String healthHeadlinePossible(String crop, String problem);
+
+  /// No description provided for @healthHeadlineUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'We are not sure what is wrong with your {crop}.'**
+  String healthHeadlineUnsure(String crop);
+
+  /// No description provided for @healthPossibleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible {label}'**
+  String healthPossibleLabel(String label);
+
+  /// No description provided for @healthUnmappedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm does not have checked advice for this problem yet. Please show the plant to an expert.'**
+  String get healthUnmappedBody;
+
+  /// No description provided for @healthCropMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This may not be {crop}. Check that you picked the right crop.'**
+  String healthCropMismatch(String crop);
+
+  /// No description provided for @confidenceLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely'**
+  String get confidenceLikely;
+
+  /// No description provided for @confidencePossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible'**
+  String get confidencePossible;
+
+  /// No description provided for @confidenceUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsure'**
+  String get confidenceUnsure;
+
+  /// No description provided for @healthConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure: {word}'**
+  String healthConfidence(String word);
+
+  /// No description provided for @healthQuestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help us be more sure'**
+  String get healthQuestionsTitle;
+
+  /// No description provided for @healthQuestionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the plant and answer these questions.'**
+  String get healthQuestionsBody;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @healthExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: {name}'**
+  String healthExample(String name);
+
+  /// No description provided for @healthWhatWeSee.
+  ///
+  /// In en, this message translates to:
+  /// **'What we see'**
+  String get healthWhatWeSee;
+
+  /// No description provided for @healthWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it happens'**
+  String get healthWhy;
+
+  /// No description provided for @healthDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do now'**
+  String get healthDoNow;
+
+  /// No description provided for @healthPrevent.
+  ///
+  /// In en, this message translates to:
+  /// **'How to prevent it next season'**
+  String get healthPrevent;
+
+  /// No description provided for @healthOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other possibilities'**
+  String get healthOthers;
+
+  /// No description provided for @healthOtherLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({word})'**
+  String healthOtherLine(String name, String word);
+
+  /// No description provided for @healthSprayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you need to spray'**
+  String get healthSprayTitle;
+
+  /// No description provided for @healthSprayIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Products with one of these active ingredients are listed for this problem in the Seed Co Farmers Guide:'**
+  String get healthSprayIntro;
+
+  /// No description provided for @healthHarvestInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide value: wait {days} days between the last spray and harvest. Check the label.'**
+  String healthHarvestInterval(int days);
+
+  /// No description provided for @healthTradeNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Example products: {names}'**
+  String healthTradeNames(String names);
+
+  /// No description provided for @healthTolerant.
+  ///
+  /// In en, this message translates to:
+  /// **'Varieties rated tolerant: {names}'**
+  String healthTolerant(String names);
+
+  /// No description provided for @healthDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a guide, not a final diagnosis. An expert who sees the field can tell you for sure.'**
+  String get healthDisclaimer;
+
+  /// No description provided for @expertCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to an expert'**
+  String get expertCardTitle;
+
+  /// No description provided for @expertCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An AGRITEX extension officer or a seed company agronomist can look at the plant and confirm what it is.'**
+  String get expertCardBody;
+
+  /// No description provided for @findExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an expert'**
+  String get findExpert;
+
+  /// No description provided for @shareScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Share scan'**
+  String get shareScan;
+
+  /// No description provided for @measureWithPlantPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure growth with the whole-plant photo'**
+  String get measureWithPlantPhoto;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Was this right?'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it was right'**
+  String get feedbackRight;
+
+  /// No description provided for @feedbackWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'No, it was wrong'**
+  String get feedbackWrong;
+
+  /// No description provided for @feedbackExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'An expert said it was…'**
+  String get feedbackExpert;
+
+  /// No description provided for @feedbackExpertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did the expert say?'**
+  String get feedbackExpertHint;
+
+  /// No description provided for @feedbackConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm may keep these photos to improve crop checks'**
+  String get feedbackConsent;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. This helps Easy Farm get better.'**
+  String get feedbackThanks;
+
+  /// No description provided for @symptomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom checker'**
+  String get symptomTitle;
+
+  /// No description provided for @symptomIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you see on the plant. This works without internet.'**
+  String get symptomIntro;
+
+  /// No description provided for @symptomResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems that match'**
+  String get symptomResults;
+
+  /// No description provided for @symptomNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more signs to see matching problems.'**
+  String get symptomNone;
+
+  /// No description provided for @symptomMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Matches 1 of your signs} other{Matches {count} of your signs}}'**
+  String symptomMatches(int count);
+
+  /// No description provided for @healthHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop checks'**
+  String get healthHistory;
+
+  /// No description provided for @healthStateQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get healthStateQueued;
+
+  /// No description provided for @healthStateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get healthStateFailed;
+
+  /// No description provided for @expertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Experts and contacts'**
+  String get expertsTitle;
+
+  /// No description provided for @expertsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get expertsAll;
+
+  /// No description provided for @expertCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get expertCall;
+
+  /// No description provided for @expertWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get expertWhatsApp;
+
+  /// No description provided for @expertEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get expertEmail;
+
+  /// No description provided for @expertHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: {hours}'**
+  String expertHours(String hours);
+
+  /// No description provided for @expertNational.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole country'**
+  String get expertNational;
+
+  /// No description provided for @shareReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm crop check'**
+  String get shareReportTitle;
+
+  /// No description provided for @healthGrowthStageDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} after the crop came up'**
+  String healthGrowthStageDay(int day);
+
   /// No description provided for @healthCheckSoonTitle.
   ///
   /// In en, this message translates to:

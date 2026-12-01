@@ -39,7 +39,7 @@ class CausesScreen extends ConsumerWidget {
 
           void openLink(CauseLink link) => switch (link) {
                 CauseLink.guide => context.go(AppRoutes.crop(planting.cropId)),
-                CauseLink.healthCheck => context.push(AppRoutes.healthCheck),
+                CauseLink.healthCheck => context.push(AppRoutes.healthCheck(plantingId: planting.id)),
                 CauseLink.soilLime => context.go(AppRoutes.soilAndLime),
                 CauseLink.weather => context.push(AppRoutes.weather),
               };

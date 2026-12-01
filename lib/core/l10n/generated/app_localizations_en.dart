@@ -1767,6 +1767,329 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get checkMyCropButton => 'Check my crop';
+
+  @override
+  String get symptomCheckerButton => 'Symptom checker (works offline)';
+
+  @override
+  String get healthIntro =>
+      'Photograph a sick plant. Easy Farm looks for diseases, pests and nutrient shortages and tells you what to do.';
+
+  @override
+  String get healthRecent => 'Recent crop checks';
+
+  @override
+  String healthQueuedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checks are waiting for internet',
+      one: '1 check is waiting for internet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthCaptureTitle => 'Check my crop';
+
+  @override
+  String get healthCaptureIntro =>
+      'Take 1–3 photos in daylight: the worst-affected leaf close up (both sides if you can), and the whole plant.';
+
+  @override
+  String get healthSlotLeaf => 'Worst leaf, close up';
+
+  @override
+  String get healthSlotLeafBack => 'Back of the same leaf (optional)';
+
+  @override
+  String get healthSlotPlant => 'The whole plant (optional)';
+
+  @override
+  String get healthPhotoOk => 'Good photo';
+
+  @override
+  String get healthTipBlurry =>
+      'The photo is blurry. Hold the phone still, tap the screen on the leaf to focus, and try again.';
+
+  @override
+  String get healthTipDark =>
+      'The photo is too dark. Stand with the sun behind you or move into daylight.';
+
+  @override
+  String get healthTipSmall =>
+      'The plant is too small in the photo. Move closer so the leaf fills most of the picture.';
+
+  @override
+  String get useAnyway => 'Use it anyway';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get healthPrivacy =>
+      'Photos are sent to Easy Farm to check them. Location data is removed first, and photos are not kept unless you agree.';
+
+  @override
+  String get healthSending => 'Checking your photos…';
+
+  @override
+  String get healthQueuedTitle => 'We will check this when you are back online';
+
+  @override
+  String get healthQueuedBody =>
+      'Your photos are saved on the phone. Easy Farm sends them as soon as you have internet and tells you when the result is ready.';
+
+  @override
+  String get healthTryNow => 'Try again now';
+
+  @override
+  String get healthFailedTitle => 'We could not check these photos';
+
+  @override
+  String get healthFailedBody =>
+      'Something went wrong at Easy Farm. Try again later, or use the symptom checker.';
+
+  @override
+  String get healthNotPlantTitle => 'We couldn\'t see a crop in this photo';
+
+  @override
+  String get healthNotPlantBody =>
+      'Take a close photo of one leaf in daylight, so the leaf fills most of the picture.';
+
+  @override
+  String get healthRetake => 'Take new photos';
+
+  @override
+  String get healthDemo =>
+      'Demo result: the Easy Farm checking service is not connected yet. Do not act on this result.';
+
+  @override
+  String get healthResultTitle => 'Crop check result';
+
+  @override
+  String get healthStatusHealthy => 'Healthy';
+
+  @override
+  String healthHeadlineHealthy(String crop) {
+    return 'Your $crop looks healthy.';
+  }
+
+  @override
+  String healthHeadlineLikely(String crop, String problem) {
+    return 'Your $crop shows signs that look like $problem.';
+  }
+
+  @override
+  String healthHeadlinePossible(String crop, String problem) {
+    return 'Your $crop may have $problem.';
+  }
+
+  @override
+  String healthHeadlineUnsure(String crop) {
+    return 'We are not sure what is wrong with your $crop.';
+  }
+
+  @override
+  String healthPossibleLabel(String label) {
+    return 'Possible $label';
+  }
+
+  @override
+  String get healthUnmappedBody =>
+      'Easy Farm does not have checked advice for this problem yet. Please show the plant to an expert.';
+
+  @override
+  String healthCropMismatch(String crop) {
+    return 'This may not be $crop. Check that you picked the right crop.';
+  }
+
+  @override
+  String get confidenceLikely => 'Likely';
+
+  @override
+  String get confidencePossible => 'Possible';
+
+  @override
+  String get confidenceUnsure => 'Unsure';
+
+  @override
+  String healthConfidence(String word) {
+    return 'How sure: $word';
+  }
+
+  @override
+  String get healthQuestionsTitle => 'Help us be more sure';
+
+  @override
+  String get healthQuestionsBody =>
+      'Look at the plant and answer these questions.';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String healthExample(String name) {
+    return 'Example: $name';
+  }
+
+  @override
+  String get healthWhatWeSee => 'What we see';
+
+  @override
+  String get healthWhy => 'Why it happens';
+
+  @override
+  String get healthDoNow => 'What to do now';
+
+  @override
+  String get healthPrevent => 'How to prevent it next season';
+
+  @override
+  String get healthOthers => 'Other possibilities';
+
+  @override
+  String healthOtherLine(String name, String word) {
+    return '$name ($word)';
+  }
+
+  @override
+  String get healthSprayTitle => 'If you need to spray';
+
+  @override
+  String get healthSprayIntro =>
+      'Products with one of these active ingredients are listed for this problem in the Seed Co Farmers Guide:';
+
+  @override
+  String healthHarvestInterval(int days) {
+    return 'Guide value: wait $days days between the last spray and harvest. Check the label.';
+  }
+
+  @override
+  String healthTradeNames(String names) {
+    return 'Example products: $names';
+  }
+
+  @override
+  String healthTolerant(String names) {
+    return 'Varieties rated tolerant: $names';
+  }
+
+  @override
+  String get healthDisclaimer =>
+      'This is a guide, not a final diagnosis. An expert who sees the field can tell you for sure.';
+
+  @override
+  String get expertCardTitle => 'Talk to an expert';
+
+  @override
+  String get expertCardBody =>
+      'An AGRITEX extension officer or a seed company agronomist can look at the plant and confirm what it is.';
+
+  @override
+  String get findExpert => 'Find an expert';
+
+  @override
+  String get shareScan => 'Share scan';
+
+  @override
+  String get measureWithPlantPhoto =>
+      'Measure growth with the whole-plant photo';
+
+  @override
+  String get feedbackTitle => 'Was this right?';
+
+  @override
+  String get feedbackRight => 'Yes, it was right';
+
+  @override
+  String get feedbackWrong => 'No, it was wrong';
+
+  @override
+  String get feedbackExpert => 'An expert said it was…';
+
+  @override
+  String get feedbackExpertHint => 'What did the expert say?';
+
+  @override
+  String get feedbackConsent =>
+      'Easy Farm may keep these photos to improve crop checks';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackThanks => 'Thank you. This helps Easy Farm get better.';
+
+  @override
+  String get symptomTitle => 'Symptom checker';
+
+  @override
+  String get symptomIntro =>
+      'Pick what you see on the plant. This works without internet.';
+
+  @override
+  String get symptomResults => 'Problems that match';
+
+  @override
+  String get symptomNone => 'Pick one or more signs to see matching problems.';
+
+  @override
+  String symptomMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Matches $count of your signs',
+      one: 'Matches 1 of your signs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthHistory => 'Crop checks';
+
+  @override
+  String get healthStateQueued => 'Waiting';
+
+  @override
+  String get healthStateFailed => 'Not checked';
+
+  @override
+  String get expertsTitle => 'Experts and contacts';
+
+  @override
+  String get expertsAll => 'All';
+
+  @override
+  String get expertCall => 'Call';
+
+  @override
+  String get expertWhatsApp => 'WhatsApp';
+
+  @override
+  String get expertEmail => 'Email';
+
+  @override
+  String expertHours(String hours) {
+    return 'Open: $hours';
+  }
+
+  @override
+  String get expertNational => 'Whole country';
+
+  @override
+  String get shareReportTitle => 'Easy Farm crop check';
+
+  @override
+  String healthGrowthStageDay(int day) {
+    return 'Day $day after the crop came up';
+  }
+
+  @override
   String get healthCheckSoonTitle => 'Health check is coming';
 
   @override

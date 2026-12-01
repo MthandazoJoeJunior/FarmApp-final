@@ -270,9 +270,12 @@ class _LoadingSkeletonState extends State<LoadingSkeleton> with SingleTickerProv
 
 /// "Guidance, not a guarantee" note with a way to reach a human expert.
 class DisclaimerBanner extends StatelessWidget {
-  const DisclaimerBanner({super.key, this.onTalkToExpert});
+  const DisclaimerBanner({super.key, this.onTalkToExpert, this.message});
 
   final VoidCallback? onTalkToExpert;
+
+  /// Replaces the default "guidance, not a guarantee" text.
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -294,7 +297,7 @@ class DisclaimerBanner extends StatelessWidget {
               const SizedBox(width: Spacing.md),
               Expanded(
                 child: Text(
-                  l10n.guidanceNote,
+                  message ?? l10n.guidanceNote,
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onTertiaryContainer),
                 ),
               ),

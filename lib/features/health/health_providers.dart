@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -17,9 +18,11 @@ import '../support/experts.dart';
 import '../weather/domain/weather_models.dart';
 import '../weather/weather_providers.dart';
 import 'data/health_service.dart';
+import 'data/share_service.dart';
 import 'domain/crop_protection.dart';
 import 'domain/health_interpretation.dart';
 import 'domain/health_models.dart';
+import 'domain/photo_quality.dart';
 import 'domain/symptom_checker.dart';
 
 Future<Map<String, dynamic>> _asset(Ref ref, String name) async =>
@@ -96,8 +99,10 @@ class HealthDraft {
     this.growthStage,
     this.weatherSummary,
     this.mockScenario,
+    this.plantPhotoIndex,
   });
 
+  final int? plantPhotoIndex;
   final String cropId;
   final List<PreparedPhoto> photos;
   final String? plantingId;
@@ -150,6 +155,7 @@ class HealthController extends AsyncNotifier<List<HealthScan>> {
       regionId: draft.regionId,
       growthStage: draft.growthStage,
       weatherSummary: draft.weatherSummary,
+      plantPhotoIndex: draft.plantPhotoIndex,
     );
     await _put(scan);
     return _send(scan, [for (final p in draft.photos) p.bytes], mockScenario: draft.mockScenario);
@@ -330,3 +336,11 @@ final weatherSummaryProvider = Provider<String?>((ref) {
   ];
   return parts.join('. ');
 });
+
+final shareServiceProvider = Provider<ShareService>((ref) => SharePlusService());
+
+/// Runs the on-device photo checks; off the UI thread in the app.
+typedef PhotoQualityChecker = Future<PhotoQuality> Function(Uint8List bytes);
+
+final photoQualityCheckerProvider =
+    Provider<PhotoQualityChecker>((ref) => (bytes) => Isolate.run(() => checkPhotoQuality(bytes)));

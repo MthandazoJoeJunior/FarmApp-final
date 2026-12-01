@@ -11,6 +11,7 @@ import 'package:easy_farm/features/farm/data/farm_repository.dart';
 import 'package:easy_farm/features/farm/data/location_service.dart';
 import 'package:easy_farm/features/farm/domain/farm.dart';
 import 'package:easy_farm/features/farm/farm_providers.dart';
+import 'package:easy_farm/features/health/health_providers.dart';
 import 'package:easy_farm/features/weather/data/weather_repository.dart';
 import 'package:easy_farm/features/weather/weather_providers.dart';
 import 'package:flutter/foundation.dart';
@@ -108,6 +109,7 @@ Future<ProviderContainer> pumpEasyFarm(
   DateTime? now,
   Key? boundaryKey,
   List<Override> overrides = const [],
+  Stream<bool>? online,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 2.625;
@@ -122,6 +124,8 @@ Future<ProviderContainer> pumpEasyFarm(
     locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
     notificationServiceProvider.overrideWithValue(notifications ?? FakeNotifications()),
     clockProvider.overrideWithValue(() => now ?? fixtureNow),
+    // No connectivity plugin in tests: no change events unless a test sends some.
+    onlineProvider.overrideWith((ref) => online ?? const Stream<bool>.empty()),
     ...overrides,
   ]);
   addTearDown(container.dispose);

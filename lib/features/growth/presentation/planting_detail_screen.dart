@@ -9,6 +9,9 @@ import '../../../core/widgets/common.dart';
 import '../../farm/farm_providers.dart';
 import '../domain/growth_benchmarks.dart';
 import '../growth_providers.dart';
+import '../../health/domain/health_models.dart';
+import '../../health/health_providers.dart';
+import '../../health/presentation/health_widgets.dart';
 import 'growth_widgets.dart';
 
 /// One planting: what to expect today, stages, progress chart and its scans.
@@ -68,6 +71,10 @@ class PlantingDetailScreen extends ConsumerWidget {
           final crop = d.benchmarks.forCrop(p.cropId);
           final expectation = d.benchmarks.expectationFor(p, today);
           final scans = d.growth.scansFor(p.id);
+          final healthScans = [
+            for (final h in ref.watch(healthProvider).value ?? const <HealthScan>[])
+              if (h.plantingId == p.id) h,
+          ]..sort((x, y) => y.date.compareTo(x.date));
           final variety = d.varietyName(p);
           final mature = d.benchmarks.matureHeightFor(p.cropId, variety);
           final stages = d.benchmarks.stagesFor(p);
@@ -176,6 +183,22 @@ class PlantingDetailScreen extends ConsumerWidget {
                 icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(l10n.newGrowthCheck),
               ),
+              const SizedBox(height: Spacing.sm),
+              OutlinedButton.icon(
+                key: const Key('checkMyCropPlanting'),
+                onPressed: () => context.push(AppRoutes.healthCheck(plantingId: p.id)),
+                icon: const Icon(Icons.healing_outlined),
+                label: Text(l10n.checkMyCropButton),
+              ),
+              if (healthScans.isNotEmpty) ...[
+                SectionHeader(title: l10n.healthHistory),
+                for (final s in healthScans)
+                  HealthScanTile(
+                    scan: s,
+                    cropName: d.cropName(s.cropId),
+                    onTap: () => context.push(AppRoutes.healthResult(s.id)),
+                  ),
+              ],
             ],
           );
         },

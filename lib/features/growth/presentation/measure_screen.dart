@@ -30,9 +30,12 @@ class _Measured {
 /// Photo guide -> photo -> four dots -> height, for 3-5 plants, then the result.
 /// Works fully offline; the "place the dots for me" button is optional.
 class MeasureScreen extends ConsumerStatefulWidget {
-  const MeasureScreen({super.key, required this.plantingId});
+  const MeasureScreen({super.key, required this.plantingId, this.initialPhoto});
 
   final String plantingId;
+
+  /// A photo from the Health check ("Check my crop" runs both on the same photos).
+  final PreparedPhoto? initialPhoto;
 
   @override
   ConsumerState<MeasureScreen> createState() => _MeasureScreenState();
@@ -49,6 +52,17 @@ class _MeasureScreenState extends ConsumerState<MeasureScreen> {
   var _auto = _AutoState.idle;
   var _lastOrigin = PhotoOrigin.camera;
   var _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.initialPhoto;
+    if (p != null) {
+      _photo = p;
+      _handles = Handles.defaults(p.width.toDouble(), p.height.toDouble());
+      _step = _Step.measure;
+    }
+  }
 
   @override
   void dispose() {

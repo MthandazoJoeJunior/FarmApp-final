@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/settings/app_settings.dart';
+import '../features/health/health_providers.dart';
 import '../features/weather/weather_providers.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -36,6 +37,7 @@ class _EasyFarmAppState extends ConsumerState<EasyFarmApp> {
     final themeMode = ref.watch(appSettingsProvider.select((s) => s.themeMode));
     // Optional weather alerts (off by default); evaluates when weather loads.
     ref.watch(weatherAlertsProvider);
+    ref.watch(healthQueueRunnerProvider);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
