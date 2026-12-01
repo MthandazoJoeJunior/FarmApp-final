@@ -1731,6 +1731,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ruleReviewNote => 'An agronomist has not yet checked this advice.';
 
   @override
+  String get kindDiseases => 'Diseases';
+
+  @override
+  String get kindPests => 'Pests';
+
+  @override
+  String get kindDeficiencies => 'Nutrient shortages';
+
+  @override
+  String get kindDisorders => 'Other problems';
+
+  @override
+  String get diseaseThreshold => 'When to spray';
+
+  @override
+  String get diseaseNoCureLabel => 'No cure';
+
+  @override
+  String get diseaseNoCure =>
+      'There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.';
+
+  @override
   String get healthCheckSoonTitle => 'Health check is coming';
 
   @override

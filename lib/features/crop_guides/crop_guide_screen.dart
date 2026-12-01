@@ -19,13 +19,13 @@ import 'widgets/calculators.dart';
 enum GrowCard { plant, soil, care, harvest, tips, diseases, varieties }
 
 GrowCard cardForSection(String title) => switch (title.toLowerCase()) {
-      'fertilization' => GrowCard.soil,
-      'weed control' || 'pests control' => GrowCard.care,
-      'disease control' => GrowCard.diseases,
-      'seed types' || 'seed type' => GrowCard.varieties,
-      'general tips' => GrowCard.tips,
-      _ => GrowCard.plant, // Planting Dates, Climatic Requirements
-    };
+  'fertilization' => GrowCard.soil,
+  'weed control' || 'pests control' => GrowCard.care,
+  'disease control' => GrowCard.diseases,
+  'seed types' || 'seed type' => GrowCard.varieties,
+  'general tips' => GrowCard.tips,
+  _ => GrowCard.plant, // Planting Dates, Climatic Requirements
+};
 
 /// Crop guide with three tabs: How to grow, Diseases, Seed varieties.
 /// Each tab ends with the sources it used.
@@ -47,13 +47,18 @@ class CropGuideScreen extends ConsumerWidget {
         final (crops, regions) = value;
         final crop = crops.byId(cropId);
         if (crop == null) {
-          return Scaffold(appBar: EasyFarmAppBar(title: l10n.cropsTitle), body: ErrorState(message: l10n.loadError));
+          return Scaffold(
+            appBar: EasyFarmAppBar(title: l10n.cropsTitle),
+            body: ErrorState(message: l10n.loadError),
+          );
         }
         final region = regionId == null ? null : regions.byId(regionId);
         final guide = crop.guideFor(region?.guideKey);
         // Placeholder text from the old app is never shown.
-        List<GuideSection> sections(GrowCard card) =>
-            [for (final s in guide.visibleSections) if (cardForSection(s.title) == card) s];
+        List<GuideSection> sections(GrowCard card) => [
+          for (final s in guide.visibleSections)
+            if (cardForSection(s.title) == card) s,
+        ];
         final tabs = [l10n.tabGrow, l10n.tabDiseases, l10n.tabVarieties];
 
         return DefaultTabController(
@@ -61,20 +66,27 @@ class CropGuideScreen extends ConsumerWidget {
           child: Scaffold(
             appBar: EasyFarmAppBar(
               title: l10n.cropGuideTitle(guide.title),
-              bottom: TabBar(tabAlignment: TabAlignment.fill, tabs: [for (final t in tabs) Tab(text: t)]),
+              bottom: TabBar(
+                tabAlignment: TabAlignment.fill,
+                tabs: [for (final t in tabs) Tab(text: t)],
+              ),
             ),
             body: TabBarView(
               children: [
                 _GrowTab(crop: crop, guide: guide, sections: sections, sources: crops.sources),
                 _DiseasesTab(crop: crop, legacy: sections(GrowCard.diseases), sources: crops.sources),
-                _TabList(children: [
-                  SeedVarietiesSection(cropId: crop.id),
-                  for (final s in sections(GrowCard.varieties)) _SummaryCard(title: s.title, paragraphs: [s.body]),
-                  _SourcesCard(lines: [
-                    l10n.seedSourcesNote,
-                    if (sections(GrowCard.varieties).isNotEmpty) l10n.sourceEasyFarmGuide,
-                  ]),
-                ]),
+                _TabList(
+                  children: [
+                    SeedVarietiesSection(cropId: crop.id),
+                    for (final s in sections(GrowCard.varieties)) _SummaryCard(title: s.title, paragraphs: [s.body]),
+                    _SourcesCard(
+                      lines: [
+                        l10n.seedSourcesNote,
+                        if (sections(GrowCard.varieties).isNotEmpty) l10n.sourceEasyFarmGuide,
+                      ],
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -115,16 +127,31 @@ class _GrowTab extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final a = crop.agronomy;
     final cards = <(GrowCard, String, IconData, List<AgronomyFact>)>[
-      (GrowCard.plant, l10n.cardWhenToPlant, Icons.event_outlined, [
-        ...a.plantingWindow,
-        ...a.plantingRainRule,
-        ...a.waterNeedMm,
-        ...a.spacingCm,
-        ...a.seedRateKgHa,
-        ...a.targetPopulationPerHa,
-      ]),
-      (GrowCard.soil, l10n.cardSoilFertiliser, Icons.landscape_outlined, [...a.soilPhRange, ...a.basalFertilizer, ...a.topDressing]),
-      (GrowCard.care, l10n.cardWeedsCare, Icons.grass_outlined, [...a.weedFreePeriod, ...a.criticalStages, ...a.scoutingCalendar]),
+      (
+        GrowCard.plant,
+        l10n.cardWhenToPlant,
+        Icons.event_outlined,
+        [
+          ...a.plantingWindow,
+          ...a.plantingRainRule,
+          ...a.waterNeedMm,
+          ...a.spacingCm,
+          ...a.seedRateKgHa,
+          ...a.targetPopulationPerHa,
+        ],
+      ),
+      (
+        GrowCard.soil,
+        l10n.cardSoilFertiliser,
+        Icons.landscape_outlined,
+        [...a.soilPhRange, ...a.basalFertilizer, ...a.topDressing],
+      ),
+      (
+        GrowCard.care,
+        l10n.cardWeedsCare,
+        Icons.grass_outlined,
+        [...a.weedFreePeriod, ...a.criticalStages, ...a.scoutingCalendar],
+      ),
       (GrowCard.harvest, l10n.cardHarvest, Icons.agriculture_outlined, a.harvestAndStorage),
       (GrowCard.tips, l10n.cardGoodToKnow, Icons.lightbulb_outline, const []),
     ];
@@ -137,40 +164,49 @@ class _GrowTab extends StatelessWidget {
       if (legacy.isEmpty && facts.isEmpty) continue;
       usedFacts.addAll(facts);
       usedLegacy |= legacy.isNotEmpty;
-      summaryCards.add(_SummaryCard(
-        title: title,
-        icon: icon,
-        paragraphs: [for (final s in legacy) s.body],
-        bullets: [for (final f in facts) f.needsAgronomistReview ? '${f.text} *' : f.text],
-        footer: card == GrowCard.soil
-            ? TextButton.icon(
-                onPressed: () => context.push(AppRoutes.soilAndLime),
-                icon: const Icon(Icons.chevron_right),
-                label: Text(l10n.soilAndLimeOpen),
-              )
-            : null,
-      ));
+      summaryCards.add(
+        _SummaryCard(
+          title: title,
+          icon: icon,
+          paragraphs: [for (final s in legacy) s.body],
+          bullets: [for (final f in facts) f.needsAgronomistReview ? '${f.text} *' : f.text],
+          footer: card == GrowCard.soil
+              ? TextButton.icon(
+                  onPressed: () => context.push(AppRoutes.soilAndLime),
+                  icon: const Icon(Icons.chevron_right),
+                  label: Text(l10n.soilAndLimeOpen),
+                )
+              : null,
+        ),
+      );
     }
 
-    return _TabList(children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: AspectRatio(aspectRatio: 16 / 7, child: Image.asset(guide.image, fit: BoxFit.cover)),
-      ),
-      PlantingStatusCard(cropId: crop.id),
-      if (summaryCards.isEmpty) InfoCard(icon: Icons.info_outline, body: l10n.growNoInfo),
-      ...summaryCards,
-      SectionHeader(title: l10n.calculatorsTitle),
-      const PopulationCalculator(),
-      const FertilizerCalculator(),
-      const KnapsackCalculator(),
-      if (crop.id == 'maize') const MaizeYieldCalculator(),
-      _SourcesCard(lines: [
-        ...sourceLines(l10n, [for (final f in usedFacts) f.source], sources),
-        if (usedLegacy) l10n.sourceEasyFarmGuide,
-        if (usedFacts.any((f) => f.needsAgronomistReview)) l10n.sourceReviewNote,
-      ]),
-    ]);
+    return _TabList(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: AspectRatio(
+            aspectRatio: 16 / 7,
+            child: Image.asset(guide.image, fit: BoxFit.cover),
+          ),
+        ),
+        PlantingStatusCard(cropId: crop.id),
+        if (summaryCards.isEmpty) InfoCard(icon: Icons.info_outline, body: l10n.growNoInfo),
+        ...summaryCards,
+        SectionHeader(title: l10n.calculatorsTitle),
+        const PopulationCalculator(),
+        const FertilizerCalculator(),
+        const KnapsackCalculator(),
+        if (crop.id == 'maize') const MaizeYieldCalculator(),
+        _SourcesCard(
+          lines: [
+            ...sourceLines(l10n, [for (final f in usedFacts) f.source], sources),
+            if (usedLegacy) l10n.sourceEasyFarmGuide,
+            if (usedFacts.any((f) => f.needsAgronomistReview)) l10n.sourceReviewNote,
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -181,14 +217,19 @@ List<String> sourceLines(AppLocalizations l10n, Iterable<SourceRef?> refs, Map<S
     if (r != null) pages.putIfAbsent(r.file, () => <int>{}).add(r.page);
   }
   return [
-    for (final e in pages.entries)
-      l10n.sourcePages(titles[e.key] ?? e.key, (e.value.toList()..sort()).join(', ')),
+    for (final e in pages.entries) l10n.sourcePages(titles[e.key] ?? e.key, (e.value.toList()..sort()).join(', ')),
   ];
 }
 
 /// A short summary: original guide text, then bullet points from the Seed Co guides.
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.title, this.icon, this.paragraphs = const [], this.bullets = const [], this.footer});
+  const _SummaryCard({
+    required this.title,
+    this.icon,
+    this.paragraphs = const [],
+    this.bullets = const [],
+    this.footer,
+  });
 
   final String title;
   final IconData? icon;
@@ -313,69 +354,113 @@ class _DiseasesTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final usedLegacy = crop.diseases.isEmpty && legacy.isNotEmpty;
     final hasPhotos = crop.diseases.any((d) => d.image != null);
-    return _TabList(children: [
-      if (crop.diseases.isEmpty && legacy.isEmpty) EmptyState(icon: Icons.healing_outlined, title: l10n.noDiseaseInfo),
-      for (final d in crop.diseases)
-        Card(
-          key: Key('disease_${d.id}'),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (d.image case final img?) ...[
-                AspectRatio(
-                  aspectRatio: 4 / 3,
-                  child: Image.asset(img.asset, fit: BoxFit.cover, semanticLabel: img.caption),
-                ),
-                InkWell(
-                  onTap: () => openLink(context, Uri.parse(img.sourceUrl)),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(Spacing.lg, Spacing.sm, Spacing.lg, 0),
-                    child: Text(
-                      '${img.caption}. ${l10n.diseasePhotoCredit(img.author, img.license)}',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                ),
-              ],
-              Padding(
-                padding: const EdgeInsets.all(Spacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(d.name, style: theme.textTheme.titleMedium),
-                    const SizedBox(height: Spacing.sm),
-                    for (final (label, text) in [
-                      (l10n.diseaseCause, d.cause),
-                      (l10n.diseaseSymptoms, d.symptoms),
-                      (l10n.diseaseTreatment, d.treatment),
-                      (l10n.diseasePrevention, d.prevention),
-                    ])
-                      if (text != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: Spacing.sm),
-                          child: Text.rich(TextSpan(children: [
-                            TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.w700)),
-                            TextSpan(text: text),
-                          ])),
-                        ),
-                  ],
+    final problems = crop.problems;
+    final kinds = [
+      for (final k in ProblemKind.values)
+        if (problems.any((d) => d.kind == k)) k,
+    ];
+    return _TabList(
+      children: [
+        if (crop.diseases.isEmpty && legacy.isEmpty)
+          EmptyState(icon: Icons.healing_outlined, title: l10n.noDiseaseInfo),
+        for (final kind in kinds) ...[
+          if (kinds.length > 1)
+            SectionHeader(
+              title: switch (kind) {
+                ProblemKind.disease => l10n.kindDiseases,
+                ProblemKind.pest => l10n.kindPests,
+                ProblemKind.deficiency => l10n.kindDeficiencies,
+                ProblemKind.disorder => l10n.kindDisorders,
+              },
+            ),
+          for (final d in problems.where((d) => d.kind == kind)) DiseaseCard(disease: d),
+        ],
+        // The original guide text is kept when there are no structured entries.
+        if (usedLegacy)
+          for (final s in legacy) _SummaryCard(title: s.title, paragraphs: [s.body]),
+        _SourcesCard(
+          lines: [
+            ...sourceLines(l10n, [for (final d in crop.diseases) ...d.allSources], sources),
+            if (crop.diseases.any((d) => d.source == null) || usedLegacy) l10n.sourceEasyFarmGuide,
+            if (hasPhotos) l10n.diseasePhotosSource,
+            if (problems.any((d) => d.needsReview)) l10n.sourceReviewNote,
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// One library entry: photo with credit, cause, signs, treatment, prevention.
+class DiseaseCard extends StatelessWidget {
+  const DiseaseCard({super.key, required this.disease});
+
+  final Disease disease;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final d = disease;
+    return Card(
+      key: Key('disease_${d.id}'),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (d.image case final img?) ...[
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: Image.asset(img.asset, fit: BoxFit.cover, semanticLabel: img.caption),
+            ),
+            InkWell(
+              onTap: () => openLink(context, Uri.parse(img.sourceUrl)),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Spacing.lg, Spacing.sm, Spacing.lg, 0),
+                child: Text(
+                  '${img.caption}. ${l10n.diseasePhotoCredit(img.author, img.license)}',
+                  style: theme.textTheme.bodySmall,
                 ),
               ),
-            ],
+            ),
+          ],
+          Padding(
+            padding: const EdgeInsets.all(Spacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(d.needsReview ? '${d.name} *' : d.name, style: theme.textTheme.titleMedium),
+                const SizedBox(height: Spacing.sm),
+                for (final (label, text) in [
+                  (l10n.diseaseCause, d.cause),
+                  (l10n.diseaseSymptoms, d.symptoms),
+                  (l10n.diseaseTreatment, d.treatment),
+                  (l10n.diseaseThreshold, d.threshold),
+                  (l10n.diseasePrevention, d.prevention),
+                  (l10n.diseaseNoCureLabel, d.noCure ? l10n.diseaseNoCure : null),
+                ])
+                  if (text != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Spacing.sm),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '$label: ',
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            TextSpan(text: text),
+                          ],
+                        ),
+                      ),
+                    ),
+              ],
+            ),
           ),
-        ),
-      // The original guide text is kept when there are no structured entries.
-      if (usedLegacy)
-        for (final s in legacy) _SummaryCard(title: s.title, paragraphs: [s.body]),
-      _SourcesCard(lines: [
-        ...sourceLines(l10n, [for (final d in crop.diseases) d.source], sources),
-        if (crop.diseases.any((d) => d.source == null) || usedLegacy) l10n.sourceEasyFarmGuide,
-        if (hasPhotos) l10n.diseasePhotosSource,
-      ]),
-    ]);
+        ],
+      ),
+    );
   }
 }

@@ -732,7 +732,23 @@ void main() {
     ..writeln('## Per variety')
     ..writeln()
     ..writeAll(todo, '\n')
-    ..writeln();
+    ..writeln()
+    ..writeln()
+    ..writeln('## Crop protection products to review (`assets/data/crop_protection.json`)')
+    ..writeln()
+    ..writeln('These products appear in docs/sources but are hidden in the app (`do_not_show: true`) until an')
+    ..writeln('agronomist checks that they are still registered and allowed in Zimbabwe:')
+    ..writeln()
+    ..writeln('- **Endosulfan – Thiodan** (sorghum bollworm and stalk borer, Farmers Guide PDF page 33). Endosulfan is')
+    ..writeln('  listed for global elimination under the Stockholm Convention.')
+    ..writeln('- **Endosulfan – Thionex** (sorghum shoot fly, Farmers Guide p33; sugar bean pests, Sugar beans p15 and')
+    ..writeln('  Farmers Guide p61; maize cob-feeding insects, Maize Diseases guide p28, p30, p32, p36).')
+    ..writeln('- **Benomyl – Benlate** (groundnut Cercospora, Farmers Guide p56; wheat smut, p60). Withdrawn in many')
+    ..writeln('  countries.')
+    ..writeln()
+    ..writeln('Every entry in crop_protection.json has `registration_confirmed: false`. Trade names are shown only after')
+    ..writeln('an agronomist sets it to true. The fall armyworm table (Farmers Guide p65) is printed out of line, so the')
+    ..writeln('trade-name pairings marked `trade_name_pairing_checked: false` must be checked against the printed page.');
   File('docs/SEED_DATA_TODO.md').writeAsStringSync(md.toString());
   stdout.writeln('${varieties.length} varieties, ${todo.length} todo items');
 }

@@ -289,7 +289,12 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Gray_leaf_spot_Cercospora_zeae-maydis_5465607.png",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_long_grey_lesions"
+          ],
+          "action_now": "Check how many leaves are affected, starting from the lower leaves. If it is spreading up the plant before the cobs fill, a fungicide spray may pay."
         },
         {
           "id": "phaeosphaeria_leaf_spot",
@@ -301,7 +306,13 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 6
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_round_spots_dark_edge",
+            "leaves_bleached_spots_herbicide"
+          ],
+          "action_now": "Check whether a herbicide was sprayed nearby recently: the spots look like herbicide damage. If not, a fungicide spray may help."
         },
         {
           "id": "northern_corn_leaf_blight",
@@ -322,7 +333,14 @@
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Northern_corn_leaf_blight.JPG",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_cigar_lesions",
+            "leaf_grey_dried_whole"
+          ],
+          "threshold": "Spray when lesions are on one third of the leaves before pollination.",
+          "action_now": "Count the leaves with lesions. Spray only if they are on one third of the leaves before pollination."
         },
         {
           "id": "maize_streak_virus",
@@ -334,7 +352,13 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 38
-          }
+          },
+          "kind": "disease",
+          "no_cure": true,
+          "symptom_tags": [
+            "leaf_streaks_yellow"
+          ],
+          "action_now": "There is no cure. Pull out and destroy badly affected young plants. Control leafhoppers, which spread the virus."
         },
         {
           "id": "cob_rots",
@@ -355,7 +379,15 @@
             "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Gibberella_ear_rot_(Gibberella_zeae)_on_Corn_(Zea_mays)_at_Waimea,_Hawaii.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "ear_pink_kernels_scattered",
+            "ear_pink_mould_tip",
+            "ear_green_yellow_mould",
+            "ear_white_mould_light"
+          ],
+          "action_now": "Harvest as soon as the grain is dry enough. Keep mouldy cobs out of food and feed."
         },
         {
           "id": "stalk_rots",
@@ -367,7 +399,13 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 24
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "stalk_pink_pith",
+            "stalk_soft_slimy_smell"
+          ],
+          "action_now": "Harvest affected fields early to avoid losses when stalks fall over."
         },
         {
           "id": "maize_chlorotic_mottle_virus",
@@ -380,7 +418,13 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 40
-          }
+          },
+          "kind": "disease",
+          "no_cure": true,
+          "symptom_tags": [
+            "leaf_mottle_mosaic"
+          ],
+          "action_now": "There is no cure and no tolerant variety yet. Remove affected plants and control the insects that spread it. Tell your AGRITEX officer."
         },
         {
           "id": "maize_lethal_necrosis",
@@ -393,6 +437,447 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 44
+          },
+          "kind": "disease",
+          "no_cure": true,
+          "symptom_tags": [
+            "leaf_mottle_mosaic",
+            "leaf_edges_dying"
+          ],
+          "action_now": "There is no cure. Tell your AGRITEX officer at once: it can kill the whole crop before tasselling."
+        },
+        {
+          "id": "northern_corn_leaf_spot",
+          "name": "Northern Corn Leaf Spot",
+          "kind": "disease",
+          "cause": "Fungus – Bipolaris zeicola (Cochliobolus carbonum)",
+          "symptoms": "Circular or oval leaf spots with rings (concentric zones) inside. Spots can look reddish-brown on leaves, sheaths and husks. Infected kernels can grow a black, felt-like mould.",
+          "treatment": "Apply foliar fungicide sprays e.g. Abacus, Amistar, Bravo, Duett and Score when lesions occur on 1/3 of the leaves before pollination.",
+          "prevention": "Grow Seed Co tolerant hybrids. Clean ploughing, crop rotation, or both reduce early-season disease.",
+          "threshold": "Spray when lesions are on one third of the leaves before pollination.",
+          "action_now": "Count the leaves with spots. Spray only if they are on one third of the leaves before pollination.",
+          "symptom_tags": [
+            "leaf_round_spots_rings",
+            "ear_black_mould"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 10
+          }
+        },
+        {
+          "id": "physoderma_brown_spot",
+          "name": "Physoderma Brown Spot",
+          "kind": "disease",
+          "cause": "Fungus – Physoderma maydis",
+          "symptoms": "Small yellowish spots that turn dark purple to black, often on the midrib. Round dark-purple spots can also appear on leaf sheaths, stalks, husks and tassels.",
+          "treatment": "Foliar fungicide sprays e.g. Folicur, Ridomil Gold, Bravo and Score, starting when lesions first appear.",
+          "prevention": "Grow Seed Co tolerant hybrids.",
+          "action_now": "Act early: sprays work best when the first spots appear.",
+          "symptom_tags": [
+            "leaf_purple_black_spots_midrib"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 12
+          }
+        },
+        {
+          "id": "common_rust",
+          "name": "Common Rust",
+          "kind": "disease",
+          "cause": "Fungus – Puccinia sorghi",
+          "symptoms": "Brown to brick-red powdery bumps (pustules) on both the upper and lower leaf surfaces, less densely clustered than southern rust. Torn leaf skin around the bumps helps tell it from grey leaf spot.",
+          "treatment": "Foliar fungicide sprays e.g. Copper oxychloride, Folicur, Amistar, Bravo and Score, starting when pustules first appear, may be worth it, especially in seed-production fields.",
+          "prevention": "Grow Seed Co tolerant hybrids.",
+          "action_now": "Look at both sides of the leaf. Spraying usually only pays in seed fields or when it starts early.",
+          "symptom_tags": [
+            "leaf_pustules_brick_red"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 14
+          }
+        },
+        {
+          "id": "southern_rust",
+          "name": "Southern Rust",
+          "kind": "disease",
+          "cause": "Fungus – Puccinia polysora",
+          "symptoms": "Bright orange, round to oval powdery bumps, mostly on the upper leaf surface and more densely clustered than common rust. They turn chocolate-brown to black as the plant matures. Badly affected leaves turn yellow and die early.",
+          "treatment": "Foliar fungicide sprays e.g. Copper oxychloride, Folicur, Amistar, Bravo and Score, starting when pustules first appear, may be worth it, especially in seed-production fields.",
+          "prevention": "Grow Seed Co tolerant hybrids.",
+          "action_now": "Southern rust spreads fast. Decide on a spray as soon as you see it.",
+          "symptom_tags": [
+            "leaf_pustules_orange"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 16
+          }
+        },
+        {
+          "id": "eyespot",
+          "name": "Eyespot",
+          "kind": "disease",
+          "cause": "Fungus – Aureobasidium zeae",
+          "symptoms": "Many small round to oval spots with a tan to cream centre, a brown to purple border and a yellow halo. Upper leaves may wither and die early, in patches of the field.",
+          "treatment": "Foliar fungicide sprays e.g. Vanguard, Unix, Amistar, Bravo and Score.",
+          "prevention": "Grow Seed Co moderately tolerant to tolerant hybrids. Clean tillage, crop rotation, or both reduce early-season disease.",
+          "action_now": "Remove badly affected lower leaves if only a few plants have it. Check how far it has spread before deciding to spray.",
+          "symptom_tags": [
+            "leaf_spots_yellow_halo"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 18
+          }
+        },
+        {
+          "id": "common_smut",
+          "name": "Common (Boil) Smut",
+          "kind": "disease",
+          "cause": "Fungus – Ustilago maydis",
+          "symptoms": "Kernels are replaced by galls (swellings). The galls are first covered with shiny greenish-white to silvery-white skin that later bursts and releases black powdery spores. Worse on young plants after mechanical injury.",
+          "treatment": "Remove and burn galls from infected plants before they burst.",
+          "prevention": "Grow Seed Co tolerant hybrids. Avoid injuring plants during weeding and spraying. Keep soil fertility balanced.",
+          "action_now": "Cut off the galls before they burst and burn them. Do not leave them in the field.",
+          "symptom_tags": [
+            "galls_smut"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 20
+          }
+        },
+        {
+          "id": "bacterial_stalk_rot",
+          "name": "Bacterial Stalk Rot",
+          "kind": "disease",
+          "part_of": "stalk_rots",
+          "cause": "Bacteria – Erwinia species",
+          "symptoms": "One or more stalk sections just above the soil rot. The stalk becomes slimy, soft, brown and water-soaked, with a strong smell. The stalk twists and falls over but the plant may stay green for weeks. Whorl leaves die before tasselling and pull out easily.",
+          "treatment": "No spray cures it.",
+          "prevention": "Grow hybrids with strong stalks. Plough residues in during the off-season. Balanced fertiliser, the right plant population and good drainage reduce the stress that leads to stalk rot.",
+          "action_now": "Improve drainage if water stands in the field. No spray cures it.",
+          "symptom_tags": [
+            "stalk_soft_slimy_smell"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 22
+          }
+        },
+        {
+          "id": "fusarium_stalk_rot",
+          "name": "Fusarium Stalk Rot",
+          "kind": "disease",
+          "part_of": "stalk_rots",
+          "cause": "Fungus – Fusarium species",
+          "symptoms": "Whitish-pink to salmon colour inside the stalk, stalk breakage and early ripening. Starts soon after pollination and gets worse as the plant matures.",
+          "treatment": "Harvest early to avoid losses when stalks fall over.",
+          "prevention": "Grow Seed Co tolerant hybrids (hybrids resistant to leaf diseases get less stalk rot). Avoid high nitrogen with low potassium. Keep the right plant population, control insects and give good drainage.",
+          "action_now": "Harvest as early as you can to avoid losses from fallen plants.",
+          "symptom_tags": [
+            "stalk_pink_pith"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 24
+          }
+        },
+        {
+          "id": "gibberella_stalk_rot",
+          "name": "Gibberella Stalk Rot",
+          "kind": "disease",
+          "part_of": "stalk_rots",
+          "cause": "Fungus – Fusarium graminearum",
+          "symptoms": "Pink to reddish colour inside the stalk, shredded pith and small round black specks on the stalk surface.",
+          "treatment": "Harvest early to avoid losses when stalks fall over.",
+          "prevention": "Grow Seed Co tolerant hybrids. Avoid high nitrogen with low potassium. Keep the right plant population, control insects and give good drainage.",
+          "action_now": "Harvest as early as you can to avoid losses from fallen plants.",
+          "symptom_tags": [
+            "stalk_pink_pith"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 26
+          }
+        },
+        {
+          "id": "aspergillus_ear_rot",
+          "name": "Aspergillus Ear Rot",
+          "kind": "disease",
+          "part_of": "cob_rots",
+          "cause": "Fungus – Aspergillus flavus",
+          "symptoms": "Greenish-yellow powdery mould on, between or inside the kernels.",
+          "treatment": "Control earworms, stalk borers and other insects that feed on the cobs. Harvest as soon as moisture levels allow.",
+          "prevention": "Grow Seed Co tolerant hybrids. Control insects that damage the cobs.",
+          "action_now": "Harvest early and dry the grain well. Do not eat or feed mouldy grain: this mould can make poisons (aflatoxin).",
+          "symptom_tags": [
+            "ear_green_yellow_mould"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 28
+          }
+        },
+        {
+          "id": "fusarium_ear_rot",
+          "name": "Fusarium Ear Rot",
+          "kind": "disease",
+          "part_of": "cob_rots",
+          "cause": "Fungus – Fusarium verticillioides",
+          "symptoms": "Single kernels or groups of kernels scattered over the cob turn salmon-pink to reddish; a powdery, cottony pink mould forms later. Often follows the tunnels of earworms or stalk borers.",
+          "treatment": "Control earworms, stalk borers and other insects that feed on the cobs. Harvest as soon as moisture levels allow.",
+          "prevention": "Grow Seed Co tolerant hybrids. Control insects that damage the cobs.",
+          "action_now": "Harvest early and keep mouldy cobs separate.",
+          "symptom_tags": [
+            "ear_pink_kernels_scattered"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 30
+          }
+        },
+        {
+          "id": "gibberella_ear_rot",
+          "name": "Gibberella Ear Rot",
+          "kind": "disease",
+          "part_of": "cob_rots",
+          "cause": "Fungus – Gibberella zeae",
+          "symptoms": "Pink to reddish mould, often starting at the cob tip, growing on and between the kernels and tightly stuck husks.",
+          "treatment": "Control earworms, stalk borers and other insects that feed on the cobs.",
+          "prevention": "Grow Seed Co tolerant hybrids. Provide enough fertiliser.",
+          "action_now": "Harvest early and keep mouldy cobs separate.",
+          "symptom_tags": [
+            "ear_pink_mould_tip"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 32
+          }
+        },
+        {
+          "id": "diplodia_ear_rot",
+          "name": "Diplodia Ear Rot",
+          "kind": "disease",
+          "part_of": "cob_rots",
+          "cause": "Fungus – Stenocarpella (Diplodia) maydis",
+          "symptoms": "Husks of early-infected cobs look bleached or straw-coloured. The whole cob may rot, turn greyish-brown, shrink and become very light, with husks stuck tight and white mould between the kernels. Black specks may form on the husks or kernels. Usually starts at the base of the cob.",
+          "treatment": "Harvest early.",
+          "prevention": "Grow Seed Co tolerant hybrids.",
+          "action_now": "Harvest early and keep rotten cobs separate.",
+          "symptom_tags": [
+            "ear_white_mould_light"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 34
+          }
+        },
+        {
+          "id": "penicillium_ear_rot",
+          "name": "Penicillium Ear Rot",
+          "kind": "disease",
+          "part_of": "cob_rots",
+          "cause": "Fungus – Penicillium oxalicum",
+          "symptoms": "Powdery green or blue-green mould on and between the kernels, usually at the cob tip. Infected kernels are bleached and streaked. Also occurs on stored grain with high moisture.",
+          "treatment": "Control insects that feed on the cobs. Harvest as soon as moisture levels allow.",
+          "prevention": "Grow Seed Co tolerant hybrids. Store only dry grain.",
+          "action_now": "Harvest early and store only well-dried grain.",
+          "symptom_tags": [
+            "ear_green_yellow_mould"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 36
+          }
+        },
+        {
+          "id": "sugarcane_mosaic_virus",
+          "name": "Sugarcane Mosaic Virus (SCMV)",
+          "kind": "disease",
+          "no_cure": true,
+          "no_tolerant_varieties": true,
+          "cause": "Virus – Sugarcane mosaic virus",
+          "symptoms": "A mosaic of contrasting greens: islands of normal green on a paler green or yellowish background, clearest at the base of the leaf. Some leaf reddening or dead patches.",
+          "treatment": "No effective insecticides or tolerant hybrids.",
+          "prevention": "Control Johnson grass with herbicides (e.g. Atrazine, Dual, Basagran) and use certified seed.",
+          "action_now": "There is no cure. Control Johnson grass around the field and use certified seed next season.",
+          "symptom_tags": [
+            "leaf_mottle_mosaic"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 42
+          }
+        },
+        {
+          "id": "nitrogen_deficiency",
+          "name": "Nitrogen deficiency",
+          "kind": "deficiency",
+          "cause": "Shortage of nitrogen – worse on cold, wet, flooded or sandy soils, after heavy leaching rain or drought",
+          "symptoms": "Stunted, spindly young plants with pale yellow-green leaves. Older plants get a yellow V along the midrib towards the tips of the bottom leaves. Thin stalks; cob tips pinched.",
+          "treatment": "Apply ammonium nitrate at the recommended rate.",
+          "prevention": "Top-dress on time at the rate in the crop guide; split it on sandy soils.",
+          "action_now": "Top-dress with nitrogen at the rate in the crop guide once the soil is moist.",
+          "symptom_tags": [
+            "leaf_yellow_v",
+            "seedling_yellow_stunted"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 46
+          }
+        },
+        {
+          "id": "magnesium_deficiency",
+          "name": "Magnesium deficiency",
+          "kind": "deficiency",
+          "cause": "Shortage of magnesium – common on strongly acid sandy soils, high potassium, or where lime low in magnesium was used",
+          "symptoms": "Seedlings show general yellowing of upper leaves. Later yellow-to-white stripes form between the veins, and older leaves turn reddish-purple along the edges and tips.",
+          "treatment": "Apply a foliar spray of magnesium sulphate.",
+          "prevention": "Use dolomitic lime on acid soils, based on a soil test.",
+          "action_now": "A foliar spray of magnesium sulphate corrects it. Confirm first: maize streak virus also causes streaks.",
+          "symptom_tags": [
+            "leaf_stripes_between_veins"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 48
+          }
+        },
+        {
+          "id": "phosphorus_deficiency",
+          "name": "Phosphorus deficiency",
+          "kind": "deficiency",
+          "cause": "Shortage of phosphorus – worse in cold, too wet or too dry soil, compacted soil, or roots damaged by insects or herbicides",
+          "symptoms": "Purple or red leaves early in the season. Leaf tips die and turn dark brown. Small, twisted cobs with uneven rows.",
+          "treatment": "Apply basal fertiliser (N, P, K) at the recommended rate.",
+          "prevention": "Apply basal fertiliser at planting based on a soil test.",
+          "action_now": "It often fades as the soil warms. Plan basal fertiliser for next season.",
+          "symptom_tags": [
+            "leaf_purple"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 50
+          }
+        },
+        {
+          "id": "potassium_deficiency",
+          "name": "Potassium deficiency",
+          "kind": "deficiency",
+          "cause": "Shortage of potassium – sandy, wet, compacted or worn-out soils",
+          "symptoms": "Yellowing and dying of the leaf edges, starting at the tips of the lower leaves. Plants fall over more easily (stalk rot). Small, chaffy cobs with pointed tips.",
+          "treatment": "Apply basal fertiliser (N, P, K) at the recommended rate.",
+          "prevention": "Apply NPK basal fertiliser based on a soil test.",
+          "action_now": "Watch for stalk rot and lodging; plan NPK basal fertiliser for next season.",
+          "symptom_tags": [
+            "leaf_edges_dying"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 52
+          }
+        },
+        {
+          "id": "pinking",
+          "name": "Pinking",
+          "kind": "disorder",
+          "cause": "A physiological disorder (variety and weather), common on hybrids with loose husks that expose the cob tip to sun",
+          "symptoms": "Pink kernels at the sun-exposed cob tip. Only the seed coat is pink: the flour is not affected after milling. No mould.",
+          "treatment": "No treatment needed.",
+          "prevention": "Choose hybrids with good husk cover.",
+          "action_now": "No action needed: the grain is safe and the flour colour is not affected.",
+          "symptom_tags": [
+            "ear_tip_kernels_pink_sun"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 54
+          }
+        },
+        {
+          "id": "multiple_ears",
+          "name": "Multiple ears on one shank (MESS)",
+          "kind": "disorder",
+          "cause": "Rare genetic trait triggered by stress while the first cob forms, or poor seed set on the first cob",
+          "symptoms": "Two to five small cobs on the same shank.",
+          "treatment": "No treatment.",
+          "prevention": "Reduce crop stress: good pest control, soil fertility, adapted hybrids and the right seed rate for the soil and planting date.",
+          "action_now": "No treatment. Note the hybrid and conditions for next season.",
+          "symptom_tags": [
+            "multiple_ears"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 56
+          }
+        },
+        {
+          "id": "herbicide_toxicity",
+          "name": "Herbicide damage",
+          "kind": "disorder",
+          "cause": "Herbicide drift, wrong rate or wrong timing",
+          "symptoms": "Bleached or dead spots or stripes after spraying; can look like Phaeosphaeria leaf spot.",
+          "treatment": "No cure; plants often grow out of mild damage.",
+          "prevention": "Read the label: right product, rate and crop stage; do not spray in wind.",
+          "action_now": "Check what was sprayed, when, and at what rate. Mild damage usually grows out.",
+          "symptom_tags": [
+            "leaves_bleached_spots_herbicide"
+          ],
+          "source": {
+            "file": "Maize Disease.pdf",
+            "page": 57
+          },
+          "needs_agronomist_review": true,
+          "note": "The guide has only a picture page for herbicide toxicity; symptoms here are from the Phaeosphaeria page (p6), which says the two look alike."
+        },
+        {
+          "id": "fall_armyworm",
+          "name": "Fall armyworm",
+          "kind": "pest",
+          "cause": "Insect – caterpillar of the fall armyworm moth",
+          "symptoms": "Bullet-shot holes and \"window pane\" damage on leaves, ragged holes and sawdust-like droppings (frass) in the central whorl. Can also damage the stem, cob and tassel.",
+          "treatment": "Make spraying decisions early, before damage reaches economic levels.",
+          "prevention": "Start checking 2-3 weeks after planting and spray early.",
+          "threshold": "Spray early: scout from week 2-3 after planting and act before damage spreads.",
+          "action_now": "Check 10 plants in five places. Spray while caterpillars are small, aiming into the funnel.",
+          "symptom_tags": [
+            "leaf_holes_frass"
+          ],
+          "source": {
+            "file": "Seedco.pdf",
+            "page": 17
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 64
+            },
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 65
+            }
+          ]
+        },
+        {
+          "id": "stalk_borer",
+          "name": "Stalk borer",
+          "kind": "pest",
+          "cause": "Insect – stalk borer caterpillars",
+          "symptoms": "Many small holes in the new leaves in the funnel, 4-6 weeks after planting.",
+          "treatment": "Apply insecticide granules or sprays into the funnels.",
+          "prevention": "Check 4-6 weeks after planting and control the first generation, or a bigger second one follows.",
+          "action_now": "Treat the funnels now to stop the first generation; a second one is harder to control.",
+          "symptom_tags": [
+            "leaf_small_holes_row"
+          ],
+          "source": {
+            "file": "Seedco.pdf",
+            "page": 17
           }
         }
       ],
@@ -850,7 +1335,188 @@
             "license_url": null,
             "source_url": "https://commons.wikimedia.org/wiki/File:Wheat_leaf_rust_on_wheat.jpg",
             "changes": "resized to 500 px wide"
+          },
+          "kind": "disease",
+          "symptom_tags": [],
+          "action_now": "Get professional advice before spraying."
+        },
+        {
+          "id": "wheat_leaf_rust",
+          "name": "Leaf rust",
+          "kind": "disease",
+          "part_of": "wheat_rusts_mildew",
+          "cause": "Fungus",
+          "symptoms": null,
+          "treatment": "Seek professional advice. Two preventative fungicide sprays are generally recommended in disease-prone areas.",
+          "prevention": "Grow resistant varieties (e.g. SC Select).",
+          "action_now": "Ask an expert to confirm before spraying.",
+          "symptom_tags": [],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          },
+          "needs_agronomist_review": true,
+          "note": "The guides name this disease but do not describe its symptoms."
+        },
+        {
+          "id": "wheat_stem_rust",
+          "name": "Stem rust",
+          "kind": "disease",
+          "part_of": "wheat_rusts_mildew",
+          "cause": "Fungus",
+          "symptoms": null,
+          "treatment": "Seek professional advice.",
+          "prevention": "Grow resistant varieties (e.g. SC Select).",
+          "action_now": "Ask an expert to confirm before spraying.",
+          "symptom_tags": [],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          },
+          "needs_agronomist_review": true,
+          "note": "Symptoms not described in docs/sources."
+        },
+        {
+          "id": "wheat_powdery_mildew",
+          "name": "Powdery mildew",
+          "kind": "disease",
+          "part_of": "wheat_rusts_mildew",
+          "cause": "Fungus",
+          "symptoms": null,
+          "treatment": "Seek professional advice.",
+          "prevention": "Grow resistant varieties (e.g. SC Select).",
+          "action_now": "Ask an expert to confirm before spraying.",
+          "symptom_tags": [
+            "leaf_white_powder"
+          ],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          },
+          "needs_agronomist_review": true,
+          "note": "Symptoms not described in docs/sources; tag from the disease name."
+        },
+        {
+          "id": "wheat_fusarium_head_blight",
+          "name": "Fusarium head blight",
+          "kind": "disease",
+          "part_of": "wheat_rusts_mildew",
+          "cause": "Fungus",
+          "symptoms": null,
+          "treatment": "Seek professional advice.",
+          "prevention": "Grow resistant varieties; rotate with legumes such as soyabeans.",
+          "action_now": "Ask an expert to confirm.",
+          "symptom_tags": [],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          },
+          "needs_agronomist_review": true,
+          "note": "Symptoms not described in docs/sources."
+        },
+        {
+          "id": "wheat_take_all",
+          "name": "Take-all",
+          "kind": "disease",
+          "part_of": "wheat_rusts_mildew",
+          "cause": "Soil fungus",
+          "symptoms": null,
+          "treatment": "Seek professional advice.",
+          "prevention": "Rotate with legumes such as soyabeans.",
+          "action_now": "Ask an expert to confirm.",
+          "symptom_tags": [],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 7
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 48
+            }
+          ],
+          "needs_agronomist_review": true,
+          "note": "Symptoms not described in docs/sources."
+        },
+        {
+          "id": "wheat_aphids",
+          "name": "Aphids",
+          "kind": "pest",
+          "cause": "Sap-sucking insects",
+          "symptoms": "Insects on leaves, soon after tillering.",
+          "treatment": "Pesticide sprays after scouting.",
+          "prevention": "Scout soon after tillering.",
+          "action_now": "Spray only after scouting shows they are building up.",
+          "symptom_tags": [
+            "insects_on_leaves"
+          ],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 6
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 59
+            }
+          ]
+        },
+        {
+          "id": "wheat_stalk_borer",
+          "name": "Stalk borer",
+          "kind": "pest",
+          "cause": "Insect",
+          "symptoms": "Borers attack from flowering onwards.",
+          "treatment": "Pesticide sprays after scouting.",
+          "prevention": "Scout from flowering.",
+          "action_now": "Scout from flowering and spray if needed.",
+          "symptom_tags": [
+            "leaf_small_holes_row"
+          ],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 6
           }
+        },
+        {
+          "id": "wheat_fall_armyworm",
+          "name": "Fall armyworm",
+          "kind": "pest",
+          "cause": "Insect – wheat is a host crop",
+          "symptoms": "Ragged holes and sawdust-like droppings.",
+          "treatment": "Pesticide sprays after scouting.",
+          "prevention": "Scout regularly.",
+          "action_now": "Scout and spray early if needed.",
+          "symptom_tags": [
+            "leaf_holes_frass"
+          ],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 6
+          }
+        },
+        {
+          "id": "quelea_birds",
+          "name": "Quelea birds",
+          "kind": "pest",
+          "cause": "Grain-eating birds",
+          "symptoms": "Grain eaten during late grain filling.",
+          "treatment": "A bird-repellent seed dressing or spray at soft dough stage (9,10-anthraquinone), or bird scaring with bells, tins, whistles and reflectors.",
+          "prevention": "Repellent seed dressing.",
+          "action_now": "Start bird scaring now; a repellent spray at soft dough stage helps.",
+          "symptom_tags": [
+            "grain_eaten_birds"
+          ],
+          "source": {
+            "file": "wheat.pdf",
+            "page": 6
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 48
+            }
+          ]
         }
       ],
       "varieties": [
@@ -1253,7 +1919,12 @@
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 33
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_cigar_lesions"
+          ],
+          "action_now": "Dry weather slows it. Rotate with a non-grass crop next season."
         },
         {
           "id": "sorghum_downy_mildew",
@@ -1265,7 +1936,12 @@
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 33
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "seedling_yellow_stunted"
+          ],
+          "action_now": "No spray cure. Grow a resistant variety next season."
         },
         {
           "id": "sorghum_smut",
@@ -1274,6 +1950,130 @@
           "symptoms": "The head becomes swollen and turns grey.",
           "treatment": null,
           "prevention": "Use Seed Co resistant varieties.",
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "head_grey_swollen"
+          ],
+          "action_now": "Remove smutted heads. Grow a resistant variety and dress the seed next season."
+        },
+        {
+          "id": "sorghum_ergot",
+          "name": "Ergot",
+          "kind": "disease",
+          "cause": "Fungus – infects the flowers",
+          "symptoms": "Sticky fluid (honeydew) from the flowers.",
+          "treatment": "Chemical fungicides.",
+          "prevention": "Resistant varieties.",
+          "action_now": "Ask an expert whether a spray will pay at this stage.",
+          "symptom_tags": [
+            "head_sticky_fluid"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_aphids",
+          "name": "Aphids",
+          "kind": "pest",
+          "cause": "Sap-sucking insects",
+          "symptoms": "Insects on the leaves and heads, usually at head emergence and flowering.",
+          "treatment": "If needed, spray with dimethoate or malathion (mercaptothion).",
+          "prevention": "Scout at head emergence and flowering.",
+          "action_now": "Spray only if needed.",
+          "symptom_tags": [
+            "insects_on_leaves"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_bollworm",
+          "name": "Heliothis bollworm",
+          "kind": "pest",
+          "cause": "Caterpillars",
+          "symptoms": "Caterpillars attacking the heads after flowering.",
+          "treatment": "Insecticides; see the chemical options.",
+          "prevention": "Scout heads after flowering.",
+          "action_now": "Check the heads after flowering.",
+          "symptom_tags": [
+            "head_caterpillars"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_stalk_borer",
+          "name": "Stalk borer",
+          "kind": "pest",
+          "cause": "Insect – the same pest as in maize",
+          "symptoms": "Small holes in the funnel leaves; can lead to Fusarium stalk rot and lodging.",
+          "treatment": "Insecticide granules into the funnels 3-6 weeks after planting, or a spray into the funnels.",
+          "prevention": "Check 3-6 weeks after planting.",
+          "action_now": "Treat the funnels now.",
+          "symptom_tags": [
+            "leaf_small_holes_row"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_shoot_fly",
+          "name": "Shoot fly",
+          "kind": "pest",
+          "cause": "Insect larvae",
+          "symptoms": "The central leaf dries up (dead heart) on seedlings 1-4 weeks old.",
+          "treatment": "Chemical control; see the chemical options.",
+          "prevention": "Plant on time.",
+          "action_now": "Gap-fill dead plants if still in the planting window.",
+          "symptom_tags": [
+            "leaf_dead_heart"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_spider_mites",
+          "name": "Spider mites",
+          "kind": "pest",
+          "cause": "Mites that suck sap",
+          "symptoms": "Stunting, especially in hot dry spells.",
+          "treatment": "Acaricides.",
+          "prevention": "Watch during hot dry spells.",
+          "action_now": "Check under the leaves for tiny mites and webbing.",
+          "symptom_tags": [
+            "leaf_mites_stunting"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 33
+          }
+        },
+        {
+          "id": "sorghum_birds",
+          "name": "Birds",
+          "kind": "pest",
+          "cause": "Grain-eating birds",
+          "symptoms": "Grain eaten as the crop nears maturity.",
+          "treatment": "Bird scaring is the only effective way.",
+          "prevention": "Agree planting dates with neighbours; red/brown sorghum resists birds; harvest early.",
+          "action_now": "Start bird scaring and harvest as early as you can.",
+          "symptom_tags": [
+            "grain_eaten_birds"
+          ],
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 33
@@ -1611,7 +2411,8 @@
           "symptoms": null,
           "treatment": "Spray with fungicides that are effective against the disease.",
           "prevention": "Grow rust-tolerant cultivars if available.",
-          "source": null
+          "source": null,
+          "needs_agronomist_review": true
         },
         {
           "id": "millet_smut",
@@ -1620,7 +2421,8 @@
           "symptoms": null,
           "treatment": "Destroy affected plants by burning or burying them outside the field.",
           "prevention": "Grow tolerant varieties like PMV 2, PMV 3 and Okashana 1.",
-          "source": null
+          "source": null,
+          "needs_agronomist_review": true
         },
         {
           "id": "millet_blast",
@@ -1629,7 +2431,8 @@
           "symptoms": null,
           "treatment": null,
           "prevention": "Use disease-tolerant varieties.",
-          "source": null
+          "source": null,
+          "needs_agronomist_review": true
         }
       ],
       "varieties": [],
@@ -1759,6 +2562,88 @@
           "symptoms": null,
           "treatment": "A single spray of Mancozeb (Dithane M45) or Chlorothalonil (Bravo) at flowering or early pegging may help, especially in wet years.",
           "prevention": null,
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 42
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_round_spots_dark_edge"
+          ],
+          "action_now": "In short-season groundnuts one spray at flowering or early pegging may help in wet years."
+        },
+        {
+          "id": "groundnut_rust",
+          "name": "Rust",
+          "kind": "disease",
+          "cause": "Fungus",
+          "symptoms": null,
+          "treatment": "Fungicides; see the chemical options.",
+          "prevention": null,
+          "action_now": "Ask an expert to confirm before spraying.",
+          "symptom_tags": [],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 56
+          },
+          "needs_agronomist_review": true,
+          "note": "The guide lists groundnut rust only in the pesticide table; symptoms are not described."
+        },
+        {
+          "id": "groundnut_rosette",
+          "name": "Rosette virus",
+          "kind": "disease",
+          "no_cure": true,
+          "cause": "Virus",
+          "symptoms": null,
+          "treatment": "No cure.",
+          "prevention": "Grow a variety with rosette tolerance (e.g. SC Mwenje).",
+          "action_now": "There is no cure. Pull out badly affected plants.",
+          "symptom_tags": [
+            "whole_plant_stunted_bunchy"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 41
+          },
+          "needs_agronomist_review": true,
+          "note": "The guide mentions rosette tolerance of SC Mwenje only; the symptom tag needs checking."
+        },
+        {
+          "id": "groundnut_aphids",
+          "name": "Aphids",
+          "kind": "pest",
+          "cause": "Sap-sucking insects",
+          "symptoms": "Small soft insects on the leaves and shoots.",
+          "treatment": "A pesticide, e.g. dimethoate.",
+          "prevention": "Scout often; SC Nyanda and SC Mwenje resist aphids.",
+          "action_now": "Control them if they are spreading.",
+          "symptom_tags": [
+            "insects_on_leaves"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 42
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 55
+            }
+          ]
+        },
+        {
+          "id": "groundnut_bollworm",
+          "name": "Heliothis bollworm and leaf eaters",
+          "kind": "pest",
+          "cause": "Caterpillars",
+          "symptoms": "Leaves eaten by caterpillars.",
+          "treatment": "Chemicals like carbaryl.",
+          "prevention": "Scout often.",
+          "action_now": "Check how much of the leaf area is eaten before spraying.",
+          "symptom_tags": [
+            "leaves_eaten"
+          ],
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 42
@@ -2018,12 +2903,12 @@
           "id": "frog_eye_leaf_spot",
           "name": "Frog Eye Leaf Spot",
           "cause": "Fungus – Cercospora sojina",
-          "symptoms": null,
+          "symptoms": "Brown, circular to irregular spots with a narrow reddish-brown border. Stems, pods and seeds can also be infected.",
           "treatment": null,
           "prevention": "Use cultivars that are resistant to frog eye leaf spot.",
           "source": {
             "file": "Agronomy-Manual.pdf",
-            "page": 35
+            "page": 38
           },
           "image": {
             "asset": "assets/images/diseases/frog_eye_leaf_spot.jpg",
@@ -2033,16 +2918,30 @@
             "license_url": null,
             "source_url": "https://commons.wikimedia.org/wiki/File:Soja_Mancha_Ojo_de_Rana_MOR.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 35
+            }
+          ],
+          "symptom_tags": [
+            "leaf_frogeye"
+          ],
+          "action_now": "Remove badly affected lower leaves if only a few plants have it. Check how far it has spread before deciding to spray."
         },
         {
           "id": "soyabean_rust",
           "name": "Rust",
           "cause": "Fungus – Phakopsora pachyrhizi",
-          "symptoms": null,
+          "symptoms": "Small dark brown to reddish-brown spots. Small raised bumps may appear on the lower leaf surface. Leaves can drop early, with high yield losses.",
           "treatment": "Carbendazim/Flusilazole (Punch Xtra at 350–500 mL/ha) and Triadimenol (Shavit at 500 mL/ha).",
           "prevention": null,
-          "source": null,
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 38
+          },
           "image": {
             "asset": "assets/images/diseases/soyabean_rust.jpg",
             "caption": "Soyabean rust on soyabean leaves",
@@ -2051,6 +2950,69 @@
             "license_url": null,
             "source_url": "https://commons.wikimedia.org/wiki/File:Soybean_rust_symptoms.jpg",
             "changes": "resized to 500 px wide"
+          },
+          "kind": "disease",
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 54
+            }
+          ],
+          "note": "Symptoms from p38; the treatment text is from the original Easy Farm guide.",
+          "symptom_tags": [
+            "leaf_small_brown_spots_bumps"
+          ],
+          "action_now": "Act early: rust can strip leaves quickly."
+        },
+        {
+          "id": "red_leaf_blotch",
+          "name": "Red leaf blotch",
+          "kind": "disease",
+          "cause": "Fungus – Pyrenochaeta glycines",
+          "symptoms": "First, lesions on the first leaves along the main vein (easily confused with other problems). Later, dark red spots on the upper leaf surface, with red-brown, dark-bordered spots underneath.",
+          "treatment": "Fungicides; see the chemical options.",
+          "prevention": "Choose varieties resistant to red leaf blotch.",
+          "action_now": "Remove badly affected lower leaves if only a few plants have it. Check how far it has spread before deciding to spray.",
+          "symptom_tags": [
+            "leaf_red_dark_spots"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 39
+          }
+        },
+        {
+          "id": "soyabean_bacterial_blight",
+          "name": "Bacterial blight",
+          "kind": "disease",
+          "cause": "Bacteria – carried in crop debris and seed",
+          "symptoms": "Small water-soaked yellow to light brown angular spots whose centres turn dark red-brown to black, with a yellow-green halo; the spots may fall out. Early infection stunts or kills plants.",
+          "treatment": "Copper-based fungicides help prevent bacterial diseases.",
+          "prevention": "Use fresh certified seed every year. Do not work in the crop when the leaves are wet.",
+          "action_now": "Keep out of the crop when the leaves are wet.",
+          "symptom_tags": [
+            "leaf_water_soaked"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 39
+          }
+        },
+        {
+          "id": "soyabean_downy_mildew",
+          "name": "Downy mildew",
+          "kind": "disease",
+          "cause": "Fungus-like organism",
+          "symptoms": "Yellow-green patches with unclear edges on the upper leaf surface that grow and turn brown and papery. Badly affected leaves die and fall. Also attacks pods and seed.",
+          "treatment": "Fungicides; see the chemical options.",
+          "prevention": "Use clean, certified seed.",
+          "action_now": "Remove badly affected lower leaves if only a few plants have it. Check how far it has spread before deciding to spray.",
+          "symptom_tags": [
+            "leaf_yellow_patches_papery"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 38
           }
         }
       ],
@@ -2360,7 +3322,14 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Bohnen_-_Phaseolus_-_Bean_common_mosaic_virus_(BCMV)_-_Howard_F._Schwartz.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "no_cure": true,
+          "symptom_tags": [
+            "leaf_mottle_mosaic",
+            "leaf_curled_malformed"
+          ],
+          "action_now": "There is no cure. Control aphids, which spread it, and use certified seed next season."
         },
         {
           "id": "common_blight",
@@ -2381,7 +3350,13 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Bohnen_-_Common_bacterial_blight_of_beans,_fuscous_blight_(Xanthomonas_axonopodis_pv._phaseoli)_-_Howard_F._Schwartz,_Colorado_State_University.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_water_soaked",
+            "leaf_spots_yellow_halo"
+          ],
+          "action_now": "Avoid too much irrigation and keep out of the field when it is wet."
         },
         {
           "id": "bean_fungal_diseases",
@@ -2402,7 +3377,218 @@
             "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Roest_op_stoksperzieboon_(Uromyces_appendiculatus_var._appendiculatus).jpg",
             "changes": "resized to 500 px wide"
+          },
+          "kind": "disease",
+          "symptom_tags": [
+            "leaf_white_powder"
+          ],
+          "action_now": "Avoid overhead irrigation and spray at the first sign of disease."
+        },
+        {
+          "id": "bean_rust",
+          "name": "Rust",
+          "kind": "disease",
+          "cause": "Fungus",
+          "symptoms": "Small yellow-white spots on older leaves that enlarge and turn reddish-brown.",
+          "treatment": "Registered fungicides (e.g. Mancozeb, Triadimenol) as a preventative spray or when first seen; several sprays 7-14 days apart.",
+          "prevention": "Grow newer varieties with some resistance.",
+          "action_now": "Spray when you first see it; repeat as the label says.",
+          "symptom_tags": [
+            "leaf_pustules_brick_red"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 44
           }
+        },
+        {
+          "id": "angular_leaf_spot",
+          "name": "Angular leaf spot",
+          "kind": "disease",
+          "cause": "Fungus",
+          "symptoms": "Usually seen at flowering. Round spots on primary leaves, larger than on later leaves; grey at first, then dark brown, joining up. Later affects pods.",
+          "treatment": "Treat seed with a fungicide, or spray early if detected early.",
+          "prevention": "Clean seed, crop hygiene and rotation.",
+          "action_now": "Spray early if you catch it early. Avoid walking through the wet crop.",
+          "symptom_tags": [
+            "leaf_angular_grey_brown_spots"
+          ],
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 25
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "id": "anthracnose",
+          "name": "Anthracnose",
+          "kind": "disease",
+          "cause": "Fungus – worse in cool, wet weather",
+          "symptoms": "Dark red to black lesions on the whole plant, including pods. Lesions on stems and pods are sunken; in moist weather the centres can be covered with pink spores.",
+          "treatment": "Mancozeb as a preventative spray.",
+          "prevention": "Clean seed, crop hygiene and rotation. Do not work in the field when plants are wet.",
+          "action_now": "Keep out of the field when plants are wet so you do not spread it.",
+          "symptom_tags": [
+            "pod_sunken_lesions"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 44
+          },
+          "extra_sources": [
+            {
+              "file": "Sugar beans.pdf",
+              "page": 24
+            }
+          ]
+        },
+        {
+          "id": "halo_blight",
+          "name": "Halo blight",
+          "kind": "disease",
+          "cause": "Bacteria",
+          "symptoms": "Spots with a pale yellow halo.",
+          "treatment": "Copper-based products such as copper oxychloride.",
+          "prevention": "Use disease-free seed.",
+          "action_now": "A copper spray can slow it. Use clean seed next season.",
+          "symptom_tags": [
+            "leaf_spots_yellow_halo"
+          ],
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 19
+          }
+        },
+        {
+          "id": "bean_root_rots",
+          "name": "Damping off and root rots",
+          "kind": "disease",
+          "cause": "Soil fungi (e.g. Rhizoctonia)",
+          "symptoms": "Seeds rot or seedlings die soon after coming up.",
+          "treatment": "Seed dressing (e.g. Thiram, Fludioxonil).",
+          "prevention": "Use treated seed and well-drained land.",
+          "action_now": "Nothing cures affected seedlings. Use dressed seed and good drainage next time.",
+          "symptom_tags": [
+            "seedling_rot"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 59
+          },
+          "needs_agronomist_review": true,
+          "note": "The guides list damping off and Rhizoctonia only. Fusarium, Phytophthora and Pythium root rots are not described in docs/sources."
+        },
+        {
+          "id": "bean_stem_maggot",
+          "name": "Bean stem maggot",
+          "kind": "pest",
+          "cause": "Insect – maggot",
+          "symptoms": "Young plants wilt and die.",
+          "treatment": "Preventative sprays on days 3, 6, 13 and 20 after emergence.",
+          "prevention": "Spray on days 3, 6, 13 and 20 after emergence.",
+          "action_now": "Keep to the spray days 3, 6, 13 and 20 after emergence.",
+          "symptom_tags": [
+            "seedling_wilt"
+          ],
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 12
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 58
+            }
+          ],
+          "needs_agronomist_review": true,
+          "note": "The guides give control, not symptoms; the symptom line needs checking."
+        },
+        {
+          "id": "bean_leaf_miner",
+          "name": "Leaf miner",
+          "kind": "pest",
+          "cause": "Insect larvae inside the leaves",
+          "symptoms": "Winding tunnels inside the leaves. Opens the way to bacterial infections.",
+          "treatment": "Chemical control may be expensive and not work well. Treat seed (e.g. Gaucho or Cruiser).",
+          "prevention": "Treated seed.",
+          "action_now": "Spraying often does not pay. Use treated seed next season.",
+          "symptom_tags": [
+            "leaf_mines"
+          ],
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 14
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 58
+            }
+          ]
+        },
+        {
+          "id": "bean_aphids_whiteflies",
+          "name": "Aphids and whiteflies",
+          "kind": "pest",
+          "cause": "Sap-sucking insects",
+          "symptoms": "Small soft insects or tiny white flies under the leaves. Aphids spread bean common mosaic virus.",
+          "treatment": "Control them with a registered insecticide.",
+          "prevention": "Scout often.",
+          "action_now": "Control them early: aphids spread the mosaic virus.",
+          "symptom_tags": [
+            "insects_on_leaves"
+          ],
+          "source": {
+            "file": "Sugar beans.pdf",
+            "page": 13
+          },
+          "extra_sources": [
+            {
+              "file": "Agronomy-Manual.pdf",
+              "page": 58
+            }
+          ]
+        },
+        {
+          "id": "cmr_beetle",
+          "name": "CMR (blister) beetle",
+          "kind": "pest",
+          "cause": "Insect – beetle",
+          "symptoms": "Beetles feeding on the flowers.",
+          "treatment": "Chemicals are available.",
+          "prevention": "Scout often. Note: CMR larvae are useful because they eat grasshopper eggs.",
+          "action_now": "Check the flowers and decide whether control is needed.",
+          "symptom_tags": [
+            "beetles_on_flowers"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 44
+          },
+          "needs_agronomist_review": true
+        },
+        {
+          "id": "bean_cutworm",
+          "name": "Cutworm",
+          "kind": "pest",
+          "cause": "Insect – caterpillar in the soil",
+          "symptoms": "Seedlings cut off at the soil.",
+          "treatment": "Chemicals are available.",
+          "prevention": "Scout at emergence.",
+          "action_now": "Dig around cut plants to find the grey caterpillars.",
+          "symptom_tags": [
+            "seedlings_cut"
+          ],
+          "source": {
+            "file": "Agronomy-Manual.pdf",
+            "page": 44
+          },
+          "needs_agronomist_review": true
         }
       ],
       "varieties": [
@@ -2836,7 +4022,8 @@
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 46
-          }
+          },
+          "needs_agronomist_review": true
         }
       ],
       "varieties": [],
@@ -3019,7 +4206,8 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "needs_agronomist_review": true
         },
         {
           "id": "late_blight",
@@ -3037,7 +4225,8 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Phytophthora_infestans_on_potato_leaf.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "needs_agronomist_review": true
         },
         {
           "id": "potato_scab",
@@ -3055,7 +4244,8 @@
             "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Common_scab_on_potato.jpg",
             "changes": "resized to 500 px wide"
-          }
+          },
+          "needs_agronomist_review": true
         },
         {
           "id": "leafminers",
@@ -3064,7 +4254,8 @@
           "symptoms": null,
           "treatment": "Pyrethrin or neem.",
           "prevention": "Weeding and crop rotation.",
-          "source": null
+          "source": null,
+          "needs_agronomist_review": true
         }
       ],
       "varieties": [],

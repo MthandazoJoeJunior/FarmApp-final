@@ -1,0 +1,67 @@
+{
+  "_comment": "Expert directory for the Contacts screen. Bundled copy; a newer list can come from the Easy Farm backend (Prompt 8) with the same shape. 'domain' keeps the model generic (crops today; a 'livestock' vet directory can be added later). Entries with district null serve the whole country and are listed after local ones. Only add numbers that have been checked: never guess a phone number. AGRITEX district offices still need to be added (see docs/EXPERTS_TODO.md).",
+  "version": "2026-12-01",
+  "types": [
+    {"id": "agritex", "label": "AGRITEX extension officer", "domain": "crops"},
+    {"id": "seed_company", "label": "Seed company agronomist", "domain": "crops"},
+    {"id": "plant_clinic", "label": "Plant clinic", "domain": "crops"},
+    {"id": "research_station", "label": "Crop research station", "domain": "crops"},
+    {"id": "agro_dealer", "label": "Agro-dealer", "domain": "crops"},
+    {"id": "app_support", "label": "Easy Farm support", "domain": "app"},
+    {"id": "other", "label": "Other", "domain": "crops"}
+  ],
+  "experts": [
+    {
+      "id": "easy_farm_support",
+      "type": "app_support",
+      "name": "Easy Farm",
+      "office": "App support",
+      "province": null,
+      "district": null,
+      "phone": "+263 777 916 312",
+      "whatsapp": null,
+      "email": "nicolafaith0@gmail.com",
+      "hours": null,
+      "source": "Original Easy Farm app contacts – confirm before release"
+    },
+    {
+      "id": "seed_co",
+      "type": "seed_company",
+      "name": "Seed Co",
+      "office": "Head office",
+      "province": null,
+      "district": null,
+      "phone": "+263 242 308881",
+      "whatsapp": null,
+      "email": null,
+      "hours": null,
+      "source": "Original Easy Farm app contacts – confirm before release"
+    },
+    {
+      "id": "farm_and_city",
+      "type": "agro_dealer",
+      "name": "Farm & City",
+      "office": null,
+      "province": null,
+      "district": null,
+      "phone": "+263 292 882871",
+      "whatsapp": null,
+      "email": null,
+      "hours": null,
+      "source": "Original Easy Farm app contacts – confirm before release"
+    },
+    {
+      "id": "ama",
+      "type": "other",
+      "name": "Agricultural Marketing Authority (AMA)",
+      "office": null,
+      "province": null,
+      "district": null,
+      "phone": "+263 242 308 662",
+      "whatsapp": null,
+      "email": null,
+      "hours": null,
+      "source": "Original Easy Farm app contacts – confirm before release"
+    }
+  ]
+}

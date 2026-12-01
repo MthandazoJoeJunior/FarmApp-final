@@ -81,3 +81,19 @@ Ask the seed company (or AGRITEX) and update the generator, not the JSON by hand
 - `maize_p3506w` (P3506W): only the name is confirmed — maturity, yield, regions and disease tolerance need Valley Seeds' catalogue.
 - `maize_phb30g19` (PHB30G19): only the name is confirmed — maturity, yield, regions and disease tolerance need Valley Seeds' catalogue.
 - `maize_pgs_65` (PGS 65): regions from CIMMYT 2020 brochure ("2, 3 and 4") — confirm with K2 Seeds; yield left empty: only a company claim of 15 t/ha; disease tolerance levels not graded (T/MT) in the source.
+
+## Crop protection products to review (`assets/data/crop_protection.json`)
+
+These products appear in docs/sources but are hidden in the app (`do_not_show: true`) until an
+agronomist checks that they are still registered and allowed in Zimbabwe:
+
+- **Endosulfan – Thiodan** (sorghum bollworm and stalk borer, Farmers Guide PDF page 33). Endosulfan is
+  listed for global elimination under the Stockholm Convention.
+- **Endosulfan – Thionex** (sorghum shoot fly, Farmers Guide p33; sugar bean pests, Sugar beans p15 and
+  Farmers Guide p61; maize cob-feeding insects, Maize Diseases guide p28, p30, p32, p36).
+- **Benomyl – Benlate** (groundnut Cercospora, Farmers Guide p56; wheat smut, p60). Withdrawn in many
+  countries.
+
+Every entry in crop_protection.json has `registration_confirmed: false`. Trade names are shown only after
+an agronomist sets it to true. The fall armyworm table (Farmers Guide p65) is printed out of line, so the
+trade-name pairings marked `trade_name_pairing_checked: false` must be checked against the printed page.

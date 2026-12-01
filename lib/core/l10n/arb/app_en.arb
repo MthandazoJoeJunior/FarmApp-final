@@ -586,6 +586,13 @@
   "chatContextScan": "{crop}, {field}, {date}: {status}",
   "@chatContextScan": {"placeholders": {"crop": {"type": "String"}, "field": {"type": "String"}, "date": {"type": "String"}, "status": {"type": "String"}}},
   "ruleReviewNote": "An agronomist has not yet checked this advice.",
+  "kindDiseases": "Diseases",
+  "kindPests": "Pests",
+  "kindDeficiencies": "Nutrient shortages",
+  "kindDisorders": "Other problems",
+  "diseaseThreshold": "When to spray",
+  "diseaseNoCureLabel": "No cure",
+  "diseaseNoCure": "There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.",
   "healthCheckSoonTitle": "Health check is coming",
   "healthCheckSoonPage": "Soon you will be able to photograph a leaf and check it for pests, diseases and nutrient shortages. Until then, compare with the pictures in the crop guide's Diseases tab or ask your AGRITEX officer."
 }

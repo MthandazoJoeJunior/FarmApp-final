@@ -2956,6 +2956,48 @@ abstract class AppLocalizations {
   /// **'An agronomist has not yet checked this advice.'**
   String get ruleReviewNote;
 
+  /// No description provided for @kindDiseases.
+  ///
+  /// In en, this message translates to:
+  /// **'Diseases'**
+  String get kindDiseases;
+
+  /// No description provided for @kindPests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pests'**
+  String get kindPests;
+
+  /// No description provided for @kindDeficiencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrient shortages'**
+  String get kindDeficiencies;
+
+  /// No description provided for @kindDisorders.
+  ///
+  /// In en, this message translates to:
+  /// **'Other problems'**
+  String get kindDisorders;
+
+  /// No description provided for @diseaseThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'When to spray'**
+  String get diseaseThreshold;
+
+  /// No description provided for @diseaseNoCureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No cure'**
+  String get diseaseNoCureLabel;
+
+  /// No description provided for @diseaseNoCure.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no cure. Control the insects that spread it, plant certified seed and choose tolerant varieties.'**
+  String get diseaseNoCure;
+
   /// No description provided for @healthCheckSoonTitle.
   ///
   /// In en, this message translates to:

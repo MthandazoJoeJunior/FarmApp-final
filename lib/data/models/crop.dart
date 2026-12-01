@@ -192,6 +192,9 @@ class DiseaseImage {
   final String sourceUrl;
 }
 
+/// What kind of problem a library entry is.
+enum ProblemKind { disease, pest, deficiency, disorder }
+
 class Disease {
   const Disease({
     required this.id,
@@ -203,6 +206,15 @@ class Disease {
     this.source,
     this.noTolerantVarieties = false,
     this.image,
+    this.kind = ProblemKind.disease,
+    this.actionNow,
+    this.threshold,
+    this.noCure = false,
+    this.partOf,
+    this.symptomTags = const [],
+    this.extraSources = const [],
+    this.needsReview = false,
+    this.note,
   });
 
   factory Disease.fromJson(Map<String, dynamic> json) => Disease(
@@ -215,6 +227,17 @@ class Disease {
         source: SourceRef.maybe(json['source']),
         noTolerantVarieties: json['no_tolerant_varieties'] as bool? ?? false,
         image: json['image'] == null ? null : DiseaseImage.fromJson((json['image'] as Map).cast<String, dynamic>()),
+        kind: ProblemKind.values.firstWhere((k) => k.name == json['kind'], orElse: () => ProblemKind.disease),
+        actionNow: json['action_now'] as String?,
+        threshold: json['threshold'] as String?,
+        noCure: json['no_cure'] as bool? ?? false,
+        partOf: json['part_of'] as String?,
+        symptomTags: [for (final t in (json['symptom_tags'] as List?) ?? const []) t as String],
+        extraSources: [
+          for (final s in (json['extra_sources'] as List?) ?? const []) SourceRef.fromJson((s as Map).cast<String, dynamic>()),
+        ],
+        needsReview: json['needs_agronomist_review'] as bool? ?? false,
+        note: json['note'] as String?,
       );
 
   final String id;
@@ -232,6 +255,30 @@ class Disease {
 
   /// Photo of the disease, or null if no openly licensed photo was found.
   final DiseaseImage? image;
+
+  final ProblemKind kind;
+
+  /// Plain first steps without product names (Health check "What to do now").
+  final String? actionNow;
+
+  /// When control pays, e.g. "lesions on one third of the leaves before pollination".
+  final String? threshold;
+
+  /// Viruses: there is no cure, only vector control, clean seed and tolerant varieties.
+  final bool noCure;
+
+  /// Group entry this belongs to (e.g. a single ear rot -> `cob_rots`), used for
+  /// variety tolerance ratings that cover the whole group.
+  final String? partOf;
+
+  /// Symptoms (ids in assets/data/symptoms.json) for the offline symptom checker.
+  final List<String> symptomTags;
+  final List<SourceRef> extraSources;
+  final bool needsReview;
+  final String? note;
+
+  /// [source] plus [extraSources].
+  List<SourceRef> get allSources => [?source, ...extraSources];
 }
 
 class Crop {
@@ -281,6 +328,20 @@ class Crop {
 
   /// True when the Seed Co sources do not cover this crop.
   final bool needsAgronomistReview;
+
+  /// Library entries to list: a group entry (e.g. `cob_rots`) is left out
+  /// when its single entries (e.g. each ear rot) are listed.
+  List<Disease> get problems {
+    final groups = {for (final d in diseases) ?d.partOf};
+    return [for (final d in diseases) if (!groups.contains(d.id)) d];
+  }
+
+  Disease? problem(String id) {
+    for (final d in diseases) {
+      if (d.id == id) return d;
+    }
+    return null;
+  }
 
   /// The guide for a region, falling back to the general guide.
   CropGuide guideFor(String? guideKey) =>

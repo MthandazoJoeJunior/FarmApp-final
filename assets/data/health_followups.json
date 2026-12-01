@@ -1,0 +1,102 @@
+{
+  "_comment": "Yes/no follow-up questions for look-alike problems. Asked when the Health check is unsure or two issues are close. A yes moves weight to 'yes_favours', a no to 'no_favours' (null = only lower the other one). 'picture' is a disease id whose openly licensed photo is shown as an example, if it has one. Edit here, not in code.",
+  "version": "2026-12-01",
+  "shift": 0.25,
+  "max_questions": 3,
+  "questions": [
+    {
+      "id": "rust_both_sides",
+      "crop": "maize",
+      "between": ["common_rust", "southern_rust"],
+      "question": "Are the bumps brick-red and on BOTH sides of the leaf?",
+      "help": "Common rust: brick-red, both sides, spread out. Southern rust: bright orange, mostly on top, tightly packed.",
+      "yes_favours": "common_rust",
+      "no_favours": "southern_rust",
+      "source": {"file": "Maize Disease.pdf", "page": 14}
+    },
+    {
+      "id": "torn_skin_rust_vs_gls",
+      "crop": "maize",
+      "between": ["common_rust", "grey_leaf_spot"],
+      "question": "Is the leaf skin torn around the spots, with a powder that rubs off on your finger?",
+      "help": "Rust bumps break the leaf skin and leave powder. Grey leaf spot lesions are flat.",
+      "yes_favours": "common_rust",
+      "no_favours": "grey_leaf_spot",
+      "source": {"file": "Maize Disease.pdf", "page": 14}
+    },
+    {
+      "id": "gls_vs_nclb_shape",
+      "crop": "maize",
+      "between": ["grey_leaf_spot", "northern_corn_leaf_blight"],
+      "question": "Are the spots narrow with straight sides, stopping at the leaf veins?",
+      "help": "Grey leaf spot: narrow rectangles held between veins. Northern leaf blight: long cigar shapes, 2–15 cm.",
+      "yes_favours": "grey_leaf_spot",
+      "no_favours": "northern_corn_leaf_blight",
+      "picture": "grey_leaf_spot",
+      "source": {"file": "Maize Disease.pdf", "page": 4}
+    },
+    {
+      "id": "nclb_vs_scorch",
+      "crop": "maize",
+      "between": ["northern_corn_leaf_blight", "unknown"],
+      "question": "Can you see long cigar-shaped grey-green or tan patches on the leaves?",
+      "help": "Severe northern leaf blight looks like frost or drought scorch from a distance. Close up, it has cigar-shaped patches.",
+      "yes_favours": "northern_corn_leaf_blight",
+      "no_favours": null,
+      "picture": "northern_corn_leaf_blight",
+      "source": {"file": "Maize Disease.pdf", "page": 8}
+    },
+    {
+      "id": "phaeo_vs_herbicide",
+      "crop": "maize",
+      "between": ["phaeosphaeria_leaf_spot", "herbicide_toxicity"],
+      "question": "Was a herbicide sprayed on or next to this field in the last 2 weeks?",
+      "help": "Phaeosphaeria spots look like herbicide damage. Black dots inside the spots point to the disease.",
+      "yes_favours": "herbicide_toxicity",
+      "no_favours": "phaeosphaeria_leaf_spot",
+      "source": {"file": "Maize Disease.pdf", "page": 6}
+    },
+    {
+      "id": "pinking_vs_gibberella",
+      "crop": "maize",
+      "between": ["pinking", "gibberella_ear_rot"],
+      "question": "Can you see mould (fluffy growth) on the pink kernels?",
+      "help": "Pinking: pink only at the sun-exposed tip, no mould, flour not affected. Gibberella ear rot: pink-red mould from the tip.",
+      "yes_favours": "gibberella_ear_rot",
+      "no_favours": "pinking",
+      "source": {"file": "Maize Disease.pdf", "page": 54}
+    },
+    {
+      "id": "msv_vs_magnesium",
+      "crop": "maize",
+      "between": ["maize_streak_virus", "magnesium_deficiency"],
+      "question": "Are the yellow streaks broken and spread evenly over the whole leaf?",
+      "help": "Streak virus: broken streaks along the veins over all the leaf. Magnesium shortage: stripes between veins, older leaves turn reddish-purple at the edges.",
+      "yes_favours": "maize_streak_virus",
+      "no_favours": "magnesium_deficiency",
+      "source": {"file": "Maize Disease.pdf", "page": 38}
+    },
+    {
+      "id": "common_vs_halo_blight",
+      "crop": "sugar_beans",
+      "between": ["common_blight", "halo_blight"],
+      "question": "Are there large dead patches with a bright yellow area around them?",
+      "help": "Common blight: large dead patches with bright yellow around them. Halo blight: a pale yellow halo.",
+      "yes_favours": "common_blight",
+      "no_favours": "halo_blight",
+      "picture": "common_blight",
+      "source": {"file": "Sugar beans.pdf", "page": 18}
+    },
+    {
+      "id": "frogeye_vs_red_leaf_blotch",
+      "crop": "soyabeans",
+      "between": ["frog_eye_leaf_spot", "red_leaf_blotch"],
+      "question": "Are the spots round and brown with a thin red-brown border?",
+      "help": "Frogeye: brown round spots with a narrow red-brown border. Red leaf blotch: dark red spots on top of the leaf.",
+      "yes_favours": "frog_eye_leaf_spot",
+      "no_favours": "red_leaf_blotch",
+      "picture": "frog_eye_leaf_spot",
+      "source": {"file": "Agronomy-Manual.pdf", "page": 38}
+    }
+  ]
+}
