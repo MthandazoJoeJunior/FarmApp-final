@@ -697,7 +697,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatTitle.
   ///
   /// In en, this message translates to:
-  /// **'Chat'**
+  /// **'Easy Farm Assistant'**
   String get chatTitle;
 
   /// No description provided for @chatPlaceholderTitle.
@@ -3531,6 +3531,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact and sales agronomists'**
   String get linkContactAgronomist;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a farming question'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers use Easy Farm\'s crop guides, seed list and your farm\'s weather.'**
+  String get chatEmptyBody;
+
+  /// No description provided for @chatSuggestPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it time to plant {crop} in my area?'**
+  String chatSuggestPlant(String crop);
+
+  /// No description provided for @chatSuggestSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Which {crop} seed suits a late start?'**
+  String chatSuggestSeed(String crop);
+
+  /// No description provided for @chatSuggestFaw.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I control fall armyworm?'**
+  String get chatSuggestFaw;
+
+  /// No description provided for @chatSuggestTopdress.
+  ///
+  /// In en, this message translates to:
+  /// **'When should I top-dress {crop}?'**
+  String chatSuggestTopdress(String crop);
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your crops, weather or farm'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a crop with a photo'**
+  String get chatCamera;
+
+  /// No description provided for @chatMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak your question'**
+  String get chatMic;
+
+  /// No description provided for @chatListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get chatListening;
+
+  /// No description provided for @chatMicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice typing is not available on this phone.'**
+  String get chatMicUnavailable;
+
+  /// No description provided for @chatMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat options'**
+  String get chatMenu;
+
+  /// No description provided for @chatClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatClear;
+
+  /// No description provided for @chatClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the chat?'**
+  String get chatClearTitle;
+
+  /// No description provided for @chatClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the conversation on this phone.'**
+  String get chatClearBody;
+
+  /// No description provided for @chatCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get chatCopied;
+
+  /// No description provided for @chatHelpful.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpful'**
+  String get chatHelpful;
+
+  /// No description provided for @chatNotHelpful.
+  ///
+  /// In en, this message translates to:
+  /// **'Not helpful'**
+  String get chatNotHelpful;
+
+  /// No description provided for @chatOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get chatOfflineTitle;
+
+  /// No description provided for @chatOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is what Easy Farm has on the phone about this:'**
+  String get chatOfflineBody;
+
+  /// No description provided for @chatOfflineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found on the phone. Try other words, or ask again when you are online.'**
+  String get chatOfflineNone;
+
+  /// No description provided for @chatError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get chatError;
+
+  /// No description provided for @chatDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo answer: the Easy Farm Assistant is not connected yet.'**
+  String get chatDemo;
+
+  /// No description provided for @chatGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance, not a guarantee.'**
+  String get chatGuidance;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm Assistant is typing'**
+  String get chatTyping;
+
+  /// No description provided for @chatHealthUser.
+  ///
+  /// In en, this message translates to:
+  /// **'I sent crop check photos.'**
+  String get chatHealthUser;
+
+  /// No description provided for @chatHealthReply.
+  ///
+  /// In en, this message translates to:
+  /// **'{headline} Tap below to see the full result.'**
+  String chatHealthReply(String headline);
+
+  /// No description provided for @chatHealthQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop check is saved. Easy Farm will check it when you are back online.'**
+  String get chatHealthQueued;
+
+  /// No description provided for @chatOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get chatOpen;
+
+  /// No description provided for @chatSeeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'See the full result'**
+  String get chatSeeResult;
+
+  /// No description provided for @voiceInputTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice typing in the chat'**
+  String get voiceInputTitle;
+
+  /// No description provided for @voiceInputBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a microphone button. Your phone\'s speech service turns what you say into text.'**
+  String get voiceInputBody;
 
   /// No description provided for @healthCheckSoonTitle.
   ///

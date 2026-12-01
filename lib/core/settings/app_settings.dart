@@ -11,6 +11,7 @@ class AppSettings {
     this.onboardingDone = false,
     this.themeMode = ThemeMode.system,
     this.weatherAlerts = false,
+    this.voiceInput = false,
   });
 
   /// Natural region id: I, IIA, IIB, III, IV or V. Null until chosen.
@@ -21,15 +22,19 @@ class AppSettings {
   /// Optional weather notifications. Off by default.
   final bool weatherAlerts;
 
+  /// Microphone button in the chat (speech to text). Off by default.
+  final bool voiceInput;
+
   /// Onboarding is finished only once a region has been chosen.
   bool get isSetUp => onboardingDone && regionId != null;
 
-  AppSettings copyWith({String? regionId, bool? onboardingDone, ThemeMode? themeMode, bool? weatherAlerts}) =>
+  AppSettings copyWith({String? regionId, bool? onboardingDone, ThemeMode? themeMode, bool? weatherAlerts, bool? voiceInput}) =>
       AppSettings(
         regionId: regionId ?? this.regionId,
         onboardingDone: onboardingDone ?? this.onboardingDone,
         themeMode: themeMode ?? this.themeMode,
         weatherAlerts: weatherAlerts ?? this.weatherAlerts,
+        voiceInput: voiceInput ?? this.voiceInput,
       );
 
   static Future<AppSettings> load(SettingsStore store) async {
@@ -39,6 +44,7 @@ class AppSettings {
         onboardingDone: await store.onboardingDone(),
         themeMode: await store.themeMode(),
         weatherAlerts: await store.weatherAlerts(),
+        voiceInput: await store.voiceInput(),
       );
     } catch (_) {
       return const AppSettings();
@@ -72,6 +78,11 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> setWeatherAlerts(bool on) async {
     state = state.copyWith(weatherAlerts: on);
     await _save(() => _store.setWeatherAlerts(on));
+  }
+
+  Future<void> setVoiceInput(bool on) async {
+    state = state.copyWith(voiceInput: on);
+    await _save(() => _store.setVoiceInput(on));
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {

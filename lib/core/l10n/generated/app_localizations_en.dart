@@ -356,7 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Soon you can photograph a plant to check its growth stage and look for pests, diseases or hunger signs.';
 
   @override
-  String get chatTitle => 'Chat';
+  String get chatTitle => 'Easy Farm Assistant';
 
   @override
   String get chatPlaceholderTitle => 'Ask Easy Farm is coming';
@@ -2094,6 +2094,120 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkContactAgronomist => 'Contact and sales agronomists';
+
+  @override
+  String get chatEmptyTitle => 'Ask a farming question';
+
+  @override
+  String get chatEmptyBody =>
+      'Answers use Easy Farm\'s crop guides, seed list and your farm\'s weather.';
+
+  @override
+  String chatSuggestPlant(String crop) {
+    return 'Is it time to plant $crop in my area?';
+  }
+
+  @override
+  String chatSuggestSeed(String crop) {
+    return 'Which $crop seed suits a late start?';
+  }
+
+  @override
+  String get chatSuggestFaw => 'How do I control fall armyworm?';
+
+  @override
+  String chatSuggestTopdress(String crop) {
+    return 'When should I top-dress $crop?';
+  }
+
+  @override
+  String get chatInputHint => 'Ask about your crops, weather or farm';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatCamera => 'Check a crop with a photo';
+
+  @override
+  String get chatMic => 'Speak your question';
+
+  @override
+  String get chatListening => 'Listening…';
+
+  @override
+  String get chatMicUnavailable =>
+      'Voice typing is not available on this phone.';
+
+  @override
+  String get chatMenu => 'Chat options';
+
+  @override
+  String get chatClear => 'Clear chat';
+
+  @override
+  String get chatClearTitle => 'Clear the chat?';
+
+  @override
+  String get chatClearBody => 'This deletes the conversation on this phone.';
+
+  @override
+  String get chatCopied => 'Copied';
+
+  @override
+  String get chatHelpful => 'Helpful';
+
+  @override
+  String get chatNotHelpful => 'Not helpful';
+
+  @override
+  String get chatOfflineTitle => 'You\'re offline';
+
+  @override
+  String get chatOfflineBody =>
+      'Here is what Easy Farm has on the phone about this:';
+
+  @override
+  String get chatOfflineNone =>
+      'Nothing found on the phone. Try other words, or ask again when you are online.';
+
+  @override
+  String get chatError => 'Something went wrong. Please try again.';
+
+  @override
+  String get chatDemo =>
+      'Demo answer: the Easy Farm Assistant is not connected yet.';
+
+  @override
+  String get chatGuidance => 'Guidance, not a guarantee.';
+
+  @override
+  String get chatTyping => 'Easy Farm Assistant is typing';
+
+  @override
+  String get chatHealthUser => 'I sent crop check photos.';
+
+  @override
+  String chatHealthReply(String headline) {
+    return '$headline Tap below to see the full result.';
+  }
+
+  @override
+  String get chatHealthQueued =>
+      'Your crop check is saved. Easy Farm will check it when you are back online.';
+
+  @override
+  String get chatOpen => 'Open';
+
+  @override
+  String get chatSeeResult => 'See the full result';
+
+  @override
+  String get voiceInputTitle => 'Voice typing in the chat';
+
+  @override
+  String get voiceInputBody =>
+      'Shows a microphone button. Your phone\'s speech service turns what you say into text.';
 
   @override
   String get healthCheckSoonTitle => 'Health check is coming';

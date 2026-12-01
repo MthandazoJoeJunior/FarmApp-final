@@ -31,7 +31,10 @@ class _Shot {
 /// Health check capture: confirm the crop, take 1–3 photos, check them on the
 /// phone, then send. Reuses the Growth check camera and photo preparation.
 class HealthCaptureScreen extends ConsumerStatefulWidget {
-  const HealthCaptureScreen({super.key, this.plantingId, this.cropId, this.mockScenario});
+  const HealthCaptureScreen({super.key, this.plantingId, this.cropId, this.mockScenario, this.returnResult = false});
+
+  /// Opened from the chat: go back with the scan id instead of showing the result.
+  final bool returnResult;
 
   final String? plantingId;
   final String? cropId;
@@ -102,7 +105,11 @@ class _HealthCaptureScreenState extends ConsumerState<HealthCaptureScreen> {
         ));
     if (!mounted) return;
     _shots.clear();
-    context.pushReplacement(AppRoutes.healthResult(scan.id));
+    if (widget.returnResult) {
+      context.pop(scan.id);
+    } else {
+      context.pushReplacement(AppRoutes.healthResult(scan.id));
+    }
   }
 
   @override

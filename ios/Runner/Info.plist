@@ -28,6 +28,10 @@
 		<string>Easy Farm uses your location only to find your farm's weather and natural region. A rounded position (about 1 km) is sent to the weather service, Open-Meteo.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>Easy Farm uses the camera to photograph a plant next to a ruler so it can measure the plant's height. Photos stay on your phone unless you ask Easy Farm to place the measuring dots for you.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Easy Farm uses the microphone only when you turn on voice typing in the chat and tap the microphone button.</string>
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>Easy Farm turns what you say into text so you can ask the chat a question without typing.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Easy Farm lets you pick a plant photo you already took to measure its height. Location data is removed from the photo before it is saved.</string>
 		<key>UILaunchStoryboardName</key>

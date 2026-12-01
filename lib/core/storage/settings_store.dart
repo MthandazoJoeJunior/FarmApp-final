@@ -11,6 +11,7 @@ class SettingsStore {
   static const _onboardingKey = 'onboarding_done';
   static const _themeKey = 'theme_mode';
   static const _alertsKey = 'weather_alerts';
+  static const _voiceKey = 'chat_voice_input';
 
   Future<String?> selectedRegionId() => _prefs.getString(_regionKey);
 
@@ -30,4 +31,8 @@ class SettingsStore {
   Future<bool> weatherAlerts() async => await _prefs.getBool(_alertsKey) ?? false;
 
   Future<void> setWeatherAlerts(bool on) => _prefs.setBool(_alertsKey, on);
+
+  Future<bool> voiceInput() async => await _prefs.getBool(_voiceKey) ?? false;
+
+  Future<void> setVoiceInput(bool on) => _prefs.setBool(_voiceKey, on);
 }

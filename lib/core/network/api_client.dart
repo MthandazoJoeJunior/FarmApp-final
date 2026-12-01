@@ -39,6 +39,17 @@ class ApiClient {
     return dio.post<T>(path, data: data);
   }
 
+  /// POST that returns the raw byte stream (Server-Sent Events). No retry:
+  /// a half-sent stream must not be replayed.
+  Future<Response<ResponseBody>> postStream(String path, {Object? data}) {
+    _checkConfigured();
+    return dio.post<ResponseBody>(
+      path,
+      data: data,
+      options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}),
+    );
+  }
+
   void _checkConfigured() {
     if (!config.useMocks && !config.hasApiBaseUrl) {
       throw StateError('API_BASE_URL is not set. Pass --dart-define=API_BASE_URL=... or keep USE_MOCKS=true.');

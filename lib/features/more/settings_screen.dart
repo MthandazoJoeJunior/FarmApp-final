@@ -58,6 +58,16 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
           ),
+          SectionHeader(title: l10n.tabChat),
+          Card(
+            child: SwitchListTile(
+              key: const Key('voiceInputSwitch'),
+              title: Text(l10n.voiceInputTitle),
+              subtitle: Text(l10n.voiceInputBody),
+              value: ref.watch(appSettingsProvider.select((s) => s.voiceInput)),
+              onChanged: controller.setVoiceInput,
+            ),
+          ),
           SectionHeader(title: l10n.settingsLanguage),
           Card(child: ListTile(leading: const Icon(Icons.translate), title: Text(l10n.settingsLanguageValue))),
           const SizedBox(height: Spacing.xl),

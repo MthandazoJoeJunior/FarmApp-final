@@ -207,7 +207,45 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
               ),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(path: AppRoutes.chat, builder: (context, state) => const ChatScreen()),
+              // Screens opened from the chat sit on the Chat tab's own stack, so back returns to the chat.
+              GoRoute(
+                path: AppRoutes.chat,
+                builder: (context, state) => const ChatScreen(),
+                routes: [
+                  GoRoute(path: 'variety-finder', builder: (context, state) => const VarietyFinderScreen()),
+                  GoRoute(path: 'soil-and-lime', builder: (context, state) => const SoilLimeScreen()),
+                  GoRoute(
+                    path: 'variety/:varietyId',
+                    builder: (context, state) => VarietyDetailScreen(varietyId: state.pathParameters['varietyId']!),
+                  ),
+                  GoRoute(
+                    path: 'crops/:cropId',
+                    builder: (context, state) => CropGuideScreen(cropId: state.pathParameters['cropId']!),
+                  ),
+                  GoRoute(
+                    path: 'contacts',
+                    builder: (context, state) => ContactsScreen(
+                      district: state.uri.queryParameters['district'],
+                      scanId: state.uri.queryParameters['scan'],
+                    ),
+                  ),
+                  GoRoute(path: 'help', builder: (context, state) => const HelpSupportScreen()),
+                  GoRoute(
+                    path: 'health',
+                    builder: (context, state) => HealthCaptureScreen(
+                      cropId: state.uri.queryParameters['crop'],
+                      plantingId: state.uri.queryParameters['planting'],
+                      returnResult: true,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'result/:scanId',
+                        builder: (context, state) => HealthResultScreen(scanId: state.pathParameters['scanId']!),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
