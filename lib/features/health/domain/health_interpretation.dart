@@ -191,7 +191,10 @@ HealthAssessment assessHealth({
           case (final yes, final no) when yes != null || no != null)
         FollowUpQuestion(id: 'ai_$n', question: f.question, between: [?yes, ?no], yesFavours: yes, noFavours: no),
   ];
-  final all = [...local, ...remote];
+  // Skip a backend question when a checked look-alike question covers the same pair.
+  bool samePair(FollowUpQuestion a, FollowUpQuestion b) =>
+      a.between.toSet().containsAll(b.between) && b.between.toSet().containsAll(a.between);
+  final all = [...local, for (final r in remote) if (!local.any((l) => samePair(l, r))) r];
 
   // Apply answers: a yes moves weight to yes_favours, a no to no_favours.
   for (final q in all) {

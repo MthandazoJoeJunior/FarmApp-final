@@ -2033,6 +2033,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick what you see on the plant. This works without internet.';
 
   @override
+  String symptomPicked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count picked',
+      one: '1 picked',
+      zero: 'Nothing picked',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get symptomResults => 'Problems that match';
 
   @override

@@ -10,12 +10,16 @@ import 'package:easy_farm/features/growth/data/growth_repository.dart';
 import 'package:easy_farm/features/growth/data/photo_service.dart';
 import 'package:easy_farm/features/growth/domain/growth_models.dart';
 import 'package:easy_farm/features/growth/growth_providers.dart';
+import 'package:easy_farm/features/health/data/mock_health_backend.dart';
+import 'package:easy_farm/features/health/domain/photo_quality.dart';
+import 'package:easy_farm/features/health/health_providers.dart';
 import 'package:image/image.dart' as img;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/features/growth/growth_ui_test.dart' show behindScan, maizePlanting, reveal, tapKey;
+import '../test/features/health/health_ui_test.dart' as health;
 import '../test/helpers.dart';
 
 /// A drawn "photo": sky, soil, a yellow ruler and a young maize plant.
@@ -176,5 +180,57 @@ void main() {
     await shot('growth_result');
     await tapKey(tester, 'seeCauses');
     await shot('growth_causes');
+  });
+
+  testWidgets('health check screens', (tester) async {
+    const key = Key('screen');
+    final store = MemoryJsonStore();
+    await seedFarm(store);
+    await GrowthRepository(store).save(GrowthState(plantings: [maizePlanting]));
+    final service = health.FakeHealthService(scenario: MockScenario.ambiguous);
+    await pumpEasyFarm(
+      tester,
+      settings: const AppSettings(regionId: 'IIA', onboardingDone: true),
+      store: store,
+      boundaryKey: key,
+      overrides: [
+        healthServiceProvider.overrideWithValue(service),
+        photoSourceProvider.overrideWithValue(health.LeafCamera()),
+        photoStoreProvider.overrideWithValue(MemoryPhotoStore()),
+        photoPreparerProvider.overrideWithValue((raw) async => preparePhoto(raw)),
+        photoQualityCheckerProvider.overrideWithValue((b) async => checkPhotoQuality(b)),
+        shareServiceProvider.overrideWithValue(health.FakeShare()),
+      ],
+    );
+    Future<void> shot(String file) async {
+      await _precacheImages(tester);
+      await expectLater(find.byKey(key), matchesGoldenFile('../docs/screens/${file}_light.png'));
+    }
+
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Scan')));
+    await settle(tester);
+    await tapKey(tester, 'planting_pl1');
+    await tapKey(tester, 'checkMyCropPlanting');
+    await tapKey(tester, 'slot_leaf_camera');
+    await health.scrollToTop(tester);
+    await shot('health_capture');
+    await tapKey(tester, 'sendHealthCheck');
+    await shot('health_result_questions');
+    await tapKey(tester, 'answer_rust_both_sides_yes');
+    await reveal(tester, find.byKey(const Key('whatToDoNow')));
+    await shot('health_result_advice');
+    await reveal(tester, find.byKey(const Key('findExpert')));
+    await tapKey(tester, 'findExpert');
+    await shot('experts');
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Scan')));
+    await settle(tester);
+    // The Scan tab keeps its stack: back from the result and the planting page.
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+    }
+    await tapKey(tester, 'symptomChecker');
+    await tapKey(tester, 'symptom_leaf_pustules_brick_red');
+    await shot('symptom_checker');
   });
 }

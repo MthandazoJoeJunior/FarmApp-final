@@ -681,6 +681,8 @@
   "feedbackThanks": "Thank you. This helps Easy Farm get better.",
   "symptomTitle": "Symptom checker",
   "symptomIntro": "Pick what you see on the plant. This works without internet.",
+  "symptomPicked": "{count, plural, =0{Nothing picked} =1{1 picked} other{{count} picked}}",
+  "@symptomPicked": {"placeholders": {"count": {"type": "int"}}},
   "symptomResults": "Problems that match",
   "symptomNone": "Pick one or more signs to see matching problems.",
   "symptomMatches": "{count, plural, =1{Matches 1 of your signs} other{Matches {count} of your signs}}",

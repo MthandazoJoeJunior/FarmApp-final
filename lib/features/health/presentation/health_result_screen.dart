@@ -367,7 +367,18 @@ class _AdviceCard extends ConsumerWidget {
                       if (o.harvestIntervalDays != null) Text('  ${l10n.healthHarvestInterval(o.harvestIntervalDays!)}'),
                     ],
                     const SizedBox(height: Spacing.sm),
-                    for (final r in protection!.safetyRules) Text('✓ $r'),
+                    for (final r in protection!.safetyRules)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Spacing.xs),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.check_circle_outline, size: 18, color: theme.colorScheme.primary),
+                            const SizedBox(width: Spacing.sm),
+                            Expanded(child: Text(r)),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),

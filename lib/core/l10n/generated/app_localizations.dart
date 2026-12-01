@@ -3442,6 +3442,12 @@ abstract class AppLocalizations {
   /// **'Pick what you see on the plant. This works without internet.'**
   String get symptomIntro;
 
+  /// No description provided for @symptomPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing picked} =1{1 picked} other{{count} picked}}'**
+  String symptomPicked(int count);
+
   /// No description provided for @symptomResults.
   ///
   /// In en, this message translates to:

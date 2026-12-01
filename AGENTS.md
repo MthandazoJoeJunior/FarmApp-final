@@ -107,3 +107,22 @@ PROJECT CONTEXT — Easy Farm
   Stored on the phone in `growth_photos/` (`FilePhotoStore`); tests use `MemoryPhotoStore`.
 - `POST /v1/vision/growth` is mocked in `lib/core/network/mock_backend.dart`; it only pre-places the dots.
 - `pumpEasyFarm(overrides: [...])` takes extra provider overrides (photo source/store, vision service).
+
+## Notes added after the Health check task (Prompt 6)
+
+- Health check: `lib/features/health/` (domain is pure Dart), routes `/scan/health`, `/scan/health/result/:id`,
+  `/scan/health/symptoms`. Backend contract for Prompt 8: `docs/api/vision_health.md`. Until then the in-app mock
+  (`mock_health_backend.dart`) answers and every result says it is a demo.
+- The app validates every diagnosis: labels outside the provider candidates (+ healthy/unknown) are dropped.
+  Labels map to crops.json via `assets/data/disease_label_map.json`; unmapped ones are logged for review.
+- Advice on the result screen comes only from crops.json (`action_now`, `cause`, `prevention`, `threshold`,
+  `no_cure`); AI text fills "What we see" only. Spray options: `assets/data/crop_protection.json`: active
+  ingredient + timing + safety rules, trade names only when `registration_confirmed`, never doses, `do_not_show`
+  entries never appear. Look-alike yes/no questions: `assets/data/health_followups.json`.
+- Disease library entries have `kind` (disease/pest/deficiency/disorder), `symptom_tags` (ids in
+  `assets/data/symptoms.json`, used by the offline symptom checker), `part_of` (e.g. one ear rot -> `cob_rots`,
+  so seed tolerance ratings still apply). `Crop.problems` hides group entries that have children.
+- Contacts = expert directory from `assets/data/experts.json` (generic `domain` for a future vet list).
+- Offline: scans are saved with state `queued` and sent by `healthQueueRunnerProvider` when connectivity returns
+  (while the app is open), then a notification is shown. Tests pass `online:` to `pumpEasyFarm`.
+- Open items for a human: `docs/HEALTH_CHECK_REVIEW.md`.

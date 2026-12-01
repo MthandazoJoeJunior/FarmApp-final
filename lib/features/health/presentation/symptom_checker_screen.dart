@@ -55,23 +55,28 @@ class _SymptomCheckerScreenState extends ConsumerState<SymptomCheckerScreen> {
                   _picked.clear();
                 }),
               ),
-              for (final MapEntry(key: group, value: label) in catalog.groups.entries)
-                if (symptoms.where((s) => s.group == group).toList() case final list when list.isNotEmpty) ...[
-                  SectionHeader(title: label),
-                  Wrap(
-                    spacing: Spacing.sm,
-                    runSpacing: Spacing.sm,
-                    children: [
-                      for (final s in list)
-                        FilterChip(
-                          key: Key('symptom_${s.id}'),
-                          label: Text(s.label),
-                          selected: _picked.contains(s.id),
-                          onSelected: (on) => setState(() => on ? _picked.add(s.id) : _picked.remove(s.id)),
-                        ),
-                    ],
+              const SizedBox(height: Spacing.md),
+              // One collapsible group per plant part keeps the list short; long labels wrap.
+              for (final (i, MapEntry(key: group, value: label)) in catalog.groups.entries.indexed)
+                if (symptoms.where((s) => s.group == group).toList() case final list when list.isNotEmpty)
+                  Card(
+                    child: ExpansionTile(
+                      key: PageStorageKey('group_${crop.id}_$group'),
+                      initiallyExpanded: i == 0,
+                      title: Text(label, style: theme.textTheme.titleMedium),
+                      subtitle: Text(l10n.symptomPicked(list.where((s) => _picked.contains(s.id)).length)),
+                      children: [
+                        for (final s in list)
+                          CheckboxListTile(
+                            key: Key('symptom_${s.id}'),
+                            controlAffinity: ListTileControlAffinity.leading,
+                            value: _picked.contains(s.id),
+                            title: Text(s.label),
+                            onChanged: (on) => setState(() => on! ? _picked.add(s.id) : _picked.remove(s.id)),
+                          ),
+                      ],
+                    ),
                   ),
-                ],
               SectionHeader(title: l10n.symptomResults),
               if (_picked.isEmpty) Text(l10n.symptomNone),
               for (final m in matches.take(5))
