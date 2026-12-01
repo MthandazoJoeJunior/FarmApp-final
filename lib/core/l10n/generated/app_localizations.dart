@@ -802,42 +802,6 @@ abstract class AppLocalizations {
   /// **'Do you have any questions for Easy Farm? Use the answers below.'**
   String get faqSubtitle;
 
-  /// No description provided for @faq1Question.
-  ///
-  /// In en, this message translates to:
-  /// **'Where can I get the appropriate fertilizers, seeds and agrochemicals?'**
-  String get faq1Question;
-
-  /// No description provided for @faq1Answer.
-  ///
-  /// In en, this message translates to:
-  /// **'There are a number of shops that sell fertilizers, seeds and agrochemicals in Zimbabwe. Amongst them are:\nSeedco\nFarm and City\nVeterinary\n\nYou can contact your regional farmer for more assistance.'**
-  String get faq1Answer;
-
-  /// No description provided for @faq2Question.
-  ///
-  /// In en, this message translates to:
-  /// **'Who do I contact when I want to sell my produce?'**
-  String get faq2Question;
-
-  /// No description provided for @faq2Answer.
-  ///
-  /// In en, this message translates to:
-  /// **'After harvesting your crops, you can sell your produce to the Grain Marketing Board.\nYou can contact them on the following numbers:\n+263 24 2701870-95,\n+263 24 2701898\n\nAlternatively you can contact your regional farmer for assistance.'**
-  String get faq2Answer;
-
-  /// No description provided for @faq3Question.
-  ///
-  /// In en, this message translates to:
-  /// **'Is the Easy Farm app right for me?'**
-  String get faq3Question;
-
-  /// No description provided for @faq3Answer.
-  ///
-  /// In en, this message translates to:
-  /// **'The Easy Farm app is a MUST for all the youth in farming and farmers wishing to improve the quality of their produce and increase productivity.\n\nTalk of FARMING MADE EASY!'**
-  String get faq3Answer;
-
   /// No description provided for @cantFindAnswer.
   ///
   /// In en, this message translates to:
@@ -3537,6 +3501,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day {day} after the crop came up'**
   String healthGrowthStageDay(int day);
+
+  /// No description provided for @usefulLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful links'**
+  String get usefulLinksTitle;
+
+  /// No description provided for @linksNeutralNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed companies in alphabetical order. Easy Farm is not paid by any of them.'**
+  String get linksNeutralNote;
+
+  /// No description provided for @linkBuyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy seed online'**
+  String get linkBuyOnline;
+
+  /// No description provided for @linkVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Farming videos'**
+  String get linkVideos;
+
+  /// No description provided for @linkContactAgronomist.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and sales agronomists'**
+  String get linkContactAgronomist;
 
   /// No description provided for @healthCheckSoonTitle.
   ///

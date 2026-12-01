@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/utils/launch.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/navigation_guards.dart';
+import '../../data/providers.dart';
+import '../growth/presentation/growth_widgets.dart' show sourceList;
+import 'faq.dart';
 import 'support_contacts.dart';
+import 'support_providers.dart';
 
-/// FAQ and a question form. Leaving with typed text asks "Discard your answers?".
-class HelpSupportScreen extends StatefulWidget {
+/// FAQ (assets/data/faq.json), useful links (assets/data/links.json) and a
+/// question form. Leaving with typed text asks "Discard your answers?".
+class HelpSupportScreen extends ConsumerStatefulWidget {
   const HelpSupportScreen({super.key});
 
   @override
-  State<HelpSupportScreen> createState() => _HelpSupportScreenState();
+  ConsumerState<HelpSupportScreen> createState() => _HelpSupportScreenState();
 }
 
-class _HelpSupportScreenState extends State<HelpSupportScreen> {
+class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
   final _name = TextEditingController();
   final _contact = TextEditingController();
   final _query = TextEditingController();
@@ -61,13 +67,53 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
-    Widget faq(String q, String a) => Card(
+    final catalog = ref.watch(cropCatalogProvider).value;
+    final faqs = ref.watch(faqProvider).value?.entries ?? const <FaqEntry>[];
+    final links = ref.watch(usefulLinksProvider).value?.companies ?? const <CompanyLinks>[];
+
+    Widget faq(FaqEntry e) => Card(
+          key: Key('faq_${e.id}'),
           child: ExpansionTile(
-            title: Text(q, style: theme.textTheme.titleSmall),
+            title: Text(e.question, style: theme.textTheme.titleSmall),
             shape: const Border(),
             childrenPadding: const EdgeInsets.fromLTRB(Spacing.lg, 0, Spacing.lg, Spacing.lg),
             expandedAlignment: Alignment.centerLeft,
-            children: [Text(a, style: theme.textTheme.bodyMedium)],
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(e.answer, style: theme.textTheme.bodyMedium),
+              if (e.source != null && catalog != null) ...[
+                const SizedBox(height: Spacing.sm),
+                Text(l10n.causeSources(sourceList(catalog, [e.source!])), style: theme.textTheme.bodySmall),
+              ],
+            ],
+          ),
+        );
+
+    Widget company(CompanyLinks c) => Card(
+          key: Key('links_${c.id}'),
+          child: Padding(
+            padding: const EdgeInsets.all(Spacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(c.name, style: theme.textTheme.titleSmall),
+                if (c.note != null) Text(c.note!, style: theme.textTheme.bodySmall),
+                const SizedBox(height: Spacing.sm),
+                Wrap(spacing: Spacing.sm, runSpacing: Spacing.sm, children: [
+                  for (final (url, label, icon) in [
+                    (c.buyOnline, l10n.linkBuyOnline, Icons.shopping_cart_outlined),
+                    (c.videos, l10n.linkVideos, Icons.play_circle_outline),
+                    (c.contact, l10n.linkContactAgronomist, Icons.support_agent_outlined),
+                  ])
+                    if (url != null)
+                      OutlinedButton.icon(
+                        onPressed: () => openLink(context, Uri.parse(url)),
+                        icon: Icon(icon),
+                        label: Text(label),
+                      ),
+                ]),
+              ],
+            ),
           ),
         );
 
@@ -92,11 +138,11 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
             const SizedBox(height: Spacing.xs),
             Text(l10n.faqSubtitle, style: theme.textTheme.bodyMedium),
             const SizedBox(height: Spacing.md),
-            faq(l10n.faq1Question, l10n.faq1Answer),
+            for (final e in faqs) ...[faq(e), const SizedBox(height: Spacing.sm)],
+            SectionHeader(title: l10n.usefulLinksTitle),
+            Text(l10n.linksNeutralNote, style: theme.textTheme.bodySmall),
             const SizedBox(height: Spacing.sm),
-            faq(l10n.faq2Question, l10n.faq2Answer),
-            const SizedBox(height: Spacing.sm),
-            faq(l10n.faq3Question, l10n.faq3Answer),
+            for (final c in links) company(c),
             SectionHeader(title: l10n.cantFindAnswer),
             Text(l10n.submitQueryBelow, style: theme.textTheme.bodyMedium),
             const SizedBox(height: Spacing.md),

@@ -1,0 +1,99 @@
+{
+  "_comment": "FAQ used by Help & Support and by the chat (offline search and grounding). Entries with origin 'original_app' are the old app's FAQ, moved here unchanged. Entries from docs/sources cite file and PDF page. 'route' is an optional in-app link.",
+  "version": "2026-12-01",
+  "entries": [
+    {
+      "id": "where_to_buy_inputs",
+      "origin": "original_app",
+      "question": "Where can I get the appropriate fertilizers, seeds and agrochemicals?",
+      "answer": "There are a number of shops that sell fertilizers, seeds and agrochemicals in Zimbabwe. Amongst them are:\nSeedco\nFarm and City\nVeterinary\n\nYou can contact your regional farmer for more assistance.",
+      "tags": ["buy", "shop", "fertiliser", "fertilizer", "seed", "chemicals", "agro-dealer"],
+      "source": null
+    },
+    {
+      "id": "sell_produce",
+      "origin": "original_app",
+      "question": "Who do I contact when I want to sell my produce?",
+      "answer": "After harvesting your crops, you can sell your produce to the Grain Marketing Board.\nYou can contact them on the following numbers:\n+263 24 2701870-95,\n+263 24 2701898\n\nAlternatively you can contact your regional farmer for assistance.",
+      "tags": ["sell", "market", "gmb", "grain marketing board", "price"],
+      "source": null
+    },
+    {
+      "id": "is_app_for_me",
+      "origin": "original_app",
+      "question": "Is the Easy Farm app right for me?",
+      "answer": "The Easy Farm app is a MUST for all the youth in farming and farmers wishing to improve the quality of their produce and increase productivity.\n\nTalk of FARMING MADE EASY!",
+      "tags": ["easy farm", "app"],
+      "source": null
+    },
+    {
+      "id": "maize_basal_5t",
+      "origin": "docs",
+      "question": "How much basal fertilizer for 5 t/ha maize?",
+      "answer": "5 t/ha sits between two rows of the Seed Co table:\n• Target 3–5 t/ha: 100–250 kg/ha (2–5 bags of 50 kg) of a basal such as 7:14:7.\n• Target 5–8 t/ha: 250–350 kg/ha (5–7 bags).\nSo about 250 kg/ha (5 bags) is a sensible start. Use less after a drought, with manure or ash, or after a legume. A soil test gives the best rate.",
+      "tags": ["basal", "fertiliser", "fertilizer", "maize", "compound", "7:14:7", "bags", "yield"],
+      "crop": "maize",
+      "route": "/crops/maize",
+      "source": {"file": "Seedco.pdf", "page": 3}
+    },
+    {
+      "id": "maize_topdress_when",
+      "origin": "docs",
+      "question": "When should I top-dress maize?",
+      "answer": "Top-dress with ammonium nitrate or urea when the maize is 4–6 weeks old, on moist soil. On sandy soils split it: half at 4 weeks and half at 7 weeks.",
+      "tags": ["top dress", "top-dress", "topdress", "ammonium nitrate", "urea", "maize", "nitrogen"],
+      "crop": "maize",
+      "route": "/crops/maize",
+      "source": {"file": "Seedco.pdf", "page": 17}
+    },
+    {
+      "id": "soya_inoculate",
+      "origin": "docs",
+      "question": "How do I inoculate soya seed?",
+      "answer": "Do it just before planting, in the shade:\n1. Spread 100 kg of seed on a clean plastic sheet.\n2. Mix 100 g of inoculant with 1 litre of clean water and 50 g of sugar; stir for 30 seconds.\n3. Sprinkle the mix on the seed and turn the seed gently until every seed looks shiny wet.\n4. Plant at once into cool, moist soil and cover the seed straight away.\nKeep the inoculant cool and out of the sun (e.g. in a fridge) until you use it.",
+      "tags": ["inoculate", "inoculant", "rhizobium", "soya", "soyabean", "soybean", "seed"],
+      "crop": "soyabeans",
+      "route": "/crops/soyabeans",
+      "source": {"file": "Agronomy-Manual.pdf", "page": 35}
+    },
+    {
+      "id": "groundnut_gypsum",
+      "origin": "docs",
+      "question": "When do I put gypsum on groundnuts?",
+      "answer": "At flowering, 7–8 weeks after planting. Broadcast 250 kg/ha of gypsum over the plants: half first, the other half 2 weeks later. Groundnuts need the calcium at pegging, or many shells stay empty.",
+      "tags": ["gypsum", "groundnut", "groundnuts", "calcium", "pegging", "flowering"],
+      "crop": "groundnuts",
+      "route": "/crops/groundnuts",
+      "source": {"file": "Agronomy-Manual.pdf", "page": 41}
+    },
+    {
+      "id": "wheat_stop_irrigation",
+      "origin": "docs",
+      "question": "When must I stop irrigating wheat?",
+      "answer": "Stop when the neck just below the ear (the peduncle) turns yellow. That is physiological maturity.",
+      "tags": ["wheat", "irrigation", "irrigate", "stop", "peduncle", "maturity"],
+      "crop": "wheat",
+      "route": "/crops/wheat",
+      "source": {"file": "wheat.pdf", "page": 5}
+    },
+    {
+      "id": "knapsack_mix",
+      "origin": "app",
+      "question": "How much herbicide goes in a knapsack?",
+      "answer": "Use the rate on your product label. Amount per knapsack = label rate per ha × knapsack size ÷ water per ha. Example: label 1.5 L/ha, 15 L knapsack and 200 L of water per ha gives 1.5 × 15 ÷ 200 = 0.11 L (about 113 mL) per knapsack. Measure your own water per ha by calibrating the sprayer. The knapsack calculator in each crop guide does this for you.",
+      "tags": ["knapsack", "sprayer", "herbicide", "label", "rate", "mix", "calibrate", "spray"],
+      "route": "/crops/maize",
+      "source": null
+    },
+    {
+      "id": "fall_armyworm_control",
+      "origin": "docs",
+      "question": "How do I control fall armyworm?",
+      "answer": "Start checking 2–3 weeks after planting. Look in the funnel for ragged holes and sawdust-like droppings. Spray early, while the caterpillars are small, with a product registered in Zimbabwe for fall armyworm on maize. Follow the label rate and wear protective clothing. Use the Health check to confirm.",
+      "tags": ["fall armyworm", "armyworm", "faw", "caterpillar", "maize", "funnel", "spray"],
+      "crop": "maize",
+      "route": "/crops/maize",
+      "source": {"file": "Seedco.pdf", "page": 17}
+    }
+  ]
+}

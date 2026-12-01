@@ -20,4 +20,5 @@ Future<void> main() async {
     overrides: [initialSettingsProvider.overrideWithValue(settings)],
     child: const EasyFarmApp(),
   ));
+
 }

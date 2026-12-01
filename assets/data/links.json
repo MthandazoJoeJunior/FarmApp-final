@@ -1,0 +1,31 @@
+{
+  "_comment": "Useful links for Help & Support and the chat. Every seed company gets the same three slots (buy seed online, farming videos, contact / sales agronomists); a slot is null when no official page was found. Companies are shown in alphabetical order. Easy Farm is not paid by any company (seed_varieties.json sponsorship.any_sponsored = false). Only add official pages that have been checked.",
+  "version": "2026-12-01",
+  "checked": "2026-12-01",
+  "seed_companies": [
+    {
+      "id": "k2_seeds",
+      "name": "K2 Seeds (Klein Karoo)",
+      "buy_online": null,
+      "videos": null,
+      "contact": null,
+      "note": "No official Zimbabwe website found. K2 seed is sold through agro-dealers such as Farm & City."
+    },
+    {
+      "id": "seed_co",
+      "name": "Seed Co",
+      "buy_online": "https://www.seedcoonlineshop.com/zw/",
+      "videos": "https://www.seedcogroup.com/zw/fieldcrops/media/talking-farming/",
+      "contact": "https://www.seedcogroup.com/zw/fieldcrops/contact-us/",
+      "note": null
+    },
+    {
+      "id": "valley_seeds",
+      "name": "Valley Seeds (Pioneer and Pannar)",
+      "buy_online": null,
+      "videos": null,
+      "contact": null,
+      "note": "No official Zimbabwe website found. Ask your agro-dealer."
+    }
+  ]
+}

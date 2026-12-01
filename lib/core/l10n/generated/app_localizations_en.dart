@@ -414,28 +414,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Do you have any questions for Easy Farm? Use the answers below.';
 
   @override
-  String get faq1Question =>
-      'Where can I get the appropriate fertilizers, seeds and agrochemicals?';
-
-  @override
-  String get faq1Answer =>
-      'There are a number of shops that sell fertilizers, seeds and agrochemicals in Zimbabwe. Amongst them are:\nSeedco\nFarm and City\nVeterinary\n\nYou can contact your regional farmer for more assistance.';
-
-  @override
-  String get faq2Question => 'Who do I contact when I want to sell my produce?';
-
-  @override
-  String get faq2Answer =>
-      'After harvesting your crops, you can sell your produce to the Grain Marketing Board.\nYou can contact them on the following numbers:\n+263 24 2701870-95,\n+263 24 2701898\n\nAlternatively you can contact your regional farmer for assistance.';
-
-  @override
-  String get faq3Question => 'Is the Easy Farm app right for me?';
-
-  @override
-  String get faq3Answer =>
-      'The Easy Farm app is a MUST for all the youth in farming and farmers wishing to improve the quality of their produce and increase productivity.\n\nTalk of FARMING MADE EASY!';
-
-  @override
   String get cantFindAnswer => 'Couldn\'t find your answer?';
 
   @override
@@ -2100,6 +2078,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String healthGrowthStageDay(int day) {
     return 'Day $day after the crop came up';
   }
+
+  @override
+  String get usefulLinksTitle => 'Useful links';
+
+  @override
+  String get linksNeutralNote =>
+      'Seed companies in alphabetical order. Easy Farm is not paid by any of them.';
+
+  @override
+  String get linkBuyOnline => 'Buy seed online';
+
+  @override
+  String get linkVideos => 'Farming videos';
+
+  @override
+  String get linkContactAgronomist => 'Contact and sales agronomists';
 
   @override
   String get healthCheckSoonTitle => 'Health check is coming';
