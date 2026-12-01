@@ -92,3 +92,18 @@ PROJECT CONTEXT — Easy Farm
 - Disease photos: `assets/images/diseases/`, credits in `crops.json` (`image`) and `docs/IMAGE_CREDITS.md`,
   written by `dart run tool/disease_images.dart`. Only openly licensed photos (Wikimedia Commons); never Seed Co
   photos without written permission. Show the author and licence under every photo.
+
+## Notes added after the Growth check task (Prompt 5)
+
+- Growth check lives in `lib/features/growth/` (domain is pure Dart) and the Scan tab (`lib/features/crop_scan/`).
+  Routes are under `/scan/...` (`AppRoutes.planting`, `measure`, `growthResult`, `survey`, `causes`).
+- Expected heights and stage markers: `assets/data/growth_benchmarks.json`. Survey questions and diagnosis rules
+  (wording, weights, conditions): `assets/data/growth_rules.json` — like weather_rules.json, the farmer-facing survey
+  and cause text lives in the JSON, not the ARB file. Add a test case in `test/features/growth/growth_rules_test.dart`
+  for every new rule (a test fails otherwise). Open items for an agronomist: `docs/GROWTH_CHECK_REVIEW.md`.
+- Never show a height without a reference in the photo (`heightFromPixels` returns null). Crops without benchmarks
+  show "No benchmark yet for this crop" — never guess.
+- Photos: `preparePhoto` (1280 px long side, JPEG 80, all EXIF incl. GPS removed) runs before storing or uploading.
+  Stored on the phone in `growth_photos/` (`FilePhotoStore`); tests use `MemoryPhotoStore`.
+- `POST /v1/vision/growth` is mocked in `lib/core/network/mock_backend.dart`; it only pre-places the dots.
+- `pumpEasyFarm(overrides: [...])` takes extra provider overrides (photo source/store, vision service).

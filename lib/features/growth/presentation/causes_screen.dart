@@ -166,7 +166,7 @@ class _CauseCard extends StatelessWidget {
             ],
             const SizedBox(height: Spacing.md),
             Text(
-              [l10n.causeSources(sources), if (diagnosis.rule.needsReview) l10n.sourceReviewNote].join(' '),
+              [l10n.causeSources(sources), if (diagnosis.rule.needsReview) l10n.ruleReviewNote].join('\n'),
               style: theme.textTheme.bodySmall,
             ),
           ],

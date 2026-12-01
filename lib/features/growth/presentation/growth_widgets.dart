@@ -83,11 +83,19 @@ class GrowthChart extends StatelessWidget {
           dotData: FlDotData(show: dots),
         );
 
+    final bandColor = colors.accent.withValues(alpha: 0.7);
     final bars = <LineChartBarData>[
-      if (band.isNotEmpty) ...[
-        line([for (final b in band) FlSpot(b.daysAfterEmergence.toDouble(), b.minCm)], colors.good, width: 2),
-        line([for (final b in band) FlSpot(b.daysAfterEmergence.toDouble(), b.maxCm)], colors.good, width: 2),
+      if (band.length > 1) ...[
+        line([for (final b in band) FlSpot(b.daysAfterEmergence.toDouble(), b.minCm)], bandColor, dots: false, width: 2),
+        line([for (final b in band) FlSpot(b.daysAfterEmergence.toDouble(), b.maxCm)], bandColor, dots: false, width: 2),
       ],
+      // Each benchmark day as a thick bar from min to max, so a single
+      // benchmark is still visible.
+      for (final b in band)
+        line([FlSpot(b.daysAfterEmergence.toDouble(), b.minCm), FlSpot(b.daysAfterEmergence.toDouble(), b.maxCm)],
+            bandColor,
+            dots: false,
+            width: 12),
       if (points.isNotEmpty) line(points, theme.colorScheme.primary),
     ];
 
@@ -125,7 +133,7 @@ class GrowthChart extends StatelessWidget {
           Wrap(
             spacing: Spacing.lg,
             children: [
-              if (band.isNotEmpty) _Legend(color: colors.good, label: l10n.chartExpected),
+              if (band.isNotEmpty) _Legend(color: bandColor, label: l10n.chartExpected),
               _Legend(color: theme.colorScheme.primary, label: l10n.chartYours),
             ],
           ),
@@ -145,7 +153,7 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(width: 16, height: 4, color: color),
+          Container(width: 16, height: 6, color: color),
           const SizedBox(width: Spacing.xs),
           Text(label, style: Theme.of(context).textTheme.labelMedium),
         ],
@@ -168,7 +176,7 @@ class PhotoGuideDrawing extends StatelessWidget {
         child: CustomPaint(
           painter: _GuidePainter(
             ground: scheme.tertiary,
-            plant: c.good,
+            plant: scheme.primary,
             ruler: c.accent,
             phone: scheme.onSurface,
             line: scheme.outline,
@@ -239,7 +247,7 @@ class _GuidePainter extends CustomPainter {
     final ay = base + h * 0.08;
     canvas.drawLine(Offset(w * 0.18, ay), Offset(rx, ay), dash);
     final tp = TextPainter(
-      text: TextSpan(text: '~1 m', style: TextStyle(color: phone, fontSize: 12, fontWeight: FontWeight.w700)),
+      text: TextSpan(text: '~1 m', style: TextStyle(color: phone, fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'NunitoSans')),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, Offset((w * 0.18 + rx) / 2 - tp.width / 2, ay - tp.height - 2));

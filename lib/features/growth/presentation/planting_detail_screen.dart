@@ -111,7 +111,7 @@ class PlantingDetailScreen extends ConsumerWidget {
                 const SizedBox(height: Spacing.md),
                 InfoCard(
                   icon: Icons.height,
-                  body: l10n.matureHeight(mature.variety, cm(mature.heightCm)),
+                  title: l10n.matureHeight(mature.variety, cm(mature.heightCm)),
                   footer: mature.source == null
                       ? null
                       : Text(l10n.causeSources(sourceList(d.crops, [mature.source!])), style: theme.textTheme.bodySmall),

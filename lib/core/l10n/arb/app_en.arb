@@ -585,6 +585,7 @@
   "chatContextTitle": "About your growth check",
   "chatContextScan": "{crop}, {field}, {date}: {status}",
   "@chatContextScan": {"placeholders": {"crop": {"type": "String"}, "field": {"type": "String"}, "date": {"type": "String"}, "status": {"type": "String"}}},
+  "ruleReviewNote": "An agronomist has not yet checked this advice.",
   "healthCheckSoonTitle": "Health check is coming",
   "healthCheckSoonPage": "Soon you will be able to photograph a leaf and check it for pests, diseases and nutrient shortages. Until then, compare with the pictures in the crop guide's Diseases tab or ask your AGRITEX officer."
 }

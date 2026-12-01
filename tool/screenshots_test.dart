@@ -6,11 +6,35 @@ import 'dart:io';
 
 import 'package:easy_farm/core/settings/app_settings.dart';
 import 'package:easy_farm/core/storage/json_store.dart';
+import 'package:easy_farm/features/growth/data/growth_repository.dart';
+import 'package:easy_farm/features/growth/data/photo_service.dart';
+import 'package:easy_farm/features/growth/domain/growth_models.dart';
+import 'package:easy_farm/features/growth/growth_providers.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../test/features/growth/growth_ui_test.dart' show behindScan, maizePlanting, reveal, tapKey;
 import '../test/helpers.dart';
+
+/// A drawn "photo": sky, soil, a yellow ruler and a young maize plant.
+class _DrawnPhoto implements PhotoSource {
+  @override
+  Future<Uint8List?> pick(PhotoOrigin origin) async {
+    final im = img.Image(width: 600, height: 800)..clear(img.ColorRgb8(170, 205, 235));
+    img.fillRect(im, x1: 0, y1: 680, x2: 600, y2: 800, color: img.ColorRgb8(120, 85, 55));
+    img.fillRect(im, x1: 170, y1: 440, x2: 190, y2: 680, color: img.ColorRgb8(240, 200, 40));
+    for (var y = 440; y < 680; y += 40) {
+      img.drawLine(im, x1: 170, y1: y, x2: 182, y2: y, color: img.ColorRgb8(30, 30, 30), thickness: 2);
+    }
+    img.drawLine(im, x1: 360, y1: 680, x2: 360, y2: 560, color: img.ColorRgb8(40, 130, 50), thickness: 8);
+    for (final (dx, y) in [(-60, 600), (55, 590), (-45, 570), (40, 560)]) {
+      img.drawLine(im, x1: 360, y1: y + 20, x2: 360 + dx, y2: y - 10, color: img.ColorRgb8(50, 150, 60), thickness: 6);
+    }
+    return img.encodeJpg(im, quality: 85);
+  }
+}
 
 Future<void> _loadFonts() async {
   final nunito = FontLoader('NunitoSans');
@@ -93,4 +117,64 @@ void main() {
       await shot('more');
     });
   }
+
+  testWidgets('growth check screens', (tester) async {
+    const key = Key('screen');
+    final store = MemoryJsonStore();
+    await seedFarm(store);
+    final earlier = GrowthScan(
+      id: 'scan0',
+      plantingId: 'pl1',
+      date: DateTime(2026, 11, 13),
+      plants: const [PlantMeasurement(heightCm: 6, reference: ReferenceKind.ruler30, referenceCm: 30)],
+      status: GrowthStatus.noBenchmark,
+      day: 7,
+    );
+    await GrowthRepository(store).save(GrowthState(plantings: [maizePlanting], scans: [
+      earlier,
+      behindScan(answers: {
+        'spread': 'whole_field',
+        'top_dressing': 'not_yet',
+        'leaf_colour': ['yellow_v'],
+        'pests': ['faw'],
+        'weeds': 'heavy',
+        'first_weeding': 'week6_plus',
+      }).copyWith(surveyDone: true),
+    ]));
+    await pumpEasyFarm(
+      tester,
+      settings: const AppSettings(regionId: 'IIA', onboardingDone: true),
+      store: store,
+      boundaryKey: key,
+      overrides: [
+        photoSourceProvider.overrideWithValue(_DrawnPhoto()),
+        photoStoreProvider.overrideWithValue(MemoryPhotoStore()),
+        photoPreparerProvider.overrideWithValue((raw) async => preparePhoto(raw)),
+      ],
+    );
+    Future<void> shot(String file) async {
+      await _precacheImages(tester);
+      await expectLater(find.byKey(key), matchesGoldenFile('../docs/screens/${file}_light.png'));
+    }
+
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Scan')));
+    await settle(tester);
+    await shot('scan_tab');
+    await tapKey(tester, 'planting_pl1');
+    await shot('growth_planting');
+    await tapKey(tester, 'newGrowthCheck');
+    await shot('growth_photo_guide');
+    await tapKey(tester, 'takePhoto');
+    await tester.binding.setSurfaceSize(null);
+    await shot('growth_measure');
+    await tester.tap(find.byTooltip('Back'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Back'));
+    await settle(tester);
+    await reveal(tester, find.byKey(const Key('scan_scan1')));
+    await tapKey(tester, 'scan_scan1');
+    await shot('growth_result');
+    await tapKey(tester, 'seeCauses');
+    await shot('growth_causes');
+  });
 }

@@ -1728,6 +1728,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ruleReviewNote => 'An agronomist has not yet checked this advice.';
+
+  @override
   String get healthCheckSoonTitle => 'Health check is coming';
 
   @override

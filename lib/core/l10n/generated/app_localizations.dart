@@ -2950,6 +2950,12 @@ abstract class AppLocalizations {
   /// **'{crop}, {field}, {date}: {status}'**
   String chatContextScan(String crop, String field, String date, String status);
 
+  /// No description provided for @ruleReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An agronomist has not yet checked this advice.'**
+  String get ruleReviewNote;
+
   /// No description provided for @healthCheckSoonTitle.
   ///
   /// In en, this message translates to:
