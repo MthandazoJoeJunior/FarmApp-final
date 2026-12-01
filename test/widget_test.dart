@@ -127,6 +127,9 @@ void main() {
       await tester.tap(find.text('Help & Support'));
       await settle(tester);
 
+      // The form sits below the FAQ and links.
+      await tester.scrollUntilVisible(find.widgetWithText(TextField, 'Your name'), 300,
+          scrollable: find.byType(Scrollable).first);
       await tester.enterText(find.widgetWithText(TextField, 'Your name'), 'Tendai');
       await settle(tester);
       await systemBack(tester);
