@@ -25,7 +25,11 @@ final weatherRulesProvider = FutureProvider<WeatherRules>((ref) async {
   return WeatherRules(jsonDecode(raw) as Map<String, dynamic>);
 });
 
-final weatherSourceProvider = Provider<WeatherSource>((ref) => OpenMeteoSource());
+/// Open-Meteo directly by default; the backend cache when WEATHER_VIA_BACKEND is set.
+final weatherSourceProvider = Provider<WeatherSource>((ref) {
+  final config = ref.watch(appConfigProvider);
+  return config.live && config.weatherViaBackend ? BackendWeatherSource(ref.watch(apiClientProvider)) : OpenMeteoSource();
+});
 
 final weatherRepositoryProvider = Provider<WeatherRepository>((ref) => CachedWeatherRepository(
       source: ref.watch(weatherSourceProvider),

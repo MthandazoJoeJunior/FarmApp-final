@@ -97,6 +97,23 @@ class OpenMeteoSource implements WeatherSource {
       (await _dio.get<Map<String, dynamic>>(seasonalUrl, queryParameters: seasonalQuery(latitude, longitude))).data!;
 }
 
+/// Weather through the Easy Farm backend's cache (GET /v1/weather), which
+/// shares one Open-Meteo call per ~10 km square and 3 hours. Same JSON shape.
+class BackendWeatherSource implements WeatherSource {
+  BackendWeatherSource(this.api);
+
+  final ApiClient api;
+
+  Future<Map<String, dynamic>> _get(double lat, double lon, String kind) async =>
+      (await api.get<Map<String, dynamic>>('/v1/weather', query: {'lat': lat, 'lon': lon, 'kind': kind})).data!;
+
+  @override
+  Future<Map<String, dynamic>> forecast(double latitude, double longitude) => _get(latitude, longitude, 'forecast');
+
+  @override
+  Future<Map<String, dynamic>> seasonal(double latitude, double longitude) => _get(latitude, longitude, 'seasonal');
+}
+
 /// Caches the last response per location. Uses the cache for up to
 /// [maxAge] (3 h) unless forced; on failure falls back to the cache.
 class CachedWeatherRepository implements WeatherRepository {

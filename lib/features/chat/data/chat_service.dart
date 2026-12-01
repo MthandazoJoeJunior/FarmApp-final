@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/device_auth.dart';
 import '../domain/chat_models.dart';
 
 /// Easy Farm backend endpoints (Prompt 8; mocked until then). See docs/CHAT.md.
@@ -50,6 +51,22 @@ bool _offline(Object e) =>
               DioExceptionType.receiveTimeout,
             }.contains(e.type)));
 
+/// A streamed request's error body arrives as bytes: read the server's message.
+Future<ApiError?> _apiError(Object e) async {
+  if (e is! DioException) return null;
+  final data = e.response?.data;
+  if (data is ResponseBody) {
+    try {
+      final text = await utf8.decodeStream(data.stream.cast<List<int>>());
+      final err = (jsonDecode(text) as Map)['error'] as Map;
+      return ApiError(status: e.response!.statusCode ?? 0, code: '${err['code']}', message: '${err['message']}');
+    } catch (_) {
+      return null;
+    }
+  }
+  return ApiError.from(e);
+}
+
 class ApiChatService implements ChatService {
   ApiChatService(this.api);
 
@@ -61,7 +78,8 @@ class ApiChatService implements ChatService {
     try {
       res = await api.postStream(chatPath, data: request.toJson());
     } catch (e) {
-      throw _offline(e) ? ChatOffline(e) : ChatFailed(e);
+      if (_offline(e)) throw ChatOffline(e);
+      throw ChatFailed(await _apiError(e) ?? e);
     }
     final body = res.data;
     if (body == null) throw const ChatFailed('Empty response');
@@ -89,10 +107,7 @@ class ApiChatService implements ChatService {
 
   @override
   Future<void> rate({required String messageId, required int rating, required String text}) async {
-    try {
-      await api.post<Object?>(chatFeedbackPath, data: {'message_id': messageId, 'rating': rating, 'text': text});
-    } catch (_) {
-      // Best effort; the rating is kept on the phone.
-    }
+    // Only the id and rating: the message text stays on the phone.
+    await api.post<Object?>(chatFeedbackPath, data: {'message_id': messageId, 'rating': rating});
   }
 }

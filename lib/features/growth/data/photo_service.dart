@@ -69,6 +69,9 @@ abstract class PhotoStore {
   Future<String> save(String name, Uint8List bytes);
   Future<Uint8List?> read(String path);
   Future<void> delete(String path);
+
+  /// Removes every stored photo ("Delete my data").
+  Future<void> deleteAll();
 }
 
 class FilePhotoStore implements PhotoStore {
@@ -97,6 +100,12 @@ class FilePhotoStore implements PhotoStore {
     final f = File(path);
     if (f.existsSync()) await f.delete();
   }
+
+  @override
+  Future<void> deleteAll() async {
+    final dir = await _dir();
+    if (dir.existsSync()) await dir.delete(recursive: true);
+  }
 }
 
 /// In-memory photos for tests.
@@ -115,4 +124,7 @@ class MemoryPhotoStore implements PhotoStore {
 
   @override
   Future<void> delete(String path) async => files.remove(path);
+
+  @override
+  Future<void> deleteAll() async => files.clear();
 }

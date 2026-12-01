@@ -82,7 +82,7 @@ class ApiGrowthVisionService implements GrowthVisionService {
     required String cropId,
     required ReferenceKind reference,
   }) async {
-    final res = await api.post<Object?>(growthVisionPath, data: {
+    final res = await api.post<Object?>(growthVisionPath, timeout: const Duration(seconds: 20), data: {
       'image_jpeg_base64': base64Encode(jpeg),
       'width': width,
       'height': height,

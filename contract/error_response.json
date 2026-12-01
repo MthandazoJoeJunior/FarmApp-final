@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "device",
+    "message": "Register this device first."
+  }
+}

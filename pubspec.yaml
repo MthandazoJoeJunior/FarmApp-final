@@ -48,6 +48,7 @@ dependencies:
   connectivity_plus: ^7.3.1
   share_plus: ^13.3.1
   speech_to_text: ^7.5.0
+  crypto: ^3.0.8
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
@@ -73,6 +74,7 @@ flutter:
     - assets/
     - assets/data/
     - assets/images/diseases/
+    - assets/legal/
     - assets/fonts/OFL.txt
   fonts:
     - family: NunitoSans

@@ -1,14 +1,21 @@
 import 'dart:convert';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 import 'local_db.dart';
+
+/// The app's JSON store (Hive on the phone; tests override it).
+final jsonStoreProvider = Provider<JsonStore>((ref) => HiveJsonStore());
 
 /// Tiny key/value store for JSON values (cached weather, farms, rain gauge).
 abstract class JsonStore {
   Future<Object?> read(String key);
   Future<void> write(String key, Object? value);
   Future<void> delete(String key);
+
+  /// Removes everything ("Delete my data").
+  Future<void> clear();
 }
 
 /// Stores JSON strings in a Hive box on the phone.
@@ -34,6 +41,9 @@ class HiveJsonStore implements JsonStore {
 
   @override
   Future<void> delete(String key) async => (await _open()).delete(key);
+
+  @override
+  Future<void> clear() async => (await _open()).clear();
 }
 
 /// In-memory store for tests.
@@ -48,4 +58,7 @@ class MemoryJsonStore implements JsonStore {
 
   @override
   Future<void> delete(String key) async => data.remove(key);
+
+  @override
+  Future<void> clear() async => data.clear();
 }

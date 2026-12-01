@@ -1,0 +1,44 @@
+{
+  "is_plant_visible": true,
+  "crop_matches": true,
+  "healthy_probability": 0.1,
+  "issues": [
+    {
+      "label": "Common rust",
+      "provider_id": "puccinia_sorghi",
+      "probability": 0.8,
+      "severity": "medium",
+      "visible_signs": "Grey spots.",
+      "explanation_plain": "A fungus."
+    },
+    {
+      "label": "Southern rust",
+      "provider_id": "puccinia_polysora",
+      "probability": 0.5,
+      "severity": "medium",
+      "visible_signs": "Grey spots.",
+      "explanation_plain": "A fungus."
+    }
+  ],
+  "candidates": [
+    {
+      "label": "Common rust",
+      "probability": 0.48,
+      "provider_id": "puccinia_sorghi"
+    },
+    {
+      "label": "Southern rust",
+      "probability": 0.44,
+      "provider_id": "puccinia_polysora"
+    }
+  ],
+  "follow_up_questions": [
+    {
+      "question": "Both sides?",
+      "yes_favours": "Common rust",
+      "no_favours": null
+    }
+  ],
+  "needs_expert": false,
+  "rejected_labels": []
+}

@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage/json_store.dart';
+
+export '../../core/storage/json_store.dart' show jsonStoreProvider;
 import '../../data/providers.dart';
 import 'data/farm_repository.dart';
 import 'data/location_service.dart';
 import 'domain/district.dart';
 import 'domain/farm.dart';
 
-final jsonStoreProvider = Provider<JsonStore>((ref) => HiveJsonStore());
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 

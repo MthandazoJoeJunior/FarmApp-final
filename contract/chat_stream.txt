@@ -1,0 +1,12 @@
+event: token
+data: {"text":"Put gypsum on at flowering. "}
+
+event: token
+data: {"text":"Source: Seed Co Farmers Guide – Grain Crops, p. "}
+
+event: token
+data: {"text":"41"}
+
+event: final
+data: {"actions":[{"type":"route","route":"/crops/groundnuts","label":"Open groundnut guide"}],"sources":["faq:groundnut_gypsum"]}
+

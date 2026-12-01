@@ -10,6 +10,7 @@ import 'package:easy_farm/data/providers.dart';
 import 'package:easy_farm/features/farm/data/farm_repository.dart';
 import 'package:easy_farm/features/farm/data/location_service.dart';
 import 'package:easy_farm/features/farm/domain/farm.dart';
+import 'package:easy_farm/features/content/content_updates.dart';
 import 'package:easy_farm/features/farm/farm_providers.dart';
 import 'package:easy_farm/features/health/health_providers.dart';
 import 'package:easy_farm/features/weather/data/weather_repository.dart';
@@ -126,6 +127,9 @@ Future<ProviderContainer> pumpEasyFarm(
     clockProvider.overrideWithValue(() => now ?? fixtureNow),
     // No connectivity plugin in tests: no change events unless a test sends some.
     onlineProvider.overrideWith((ref) => online ?? const Stream<bool>.empty()),
+    retryTickProvider.overrideWithValue(null),
+    // No background content check in tests (it starts a timer in live mode).
+    contentUpdateRunnerProvider.overrideWithValue(null),
     ...overrides,
   ]);
   addTearDown(container.dispose);

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/network/device_auth.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/storage/json_store.dart';
 import '../../data/providers.dart';
@@ -171,7 +172,9 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
         if (e is ChatOffline) {
           await _offline(reply.id, q);
         } else {
-          _update(reply.id, (m) => m.copyWith(status: MessageStatus.error), save: true);
+          // e.g. "Daily limit reached. Try again tomorrow." from the server.
+          final reason = e is ChatFailed && e.cause is ApiError ? (e.cause! as ApiError).message : null;
+          _update(reply.id, (m) => m.copyWith(status: MessageStatus.error, text: reason ?? m.text), save: true);
         }
         if (!done.isCompleted) done.complete();
       },
@@ -202,7 +205,12 @@ class ChatController extends AsyncNotifier<List<ChatMessage>> {
     final m = _list.firstWhere((m) => m.id == id);
     final next = m.rating == rating ? null : rating;
     _update(id, (m) => m.copyWith(rating: next, clearRating: next == null), save: true);
-    if (next != null) await ref.read(chatServiceProvider).rate(messageId: id, rating: next, text: m.text);
+    if (next == null) return;
+    try {
+      await ref.read(chatServiceProvider).rate(messageId: id, rating: next, text: m.text);
+    } catch (_) {
+      await ref.read(outboxProvider).add('POST', chatFeedbackPath, body: {'message_id': id, 'rating': next});
+    }
   }
 
   /// Puts a Health check result into the conversation.

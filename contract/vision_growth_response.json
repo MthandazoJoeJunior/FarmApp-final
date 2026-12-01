@@ -1,0 +1,19 @@
+{
+  "reference_found": true,
+  "reference_box": [
+    162.0,
+    440.0,
+    198.0,
+    680.0
+  ],
+  "plant_base_xy": [
+    360.0,
+    680.0
+  ],
+  "plant_top_xy": [
+    360.0,
+    470.0
+  ],
+  "leaf_count_estimate": 4,
+  "confidence": 0.72
+}

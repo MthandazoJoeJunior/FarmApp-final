@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 
 import '../config/app_config.dart';
+import 'device_auth.dart';
 
 /// HTTP client for the Easy Farm backend proxy.
 ///
@@ -10,7 +11,7 @@ import '../config/app_config.dart';
 /// With [AppConfig.useMocks] on, requests are answered from [MockResponses]
 /// and never leave the phone.
 class ApiClient {
-  ApiClient(this.config, {Dio? dio, MockResponses? mocks})
+  ApiClient(this.config, {Dio? dio, MockResponses? mocks, DeviceAuth? deviceAuth})
       : dio = dio ?? Dio() {
     this.dio.options = BaseOptions(
       baseUrl: config.apiBaseUrl,
@@ -22,6 +23,7 @@ class ApiClient {
     if (config.useMocks) {
       this.dio.interceptors.add(MockInterceptor(mocks ?? MockResponses()));
     } else {
+      if (deviceAuth != null) this.dio.interceptors.add(DeviceTokenInterceptor(this.dio, deviceAuth));
       this.dio.interceptors.add(RetryInterceptor(this.dio));
     }
   }
@@ -34,9 +36,19 @@ class ApiClient {
     return dio.get<T>(path, queryParameters: query);
   }
 
-  Future<Response<T>> post<T>(String path, {Object? data}) {
+  /// [timeout] overrides the send/receive timeouts (vision calls use 20 s).
+  Future<Response<T>> post<T>(String path, {Object? data, Duration? timeout}) {
     _checkConfigured();
-    return dio.post<T>(path, data: data);
+    return dio.post<T>(
+      path,
+      data: data,
+      options: timeout == null ? null : Options(sendTimeout: timeout, receiveTimeout: timeout),
+    );
+  }
+
+  Future<Response<T>> delete<T>(String path) {
+    _checkConfigured();
+    return dio.delete<T>(path);
   }
 
   /// POST that returns the raw byte stream (Server-Sent Events). No retry:
@@ -46,7 +58,12 @@ class ApiClient {
     return dio.post<ResponseBody>(
       path,
       data: data,
-      options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}),
+      // Streamed reply: allow up to a minute between pieces of text.
+      options: Options(
+        responseType: ResponseType.stream,
+        headers: {'Accept': 'text/event-stream'},
+        receiveTimeout: const Duration(seconds: 60),
+      ),
     );
   }
 

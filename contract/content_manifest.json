@@ -1,0 +1,12 @@
+{
+  "revision": 1,
+  "files": {
+    "faq": {
+      "revision": 1,
+      "sha256": "<sha256 of the file bytes>",
+      "size": 0,
+      "published_at": "2026-12-01T10:00:00.000Z",
+      "url": "/v1/content/faq"
+    }
+  }
+}

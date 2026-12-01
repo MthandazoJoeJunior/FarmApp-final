@@ -59,7 +59,7 @@ class HealthResultScreen extends ConsumerWidget {
             const SizedBox(height: Spacing.md),
             ...switch (scan.state) {
               HealthScanState.queued => _queued(context, ref, l10n, crop),
-              HealthScanState.failed => _failed(context, ref, l10n, crop),
+              HealthScanState.failed => _failed(context, ref, l10n, crop, scan.failure),
               HealthScanState.done => _done(context, ref, l10n, scan, crop, a, catalog, expert),
             },
             if (scan.state != HealthScanState.done || a.level == HealthLevel.notPlant || !a.expertFirst) ...[
@@ -87,7 +87,7 @@ class HealthResultScreen extends ConsumerWidget {
           body: l10n.healthQueuedBody,
           footer: Wrap(spacing: Spacing.sm, runSpacing: Spacing.sm, children: [
             OutlinedButton.icon(
-              onPressed: () => ref.read(healthProvider.notifier).flushQueue(),
+              onPressed: () => ref.read(healthProvider.notifier).flushQueue(force: true),
               icon: const Icon(Icons.refresh),
               label: Text(l10n.healthTryNow),
             ),
@@ -101,11 +101,11 @@ class HealthResultScreen extends ConsumerWidget {
         ),
       ];
 
-  List<Widget> _failed(BuildContext context, WidgetRef ref, AppLocalizations l10n, Crop crop) => [
+  List<Widget> _failed(BuildContext context, WidgetRef ref, AppLocalizations l10n, Crop crop, String? reason) => [
         InfoCard(
           icon: Icons.error_outline,
           title: l10n.healthFailedTitle,
-          body: l10n.healthFailedBody,
+          body: reason ?? l10n.healthFailedBody,
           footer: FilledButton.icon(
             onPressed: () => context.push(AppRoutes.symptomChecker(crop.id)),
             icon: const Icon(Icons.checklist),

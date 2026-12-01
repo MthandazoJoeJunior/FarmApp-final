@@ -203,6 +203,7 @@ class HealthScan {
     this.feedback,
     this.feedbackSent = false,
     this.plantPhotoIndex,
+    this.failure,
   });
 
   factory HealthScan.fromJson(Map<String, dynamic> j) => HealthScan(
@@ -224,6 +225,7 @@ class HealthScan {
         feedback: j['feedback'] == null ? null : HealthFeedback.fromJson((j['feedback'] as Map).cast<String, dynamic>()),
         feedbackSent: j['feedback_sent'] as bool? ?? false,
         plantPhotoIndex: j['plant_photo'] as int?,
+        failure: j['failure'] as String?,
       );
 
   final String id;
@@ -248,12 +250,16 @@ class HealthScan {
   /// (it can also be used for the Growth check).
   final int? plantPhotoIndex;
 
+  /// Why the check failed, in the server's plain words (e.g. daily limit reached).
+  final String? failure;
+
   HealthScan copyWith({
     HealthScanState? state,
     HealthDiagnosis? diagnosis,
     Map<String, bool>? followUpAnswers,
     HealthFeedback? feedback,
     bool? feedbackSent,
+    String? failure,
   }) =>
       HealthScan(
         id: id,
@@ -270,6 +276,7 @@ class HealthScan {
         feedback: feedback ?? this.feedback,
         feedbackSent: feedbackSent ?? this.feedbackSent,
         plantPhotoIndex: plantPhotoIndex,
+        failure: failure ?? this.failure,
       );
 
   Map<String, dynamic> toJson() => {
@@ -287,5 +294,6 @@ class HealthScan {
         'feedback': feedback?.toJson(),
         'feedback_sent': feedbackSent,
         'plant_photo': plantPhotoIndex,
+        'failure': failure,
       };
 }

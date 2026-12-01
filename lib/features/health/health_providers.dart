@@ -17,6 +17,8 @@ import '../growth/growth_providers.dart';
 import '../support/experts.dart';
 import '../weather/domain/weather_models.dart';
 import '../weather/weather_providers.dart';
+import '../../core/network/device_auth.dart';
+import '../../core/network/outbox.dart';
 import 'data/health_service.dart';
 import 'data/share_service.dart';
 import 'domain/crop_protection.dart';
@@ -176,12 +178,30 @@ class HealthController extends AsyncNotifier<List<HealthScan>> {
       await _logUnmapped(done);
       return done;
     } on HealthOffline {
+      await _backOff(scan.id);
       return scan;
-    } on HealthFailed {
-      final failed = scan.copyWith(state: HealthScanState.failed);
+    } on HealthFailed catch (e) {
+      // The server's own words when it gave a reason (daily limit, service paused).
+      final failed = scan.copyWith(state: HealthScanState.failed, failure: ApiError.from(e.cause ?? e)?.message);
       await _put(failed);
       return failed;
     }
+  }
+
+  static const _backoffKey = 'health_backoff_v1';
+
+  Future<Map<String, dynamic>> _backoffs() async =>
+      ((await ref.read(jsonStoreProvider).read(_backoffKey)) as Map?)?.cast<String, dynamic>() ?? {};
+
+  /// Next try for a queued scan: 30 s, 1 min, 2 min ... up to 6 h.
+  Future<void> _backOff(String scanId) async {
+    final all = await _backoffs();
+    final attempts = (((all[scanId] as Map?)?['attempts'] as int?) ?? 0) + 1;
+    all[scanId] = {
+      'attempts': attempts,
+      'next': ref.read(clockProvider)().add(retryDelay(attempts)).toIso8601String(),
+    };
+    await ref.read(jsonStoreProvider).write(_backoffKey, all);
   }
 
   Future<void> _logUnmapped(HealthScan scan) async {
@@ -201,19 +221,27 @@ class HealthController extends AsyncNotifier<List<HealthScan>> {
     try {
       await ref.read(healthServiceProvider).reportUnmapped(unmapped, scan.cropId);
     } catch (_) {
-      // Kept in the local log; nothing for the farmer to do.
+      await ref.read(outboxProvider).add('POST', healthUnmappedPath, body: {'crop': scan.cropId, 'labels': unmapped});
     }
   }
 
-  /// Sends every queued scan. Returns the scans that got a result.
-  Future<List<HealthScan>> flushQueue() async {
+  /// Sends every queued scan that is due (all of them when [force], e.g. the
+  /// "Try again now" button). Returns the scans that got a result.
+  Future<List<HealthScan>> flushQueue({bool force = false}) async {
     if (_flushing) return const [];
     _flushing = true;
     final sent = <HealthScan>[];
     try {
       await future;
       final store = ref.read(photoStoreProvider);
-      for (final s in [..._current.where((s) => s.state == HealthScanState.queued)]) {
+      final backoffs = await _backoffs();
+      final now = ref.read(clockProvider)();
+      bool due(HealthScan s) {
+        final next = DateTime.tryParse(((backoffs[s.id] as Map?)?['next'] as String?) ?? '');
+        return force || next == null || !next.isAfter(now);
+      }
+
+      for (final s in [..._current.where((s) => s.state == HealthScanState.queued && due(s))]) {
         final images = [for (final p in s.photoPaths) ?await store.read(p)];
         if (images.isEmpty) continue;
         final r = await _send(s, images);
@@ -281,12 +309,26 @@ class HealthController extends AsyncNotifier<List<HealthScan>> {
 /// Sends queued scans when the phone comes online (and once at start).
 /// Runs while the app is open; watched by the app widget.
 final healthQueueRunnerProvider = Provider<void>((ref) {
+  // Back online: try everything now. The timer only retries what is due.
+  Future<void> run({bool force = false}) async {
+    await ref.read(healthProvider.notifier).flushQueue(force: force);
+    await ref.read(outboxProvider).drain();
+  }
+
   ref.listen<AsyncValue<bool>>(onlineProvider, (previous, next) {
-    if (next.value == true && previous?.value != true) {
-      unawaited(ref.read(healthProvider.notifier).flushQueue());
-    }
+    if (next.value == true && previous?.value != true) unawaited(run(force: true));
   }, fireImmediately: true);
+  // Also retry what is due (exponential back-off) every so often while the app is open.
+  final every = ref.watch(retryTickProvider);
+  if (every != null) {
+    final timer = Timer.periodic(every, (_) => unawaited(run()));
+    ref.onDispose(timer.cancel);
+  }
 });
+
+/// How often queued scans and the outbox are retried while the app is open.
+/// Null turns the timer off (tests).
+final retryTickProvider = Provider<Duration?>((ref) => const Duration(minutes: 1));
 
 /// The result screen's view of a scan, recomputed when follow-up answers change.
 final healthAssessmentProvider = Provider.family<AsyncValue<(HealthScan, Crop, HealthAssessment)?>, String>((ref, id) {

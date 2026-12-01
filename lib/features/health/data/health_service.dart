@@ -83,9 +83,10 @@ class ApiHealthService implements HealthService {
 
   final ApiClient api;
 
-  Future<Object?> _post(String path, Object body) async {
+  /// Vision calls get 20 s; small posts use the client default.
+  Future<Object?> _post(String path, Object body, {Duration? timeout}) async {
     try {
-      return (await api.post<Object?>(path, data: body)).data;
+      return (await api.post<Object?>(path, data: body, timeout: timeout)).data;
     } catch (e) {
       if (_offline(e)) throw HealthOffline(e);
       throw HealthFailed(e);
@@ -94,7 +95,7 @@ class ApiHealthService implements HealthService {
 
   @override
   Future<HealthDiagnosis> diagnose(HealthRequest request) async {
-    final data = await _post(healthVisionPath, request.toJson());
+    final data = await _post(healthVisionPath, request.toJson(), timeout: const Duration(seconds: 20));
     if (data is! Map) throw const HealthFailed('Unexpected response');
     try {
       return HealthDiagnosis.fromJson(data.cast<String, dynamic>());
