@@ -2037,6 +2037,930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Planting usually starts next month. Get your land, seed and fertiliser ready.'**
   String get plantSoonBody;
+
+  /// No description provided for @growthCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth check'**
+  String get growthCheckTitle;
+
+  /// No description provided for @growthCheckIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure your crop from a photo and see if it is growing as it should.'**
+  String get growthCheckIntro;
+
+  /// No description provided for @noPlantingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No plantings yet'**
+  String get noPlantingsTitle;
+
+  /// No description provided for @noPlantingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a planting for each field you want to follow.'**
+  String get noPlantingsBody;
+
+  /// No description provided for @addPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a planting'**
+  String get addPlanting;
+
+  /// No description provided for @healthCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health check'**
+  String get healthCheckTitle;
+
+  /// No description provided for @healthCheckSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon: check leaves for pests, diseases and nutrient shortages from a photo.'**
+  String get healthCheckSoonBody;
+
+  /// No description provided for @plantingFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New planting'**
+  String get plantingFormNew;
+
+  /// No description provided for @plantingFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit planting'**
+  String get plantingFormEdit;
+
+  /// No description provided for @fieldCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get fieldCrop;
+
+  /// No description provided for @fieldVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get fieldVariety;
+
+  /// No description provided for @varietyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other / not in the list'**
+  String get varietyOther;
+
+  /// No description provided for @fieldVarietyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety name'**
+  String get fieldVarietyOther;
+
+  /// No description provided for @fieldFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Field name'**
+  String get fieldFieldName;
+
+  /// No description provided for @fieldFieldNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Top field'**
+  String get fieldFieldNameHint;
+
+  /// No description provided for @fieldPlantingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting date'**
+  String get fieldPlantingDate;
+
+  /// No description provided for @fieldEmergenceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date the crop came up'**
+  String get fieldEmergenceDate;
+
+  /// No description provided for @emergenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, but it makes the check more accurate.'**
+  String get emergenceHint;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @fieldAreaHa.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (hectares)'**
+  String get fieldAreaHa;
+
+  /// No description provided for @fieldIrrigated.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigated'**
+  String get fieldIrrigated;
+
+  /// No description provided for @fieldIrrigatedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Off means dryland (rain-fed)'**
+  String get fieldIrrigatedSub;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill this in'**
+  String get requiredField;
+
+  /// No description provided for @emergenceBeforePlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'The crop can\'t come up before it was planted.'**
+  String get emergenceBeforePlanting;
+
+  /// No description provided for @dateInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'This date is in the future.'**
+  String get dateInFuture;
+
+  /// No description provided for @plantingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} – {field}'**
+  String plantingTitle(String crop, String field);
+
+  /// No description provided for @deletePlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete planting'**
+  String get deletePlanting;
+
+  /// No description provided for @deletePlantingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the planting and all its growth checks and photos.'**
+  String get deletePlantingBody;
+
+  /// No description provided for @editPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit planting'**
+  String get editPlanting;
+
+  /// No description provided for @emergedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Came up {date}'**
+  String emergedOn(String date);
+
+  /// No description provided for @emergenceNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Date the crop came up: not recorded'**
+  String get emergenceNotRecorded;
+
+  /// No description provided for @addEmergenceTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the date the crop came up for a more accurate check.'**
+  String get addEmergenceTip;
+
+  /// No description provided for @areaHa.
+  ///
+  /// In en, this message translates to:
+  /// **'{area} ha'**
+  String areaHa(String area);
+
+  /// No description provided for @dayAfterEmergence.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} after the crop came up'**
+  String dayAfterEmergence(int day);
+
+  /// No description provided for @dayFromPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'About day {day} after the crop came up (estimated from the planting date)'**
+  String dayFromPlanting(int day);
+
+  /// No description provided for @expectedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected now: {min}–{max} cm'**
+  String expectedNow(String min, String max);
+
+  /// No description provided for @noBenchmarkCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'No benchmark yet for this crop'**
+  String get noBenchmarkCrop;
+
+  /// No description provided for @noBenchmarkCropBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An agronomist has not set expected heights for this crop yet. Your measurements are still saved so you can follow progress.'**
+  String get noBenchmarkCropBody;
+
+  /// No description provided for @noBenchmarkDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No benchmark for this day yet'**
+  String get noBenchmarkDay;
+
+  /// No description provided for @noBenchmarkDayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected heights are only set for some days so far. Your measurement is still saved.'**
+  String get noBenchmarkDayBody;
+
+  /// No description provided for @beforeEmergence.
+  ///
+  /// In en, this message translates to:
+  /// **'The crop has not come up yet.'**
+  String get beforeEmergence;
+
+  /// No description provided for @stagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stages and tasks'**
+  String get stagesTitle;
+
+  /// No description provided for @stageNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get stageNow;
+
+  /// No description provided for @stageNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get stageNext;
+
+  /// No description provided for @stageDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String stageDates(String from, String to);
+
+  /// No description provided for @stageFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from}'**
+  String stageFrom(String from);
+
+  /// No description provided for @matureHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{variety} grows to about {cm} cm.'**
+  String matureHeight(String variety, String cm);
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// No description provided for @chartDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the crop came up'**
+  String get chartDays;
+
+  /// No description provided for @chartExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected range'**
+  String get chartExpected;
+
+  /// No description provided for @chartYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop'**
+  String get chartYours;
+
+  /// No description provided for @scansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth checks'**
+  String get scansTitle;
+
+  /// No description provided for @noScansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No growth checks yet.'**
+  String get noScansYet;
+
+  /// No description provided for @newGrowthCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'New growth check'**
+  String get newGrowthCheck;
+
+  /// No description provided for @measureGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to take the photo'**
+  String get measureGuideTitle;
+
+  /// No description provided for @measureStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a reference upright right next to the plant.'**
+  String get measureStep1;
+
+  /// No description provided for @measureStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand about 1 m away.'**
+  String get measureStep2;
+
+  /// No description provided for @measureStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone at the middle height of the plant.'**
+  String get measureStep3;
+
+  /// No description provided for @measureStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the whole plant and the whole reference in the photo.'**
+  String get measureStep4;
+
+  /// No description provided for @measureSpreadTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure 3–5 plants picked across the field, not just the best one.'**
+  String get measureSpreadTip;
+
+  /// No description provided for @referenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you hold next to the plant?'**
+  String get referenceTitle;
+
+  /// No description provided for @refRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'30 cm ruler'**
+  String get refRuler;
+
+  /// No description provided for @refA4.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 sheet held upright (29.7 cm)'**
+  String get refA4;
+
+  /// No description provided for @refStick.
+  ///
+  /// In en, this message translates to:
+  /// **'Stick marked every 5 cm'**
+  String get refStick;
+
+  /// No description provided for @refCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get refCustom;
+
+  /// No description provided for @refStickHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to make one: take a straight stick and mark it every 5 cm with a ruler or tape measure, using paint or a knife. Put the dots on the lowest and highest marks you can see.'**
+  String get refStickHow;
+
+  /// No description provided for @refLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length between the two ends you will mark (cm)'**
+  String get refLengthLabel;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read that photo. Please try again.'**
+  String get photoFailed;
+
+  /// No description provided for @measureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure plant {n}'**
+  String measureTitle(int n);
+
+  /// No description provided for @dragHandlesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the four dots: bottom and top of the reference, the plant base at the soil, and the highest natural leaf point (don\'t stretch the leaf).'**
+  String get dragHandlesHelp;
+
+  /// No description provided for @handleRefBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference bottom'**
+  String get handleRefBottom;
+
+  /// No description provided for @handleRefTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference top'**
+  String get handleRefTop;
+
+  /// No description provided for @handlePlantBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant base'**
+  String get handlePlantBase;
+
+  /// No description provided for @handlePlantTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant top'**
+  String get handlePlantTop;
+
+  /// No description provided for @heightResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Height: {cm} cm ({low}–{high} cm)'**
+  String heightResult(String cm, String low, String high);
+
+  /// No description provided for @heightNeedsReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Place both reference dots to get a height.'**
+  String get heightNeedsReference;
+
+  /// No description provided for @leafCountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How many leaves can you count?'**
+  String get leafCountQuestion;
+
+  /// No description provided for @leafCountNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get leafCountNone;
+
+  /// No description provided for @autoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the dots for me (uses data)'**
+  String get autoPlace;
+
+  /// No description provided for @autoPlacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking Easy Farm…'**
+  String get autoPlacing;
+
+  /// No description provided for @autoPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots placed. Check them and move any that are wrong.'**
+  String get autoPlaced;
+
+  /// No description provided for @autoNoReference.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the reference in the photo. Please retake it with the whole reference in view.'**
+  String get autoNoReference;
+
+  /// No description provided for @autoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Easy Farm. Place the dots by hand.'**
+  String get autoOffline;
+
+  /// No description provided for @retake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retake;
+
+  /// No description provided for @savePlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this plant'**
+  String get savePlant;
+
+  /// No description provided for @plantsMeasuredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plants measured'**
+  String get plantsMeasuredTitle;
+
+  /// No description provided for @plantHeightLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant {n}: {cm} cm'**
+  String plantHeightLine(int n, String cm);
+
+  /// No description provided for @plantLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} leaves'**
+  String plantLeaves(int count);
+
+  /// No description provided for @measureAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure another plant'**
+  String get measureAnother;
+
+  /// No description provided for @measureMoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to measure 3–5 plants across the field.'**
+  String get measureMoreTip;
+
+  /// No description provided for @finishCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'See the result'**
+  String get finishCheck;
+
+  /// No description provided for @statusOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get statusOnTrack;
+
+  /// No description provided for @statusSlightlyBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Slightly behind'**
+  String get statusSlightlyBehind;
+
+  /// No description provided for @statusBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind'**
+  String get statusBehind;
+
+  /// No description provided for @statusAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead'**
+  String get statusAhead;
+
+  /// No description provided for @statusNoBenchmark.
+  ///
+  /// In en, this message translates to:
+  /// **'No benchmark'**
+  String get statusNoBenchmark;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth check result'**
+  String get resultTitle;
+
+  /// No description provided for @resultAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {cm} cm from {count, plural, =1{1 plant} other{{count} plants}} (±10%)'**
+  String resultAverage(String cm, int count);
+
+  /// No description provided for @resultExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected on day {day}: {min}–{max} cm'**
+  String resultExpected(int day, String min, String max);
+
+  /// No description provided for @resultFromPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the planting date because no emergence date was recorded, so the expected range is wider.'**
+  String get resultFromPlanting;
+
+  /// No description provided for @resultAheadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Taller than expected. This is usually fine.'**
+  String get resultAheadNote;
+
+  /// No description provided for @resultOnTrackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop is growing as expected.'**
+  String get resultOnTrackNote;
+
+  /// No description provided for @resultBehindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop is smaller than expected. Answer a few questions to find likely causes.'**
+  String get resultBehindNote;
+
+  /// No description provided for @resultFewPlants.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count, plural, =1{1 plant was} other{{count} plants were}} measured. Measure 3–5 plants across the field for a fairer picture.'**
+  String resultFewPlants(int count);
+
+  /// No description provided for @startSurvey.
+  ///
+  /// In en, this message translates to:
+  /// **'Find out why (about 10 questions)'**
+  String get startSurvey;
+
+  /// No description provided for @continueSurvey.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the questions'**
+  String get continueSurvey;
+
+  /// No description provided for @seeCauses.
+  ///
+  /// In en, this message translates to:
+  /// **'See likely causes'**
+  String get seeCauses;
+
+  /// No description provided for @surveyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it behind?'**
+  String get surveyTitle;
+
+  /// No description provided for @surveyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String surveyProgress(int n, int total);
+
+  /// No description provided for @knownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What Easy Farm already knows'**
+  String get knownTitle;
+
+  /// No description provided for @knownVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety: {name}'**
+  String knownVariety(String name);
+
+  /// No description provided for @knownPlanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted {date} ({days} days ago)'**
+  String knownPlanted(String date, int days);
+
+  /// No description provided for @knownRainGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rain gauge since planting: {mm} mm ({days} readings)'**
+  String knownRainGauge(String mm, int days);
+
+  /// No description provided for @knownRainModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain in the last {days} days (weather data): {mm} mm'**
+  String knownRainModel(String mm, int days);
+
+  /// No description provided for @knownDrySpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry spell: {days} dry days in a row'**
+  String knownDrySpell(int days);
+
+  /// No description provided for @knownDrySpellAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'A dry spell is forecast'**
+  String get knownDrySpellAhead;
+
+  /// No description provided for @knownNoDrySpell.
+  ///
+  /// In en, this message translates to:
+  /// **'No dry spell recorded'**
+  String get knownNoDrySpell;
+
+  /// No description provided for @knownNoWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'No weather yet. Set your farm location to add rain and dry spells.'**
+  String get knownNoWeather;
+
+  /// No description provided for @numberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a number'**
+  String get numberHint;
+
+  /// No description provided for @nextQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextQuestion;
+
+  /// No description provided for @skipQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipQuestion;
+
+  /// No description provided for @leaveSurveyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the questions?'**
+  String get leaveSurveyTitle;
+
+  /// No description provided for @leaveSurveyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your answers to finish later, or discard them.'**
+  String get leaveSurveyBody;
+
+  /// No description provided for @saveAndLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and leave'**
+  String get saveAndLeave;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
+  /// No description provided for @causesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely causes'**
+  String get causesTitle;
+
+  /// No description provided for @causesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your answers and the weather. These are likely causes, not a certain diagnosis.'**
+  String get causesIntro;
+
+  /// No description provided for @urgencyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Act now'**
+  String get urgencyNow;
+
+  /// No description provided for @urgencySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get urgencySoon;
+
+  /// No description provided for @urgencyNextSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Next season'**
+  String get urgencyNextSeason;
+
+  /// No description provided for @whyWeThink.
+  ///
+  /// In en, this message translates to:
+  /// **'Why we think so'**
+  String get whyWeThink;
+
+  /// No description provided for @whatToDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do now'**
+  String get whatToDoNow;
+
+  /// No description provided for @nextSeasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next season'**
+  String get nextSeasonTitle;
+
+  /// No description provided for @linkGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} guide'**
+  String linkGuide(String crop);
+
+  /// No description provided for @linkHealthCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Health check'**
+  String get linkHealthCheck;
+
+  /// No description provided for @linkSoilLime.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil and lime'**
+  String get linkSoilLime;
+
+  /// No description provided for @linkWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get linkWeather;
+
+  /// No description provided for @noCauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear cause from your answers'**
+  String get noCauseTitle;
+
+  /// No description provided for @noCauseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again in a week, or ask an expert to look at the field.'**
+  String get noCauseBody;
+
+  /// No description provided for @stillUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Still unsure? Contact your AGRITEX officer'**
+  String get stillUnsure;
+
+  /// No description provided for @askChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Easy Farm chat'**
+  String get askChat;
+
+  /// No description provided for @causeSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources: {list}'**
+  String causeSources(String list);
+
+  /// No description provided for @agritexTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AGRITEX officer for {district}'**
+  String agritexTitle(String district);
+
+  /// No description provided for @agritexNoNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm does not have AGRITEX office numbers yet. Visit or call the AGRITEX office in {district}, or use a number below.'**
+  String agritexNoNumbers(String district);
+
+  /// No description provided for @agritexNoDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your farm location so we can show your district\'s AGRITEX office.'**
+  String get agritexNoDistrict;
+
+  /// No description provided for @chatContextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About your growth check'**
+  String get chatContextTitle;
+
+  /// No description provided for @chatContextScan.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}, {field}, {date}: {status}'**
+  String chatContextScan(String crop, String field, String date, String status);
+
+  /// No description provided for @healthCheckSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health check is coming'**
+  String get healthCheckSoonTitle;
+
+  /// No description provided for @healthCheckSoonPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon you will be able to photograph a leaf and check it for pests, diseases and nutrient shortages. Until then, compare with the pictures in the crop guide\'s Diseases tab or ask your AGRITEX officer.'**
+  String get healthCheckSoonPage;
 }
 
 class _AppLocalizationsDelegate

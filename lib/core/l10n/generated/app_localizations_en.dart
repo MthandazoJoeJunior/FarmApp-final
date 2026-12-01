@@ -1174,4 +1174,563 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plantSoonBody =>
       'Planting usually starts next month. Get your land, seed and fertiliser ready.';
+
+  @override
+  String get growthCheckTitle => 'Growth check';
+
+  @override
+  String get growthCheckIntro =>
+      'Measure your crop from a photo and see if it is growing as it should.';
+
+  @override
+  String get noPlantingsTitle => 'No plantings yet';
+
+  @override
+  String get noPlantingsBody =>
+      'Add a planting for each field you want to follow.';
+
+  @override
+  String get addPlanting => 'Add a planting';
+
+  @override
+  String get healthCheckTitle => 'Health check';
+
+  @override
+  String get healthCheckSoonBody =>
+      'Coming soon: check leaves for pests, diseases and nutrient shortages from a photo.';
+
+  @override
+  String get plantingFormNew => 'New planting';
+
+  @override
+  String get plantingFormEdit => 'Edit planting';
+
+  @override
+  String get fieldCrop => 'Crop';
+
+  @override
+  String get fieldVariety => 'Variety';
+
+  @override
+  String get varietyOther => 'Other / not in the list';
+
+  @override
+  String get fieldVarietyOther => 'Variety name';
+
+  @override
+  String get fieldFieldName => 'Field name';
+
+  @override
+  String get fieldFieldNameHint => 'e.g. Top field';
+
+  @override
+  String get fieldPlantingDate => 'Planting date';
+
+  @override
+  String get fieldEmergenceDate => 'Date the crop came up';
+
+  @override
+  String get emergenceHint => 'Optional, but it makes the check more accurate.';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get fieldAreaHa => 'Area (hectares)';
+
+  @override
+  String get fieldIrrigated => 'Irrigated';
+
+  @override
+  String get fieldIrrigatedSub => 'Off means dryland (rain-fed)';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get requiredField => 'Please fill this in';
+
+  @override
+  String get emergenceBeforePlanting =>
+      'The crop can\'t come up before it was planted.';
+
+  @override
+  String get dateInFuture => 'This date is in the future.';
+
+  @override
+  String plantingTitle(String crop, String field) {
+    return '$crop – $field';
+  }
+
+  @override
+  String get deletePlanting => 'Delete planting';
+
+  @override
+  String get deletePlantingBody =>
+      'This deletes the planting and all its growth checks and photos.';
+
+  @override
+  String get editPlanting => 'Edit planting';
+
+  @override
+  String emergedOn(String date) {
+    return 'Came up $date';
+  }
+
+  @override
+  String get emergenceNotRecorded => 'Date the crop came up: not recorded';
+
+  @override
+  String get addEmergenceTip =>
+      'Add the date the crop came up for a more accurate check.';
+
+  @override
+  String areaHa(String area) {
+    return '$area ha';
+  }
+
+  @override
+  String dayAfterEmergence(int day) {
+    return 'Day $day after the crop came up';
+  }
+
+  @override
+  String dayFromPlanting(int day) {
+    return 'About day $day after the crop came up (estimated from the planting date)';
+  }
+
+  @override
+  String expectedNow(String min, String max) {
+    return 'Expected now: $min–$max cm';
+  }
+
+  @override
+  String get noBenchmarkCrop => 'No benchmark yet for this crop';
+
+  @override
+  String get noBenchmarkCropBody =>
+      'An agronomist has not set expected heights for this crop yet. Your measurements are still saved so you can follow progress.';
+
+  @override
+  String get noBenchmarkDay => 'No benchmark for this day yet';
+
+  @override
+  String get noBenchmarkDayBody =>
+      'Expected heights are only set for some days so far. Your measurement is still saved.';
+
+  @override
+  String get beforeEmergence => 'The crop has not come up yet.';
+
+  @override
+  String get stagesTitle => 'Stages and tasks';
+
+  @override
+  String get stageNow => 'Now';
+
+  @override
+  String get stageNext => 'Next';
+
+  @override
+  String stageDates(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String stageFrom(String from) {
+    return 'From $from';
+  }
+
+  @override
+  String matureHeight(String variety, String cm) {
+    return '$variety grows to about $cm cm.';
+  }
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get chartDays => 'Days after the crop came up';
+
+  @override
+  String get chartExpected => 'Expected range';
+
+  @override
+  String get chartYours => 'Your crop';
+
+  @override
+  String get scansTitle => 'Growth checks';
+
+  @override
+  String get noScansYet => 'No growth checks yet.';
+
+  @override
+  String get newGrowthCheck => 'New growth check';
+
+  @override
+  String get measureGuideTitle => 'How to take the photo';
+
+  @override
+  String get measureStep1 =>
+      'Hold a reference upright right next to the plant.';
+
+  @override
+  String get measureStep2 => 'Stand about 1 m away.';
+
+  @override
+  String get measureStep3 =>
+      'Hold the phone at the middle height of the plant.';
+
+  @override
+  String get measureStep4 =>
+      'Keep the whole plant and the whole reference in the photo.';
+
+  @override
+  String get measureSpreadTip =>
+      'Measure 3–5 plants picked across the field, not just the best one.';
+
+  @override
+  String get referenceTitle => 'What will you hold next to the plant?';
+
+  @override
+  String get refRuler => '30 cm ruler';
+
+  @override
+  String get refA4 => 'A4 sheet held upright (29.7 cm)';
+
+  @override
+  String get refStick => 'Stick marked every 5 cm';
+
+  @override
+  String get refCustom => 'Something else';
+
+  @override
+  String get refStickHow =>
+      'How to make one: take a straight stick and mark it every 5 cm with a ruler or tape measure, using paint or a knife. Put the dots on the lowest and highest marks you can see.';
+
+  @override
+  String get refLengthLabel => 'Length between the two ends you will mark (cm)';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get photoFailed => 'We couldn\'t read that photo. Please try again.';
+
+  @override
+  String measureTitle(int n) {
+    return 'Measure plant $n';
+  }
+
+  @override
+  String get dragHandlesHelp =>
+      'Drag the four dots: bottom and top of the reference, the plant base at the soil, and the highest natural leaf point (don\'t stretch the leaf).';
+
+  @override
+  String get handleRefBottom => 'Reference bottom';
+
+  @override
+  String get handleRefTop => 'Reference top';
+
+  @override
+  String get handlePlantBase => 'Plant base';
+
+  @override
+  String get handlePlantTop => 'Plant top';
+
+  @override
+  String heightResult(String cm, String low, String high) {
+    return 'Height: $cm cm ($low–$high cm)';
+  }
+
+  @override
+  String get heightNeedsReference =>
+      'Place both reference dots to get a height.';
+
+  @override
+  String get leafCountQuestion => 'How many leaves can you count?';
+
+  @override
+  String get leafCountNone => 'Not counted';
+
+  @override
+  String get autoPlace => 'Place the dots for me (uses data)';
+
+  @override
+  String get autoPlacing => 'Asking Easy Farm…';
+
+  @override
+  String get autoPlaced =>
+      'Dots placed. Check them and move any that are wrong.';
+
+  @override
+  String get autoNoReference =>
+      'We couldn\'t find the reference in the photo. Please retake it with the whole reference in view.';
+
+  @override
+  String get autoOffline =>
+      'Couldn\'t reach Easy Farm. Place the dots by hand.';
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String get savePlant => 'Save this plant';
+
+  @override
+  String get plantsMeasuredTitle => 'Plants measured';
+
+  @override
+  String plantHeightLine(int n, String cm) {
+    return 'Plant $n: $cm cm';
+  }
+
+  @override
+  String plantLeaves(int count) {
+    return '$count leaves';
+  }
+
+  @override
+  String get measureAnother => 'Measure another plant';
+
+  @override
+  String get measureMoreTip => 'Try to measure 3–5 plants across the field.';
+
+  @override
+  String get finishCheck => 'See the result';
+
+  @override
+  String get statusOnTrack => 'On track';
+
+  @override
+  String get statusSlightlyBehind => 'Slightly behind';
+
+  @override
+  String get statusBehind => 'Behind';
+
+  @override
+  String get statusAhead => 'Ahead';
+
+  @override
+  String get statusNoBenchmark => 'No benchmark';
+
+  @override
+  String get resultTitle => 'Growth check result';
+
+  @override
+  String resultAverage(String cm, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plants',
+      one: '1 plant',
+    );
+    return 'Average $cm cm from $_temp0 (±10%)';
+  }
+
+  @override
+  String resultExpected(int day, String min, String max) {
+    return 'Expected on day $day: $min–$max cm';
+  }
+
+  @override
+  String get resultFromPlanting =>
+      'Counted from the planting date because no emergence date was recorded, so the expected range is wider.';
+
+  @override
+  String get resultAheadNote => 'Taller than expected. This is usually fine.';
+
+  @override
+  String get resultOnTrackNote => 'Your crop is growing as expected.';
+
+  @override
+  String get resultBehindNote =>
+      'Your crop is smaller than expected. Answer a few questions to find likely causes.';
+
+  @override
+  String resultFewPlants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plants were',
+      one: '1 plant was',
+    );
+    return 'Only $_temp0 measured. Measure 3–5 plants across the field for a fairer picture.';
+  }
+
+  @override
+  String get startSurvey => 'Find out why (about 10 questions)';
+
+  @override
+  String get continueSurvey => 'Continue the questions';
+
+  @override
+  String get seeCauses => 'See likely causes';
+
+  @override
+  String get surveyTitle => 'Why is it behind?';
+
+  @override
+  String surveyProgress(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get knownTitle => 'What Easy Farm already knows';
+
+  @override
+  String knownVariety(String name) {
+    return 'Variety: $name';
+  }
+
+  @override
+  String knownPlanted(String date, int days) {
+    return 'Planted $date ($days days ago)';
+  }
+
+  @override
+  String knownRainGauge(String mm, int days) {
+    return 'Your rain gauge since planting: $mm mm ($days readings)';
+  }
+
+  @override
+  String knownRainModel(String mm, int days) {
+    return 'Rain in the last $days days (weather data): $mm mm';
+  }
+
+  @override
+  String knownDrySpell(int days) {
+    return 'Dry spell: $days dry days in a row';
+  }
+
+  @override
+  String get knownDrySpellAhead => 'A dry spell is forecast';
+
+  @override
+  String get knownNoDrySpell => 'No dry spell recorded';
+
+  @override
+  String get knownNoWeather =>
+      'No weather yet. Set your farm location to add rain and dry spells.';
+
+  @override
+  String get numberHint => 'Type a number';
+
+  @override
+  String get nextQuestion => 'Next';
+
+  @override
+  String get skipQuestion => 'Skip';
+
+  @override
+  String get leaveSurveyTitle => 'Leave the questions?';
+
+  @override
+  String get leaveSurveyBody =>
+      'Save your answers to finish later, or discard them.';
+
+  @override
+  String get saveAndLeave => 'Save and leave';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
+  String get causesTitle => 'Likely causes';
+
+  @override
+  String get causesIntro =>
+      'Based on your answers and the weather. These are likely causes, not a certain diagnosis.';
+
+  @override
+  String get urgencyNow => 'Act now';
+
+  @override
+  String get urgencySoon => 'Soon';
+
+  @override
+  String get urgencyNextSeason => 'Next season';
+
+  @override
+  String get whyWeThink => 'Why we think so';
+
+  @override
+  String get whatToDoNow => 'What to do now';
+
+  @override
+  String get nextSeasonTitle => 'Next season';
+
+  @override
+  String linkGuide(String crop) {
+    return '$crop guide';
+  }
+
+  @override
+  String get linkHealthCheck => 'Health check';
+
+  @override
+  String get linkSoilLime => 'Soil and lime';
+
+  @override
+  String get linkWeather => 'Weather';
+
+  @override
+  String get noCauseTitle => 'No clear cause from your answers';
+
+  @override
+  String get noCauseBody =>
+      'Check again in a week, or ask an expert to look at the field.';
+
+  @override
+  String get stillUnsure => 'Still unsure? Contact your AGRITEX officer';
+
+  @override
+  String get askChat => 'Ask Easy Farm chat';
+
+  @override
+  String causeSources(String list) {
+    return 'Sources: $list';
+  }
+
+  @override
+  String agritexTitle(String district) {
+    return 'AGRITEX officer for $district';
+  }
+
+  @override
+  String agritexNoNumbers(String district) {
+    return 'Easy Farm does not have AGRITEX office numbers yet. Visit or call the AGRITEX office in $district, or use a number below.';
+  }
+
+  @override
+  String get agritexNoDistrict =>
+      'Set your farm location so we can show your district\'s AGRITEX office.';
+
+  @override
+  String get chatContextTitle => 'About your growth check';
+
+  @override
+  String chatContextScan(
+    String crop,
+    String field,
+    String date,
+    String status,
+  ) {
+    return '$crop, $field, $date: $status';
+  }
+
+  @override
+  String get healthCheckSoonTitle => 'Health check is coming';
+
+  @override
+  String get healthCheckSoonPage =>
+      'Soon you will be able to photograph a leaf and check it for pests, diseases and nutrient shortages. Until then, compare with the pictures in the crop guide\'s Diseases tab or ask your AGRITEX officer.';
 }

@@ -165,7 +165,7 @@ void main() {
       expect(d, hasLength(3));
       expect([for (final x in d) x.rule.id], ['fall_armyworm', 'maize_late_weeding', 'moisture_stress_dry_spell']);
       // heavy_weeds is in the same group as maize_late_weeding, so it is not repeated.
-      expect([for (final x in rules.diagnose(f)) x.rule.group].toSet(), hasLength(3));
+      expect({for (final x in rules.diagnose(f)) x.rule.group}, hasLength(3));
     });
 
     test('nitrogen: the no-top-dressing rule wins over the leaf sign alone', () {

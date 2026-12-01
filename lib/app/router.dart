@@ -19,6 +19,12 @@ import '../features/weather/presentation/rain_gauge_form_screen.dart';
 import '../features/weather/presentation/weather_screen.dart';
 import '../features/seeds/presentation/variety_detail_screen.dart';
 import '../features/seeds/presentation/variety_finder_screen.dart';
+import '../features/growth/presentation/causes_screen.dart';
+import '../features/growth/presentation/measure_screen.dart';
+import '../features/growth/presentation/planting_detail_screen.dart';
+import '../features/growth/presentation/planting_form_screen.dart';
+import '../features/growth/presentation/scan_result_screen.dart';
+import '../features/growth/presentation/survey_screen.dart';
 import 'shell.dart';
 
 /// Route paths.
@@ -43,6 +49,20 @@ abstract final class AppRoutes {
 
   static String crop(String cropId) => '/crops/$cropId';
   static String variety(String varietyId) => '/crops/variety/$varietyId';
+
+  // Growth check (Scan tab).
+  static const newPlanting = '/scan/planting/new';
+  static const healthCheck = '/scan/health';
+  static String planting(String id) => '/scan/planting/$id';
+  static String editPlanting(String id) => '/scan/planting/$id/edit';
+  static String measure(String id) => '/scan/planting/$id/measure';
+  static String growthResult(String scanId) => '/scan/check/$scanId';
+  static String survey(String scanId) => '/scan/check/$scanId/survey';
+  static String causes(String scanId) => '/scan/check/$scanId/causes';
+
+  /// Contacts, showing the AGRITEX note for [district] when known.
+  static String contactsFor(String? district) =>
+      district == null ? contacts : Uri(path: contacts, queryParameters: {'district': district}).toString();
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -115,7 +135,42 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
               ),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(path: AppRoutes.scan, builder: (context, state) => const ScanScreen()),
+              GoRoute(
+                path: AppRoutes.scan,
+                builder: (context, state) => const ScanScreen(),
+                routes: [
+                  GoRoute(path: 'health', builder: (context, state) => const HealthCheckScreen()),
+                  GoRoute(path: 'planting/new', builder: (context, state) => const PlantingFormScreen()),
+                  GoRoute(
+                    path: 'planting/:plantingId',
+                    builder: (context, state) => PlantingDetailScreen(plantingId: state.pathParameters['plantingId']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (context, state) => PlantingFormScreen(plantingId: state.pathParameters['plantingId']),
+                      ),
+                      GoRoute(
+                        path: 'measure',
+                        builder: (context, state) => MeasureScreen(plantingId: state.pathParameters['plantingId']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'check/:scanId',
+                    builder: (context, state) => ScanResultScreen(scanId: state.pathParameters['scanId']!),
+                    routes: [
+                      GoRoute(
+                        path: 'survey',
+                        builder: (context, state) => SurveyScreen(scanId: state.pathParameters['scanId']!),
+                      ),
+                      GoRoute(
+                        path: 'causes',
+                        builder: (context, state) => CausesScreen(scanId: state.pathParameters['scanId']!),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(path: AppRoutes.chat, builder: (context, state) => const ChatScreen()),
@@ -125,7 +180,10 @@ GoRouter buildRouter({required String initialLocation, required bool Function() 
                 path: AppRoutes.more,
                 builder: (context, state) => const MoreScreen(),
                 routes: [
-                  GoRoute(path: 'contacts', builder: (context, state) => const ContactsScreen()),
+                  GoRoute(
+                    path: 'contacts',
+                    builder: (context, state) => ContactsScreen(district: state.uri.queryParameters['district']),
+                  ),
                   GoRoute(path: 'help', builder: (context, state) => const HelpSupportScreen()),
                   GoRoute(path: 'about', builder: (context, state) => const AboutScreen()),
                   GoRoute(path: 'settings', builder: (context, state) => const SettingsScreen()),

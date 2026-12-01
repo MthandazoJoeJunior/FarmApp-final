@@ -206,8 +206,11 @@ class DatedStage {
   final DateTime from;
   final DateTime? to;
 
-  bool isCurrent(DateTime d) => !d.isBefore(from) && (to == null || !d.isAfter(to!));
-  bool isUpcoming(DateTime d) => d.isBefore(from);
+  static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// Compares calendar days only, so a stage ending today is still current today.
+  bool isCurrent(DateTime d) => !_day(d).isBefore(from) && (to == null || !_day(d).isAfter(to!));
+  bool isUpcoming(DateTime d) => _day(d).isBefore(from);
 }
 
 class GrowthBenchmarks {

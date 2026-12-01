@@ -3,7 +3,11 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/settings/app_settings.dart';
+import '../../data/models/crop.dart';
 import '../../data/providers.dart';
+import '../seeds/domain/seed_variety.dart';
+import '../seeds/seed_providers.dart';
 import '../farm/farm_providers.dart';
 import '../weather/weather_providers.dart';
 import 'data/growth_repository.dart';
@@ -122,4 +126,80 @@ final growthKnownProvider = Provider.family<GrowthKnown, String>((ref, plantingI
     dryRunLimit: limit,
     soilType: farm?.soil.name,
   );
+});
+
+/// Everything the Growth check screens read, ready together.
+class GrowthDeps {
+  const GrowthDeps({required this.growth, required this.crops, required this.benchmarks, required this.rules, this.seeds});
+
+  final GrowthState growth;
+  final CropCatalog crops;
+  final GrowthBenchmarks benchmarks;
+  final GrowthRules rules;
+
+  /// Optional: only used for variety names.
+  final SeedCatalog? seeds;
+
+  String cropName(String id) => crops.byId(id)?.name ?? id;
+
+  String? varietyName(Planting p) =>
+      (p.varietyId == null ? null : seeds?.byId(p.varietyId!)?.name) ?? p.varietyOther;
+}
+
+final growthDepsProvider = Provider<AsyncValue<GrowthDeps>>((ref) {
+  final growth = ref.watch(growthProvider);
+  final crops = ref.watch(cropCatalogProvider);
+  final benchmarks = ref.watch(growthBenchmarksProvider);
+  final rules = ref.watch(growthRulesProvider);
+  final seeds = ref.watch(seedCatalogProvider);
+  for (final v in <AsyncValue<Object?>>[growth, crops, benchmarks, rules]) {
+    if (v case AsyncError(:final error, :final stackTrace)) return AsyncError(error, stackTrace);
+  }
+  if (!growth.hasValue || !crops.hasValue || !benchmarks.hasValue || !rules.hasValue || seeds.isLoading) {
+    return const AsyncLoading();
+  }
+  return AsyncData(GrowthDeps(
+    growth: growth.requireValue,
+    crops: crops.requireValue,
+    benchmarks: benchmarks.requireValue,
+    rules: rules.requireValue,
+    seeds: seeds.value,
+  ));
+});
+
+/// The facts the rules test for [scan] with [answers].
+Map<String, Object?> factsForScan({
+  required GrowthDeps deps,
+  required GrowthScan scan,
+  required SurveyAnswers answers,
+  required GrowthKnown known,
+  String? regionId,
+}) {
+  final planting = deps.growth.planting(scan.plantingId);
+  final crop = planting == null ? null : deps.crops.byId(planting.cropId);
+  return growthFacts(
+    cropId: planting?.cropId ?? '',
+    answers: answers,
+    status: scan.status,
+    daysAfterEmergence: scan.day,
+    drySpell: known.drySpell,
+    soilType: known.soilType,
+    irrigated: planting?.irrigated,
+    targetPopulationMin:
+        crop == null ? null : targetPopulationMin(crop, regionId: regionId, irrigated: planting!.irrigated),
+    inPlantingWindow: crop == null ? null : inPlantingWindow(crop, scan.date),
+  );
+}
+
+/// Likely causes for a scan, from its saved answers (re-evaluated, so rule
+/// changes in growth_rules.json apply to old scans too).
+final scanDiagnosisProvider = Provider.family<AsyncValue<List<Diagnosis>>, String>((ref, scanId) {
+  final deps = ref.watch(growthDepsProvider);
+  final regionId = ref.watch(appSettingsProvider.select((s) => s.regionId));
+  return deps.whenData((d) {
+    final scan = d.growth.scan(scanId);
+    if (scan == null) return const <Diagnosis>[];
+    final known = ref.watch(growthKnownProvider(scan.plantingId));
+    return d.rules.diagnose(factsForScan(deps: d, scan: scan, answers: scan.answers, known: known, regionId: regionId));
+  });
 });

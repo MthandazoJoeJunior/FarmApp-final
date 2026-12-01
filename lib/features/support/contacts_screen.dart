@@ -6,9 +6,12 @@ import '../../core/utils/launch.dart';
 import '../../core/widgets/common.dart';
 import 'support_contacts.dart';
 
-/// Call and e-mail buttons.
+/// Call and e-mail buttons. Opened from a Growth check with the farm's
+/// [district], it starts with a note about the local AGRITEX office.
 class ContactsScreen extends StatelessWidget {
-  const ContactsScreen({super.key});
+  const ContactsScreen({super.key, this.district});
+
+  final String? district;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +28,12 @@ class ContactsScreen extends StatelessWidget {
         );
 
     final items = [
+      InfoCard(
+        key: const Key('agritexCard'),
+        icon: Icons.support_agent_outlined,
+        title: district == null ? l10n.talkToExpert : l10n.agritexTitle(district!),
+        body: district == null ? l10n.agritexNoDistrict : l10n.agritexNoNumbers(district!),
+      ),
       contact(Icons.call_outlined, l10n.callUs, SupportContacts.appPhone, telUri(SupportContacts.appPhone)),
       contact(Icons.email_outlined, l10n.emailUs, SupportContacts.appEmail,
           Uri(scheme: 'mailto', path: SupportContacts.appEmail)),
