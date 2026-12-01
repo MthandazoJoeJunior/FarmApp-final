@@ -1,0 +1,421 @@
+{
+  "_comment": "Growth check survey and diagnosis rules. Edit the wording, weights and conditions here, not in code. Every rule is a likely cause, not a diagnosis, and all rules need agronomist confirmation before release. Condition ops: equals, in, has_any (list answer contains any), gt, gte, lt, lte, is (bool); combine with all / any / not. A missing answer never matches. Text may use {fact} placeholders.",
+  "version": "2026-12-01",
+  "max_causes": 3,
+  "survey": [
+    {
+      "id": "where",
+      "title": "Where is the crop growing slowly?",
+      "fields": [
+        {"id": "spread", "type": "single", "options": [
+          {"id": "whole_field", "label": "Across the whole field"},
+          {"id": "patches", "label": "In patches"},
+          {"id": "few_plants", "label": "Only a few plants"}
+        ]}
+      ]
+    },
+    {
+      "id": "fertiliser",
+      "title": "Fertiliser so far",
+      "fields": [
+        {"id": "basal_type", "type": "single", "label": "Basal fertiliser at planting", "options": [
+          {"id": "compound", "label": "Compound fertiliser (e.g. Compound D, 7:14:7)"},
+          {"id": "manure_only", "label": "Manure or compost only"},
+          {"id": "other", "label": "Other fertiliser"},
+          {"id": "none", "label": "None"}
+        ]},
+        {"id": "basal_amount", "type": "single", "label": "How much?", "options": [
+          {"id": "less", "label": "Less than the crop guide says"},
+          {"id": "as_guide", "label": "About what the guide says"},
+          {"id": "dont_know", "label": "I don't know"}
+        ]},
+        {"id": "top_dressing", "type": "single", "label": "Top-dressing (e.g. AN or urea)", "options": [
+          {"id": "not_yet", "label": "Not yet"},
+          {"id": "once", "label": "Once"},
+          {"id": "twice", "label": "Twice or more"}
+        ]}
+      ]
+    },
+    {
+      "id": "seed",
+      "title": "Where did the seed come from?",
+      "fields": [
+        {"id": "seed_source", "type": "single", "options": [
+          {"id": "certified", "label": "A new certified seed bag"},
+          {"id": "retained", "label": "Kept from my last harvest"},
+          {"id": "unknown", "label": "I don't know"}
+        ]}
+      ]
+    },
+    {
+      "id": "leaves",
+      "title": "What colour are the leaves?",
+      "help": "Pick all that you see.",
+      "fields": [
+        {"id": "leaf_colour", "type": "multi", "options": [
+          {"id": "normal", "label": "Normal green"},
+          {"id": "pale_yellow", "label": "Pale or yellow all over"},
+          {"id": "yellow_v", "label": "Yellow V along the middle of older leaves", "crops": ["maize"]},
+          {"id": "edge_tip", "label": "Yellow or dying edges, starting at the tip of lower leaves", "crops": ["maize"]},
+          {"id": "purple", "label": "Purple or red tinge on young leaves"},
+          {"id": "stripes", "label": "White or yellow stripes between the veins"},
+          {"id": "spots_holes", "label": "Spots or holes"}
+        ]}
+      ]
+    },
+    {
+      "id": "pests",
+      "title": "Have you seen pests?",
+      "help": "Look inside the funnel (the middle of the plant) on several plants.",
+      "fields": [
+        {"id": "pests", "type": "multi", "options": [
+          {"id": "none", "label": "No pests seen"},
+          {"id": "faw", "label": "Ragged holes and sawdust-like droppings in the funnel", "crops": ["maize", "sorghum", "millet", "wheat"]},
+          {"id": "stalk_borer", "label": "Many small holes in a row on the new leaves", "crops": ["maize", "sorghum", "millet"]},
+          {"id": "aphids", "label": "Small soft insects (aphids) on leaves"},
+          {"id": "other", "label": "Other insects or damage"}
+        ]}
+      ]
+    },
+    {
+      "id": "weeds",
+      "title": "Weeds",
+      "fields": [
+        {"id": "weeds", "type": "single", "label": "How weedy is the field now?", "options": [
+          {"id": "none", "label": "No weeds"},
+          {"id": "some", "label": "Some weeds"},
+          {"id": "heavy", "label": "Heavy weeds"}
+        ]},
+        {"id": "first_weeding", "type": "single", "label": "When was the first weeding?", "options": [
+          {"id": "by_week3", "label": "In the first 3 weeks after the crop came up"},
+          {"id": "week4_5", "label": "Week 4 or 5"},
+          {"id": "week6_plus", "label": "Week 6 or later"},
+          {"id": "not_yet", "label": "Not weeded yet"}
+        ]}
+      ]
+    },
+    {
+      "id": "water",
+      "title": "Water and soil after rain",
+      "help": "Pick all that you see.",
+      "fields": [
+        {"id": "water", "type": "multi", "options": [
+          {"id": "wilting", "label": "Leaves wilt or roll in the heat of the day"},
+          {"id": "waterlogged", "label": "Water stays lying in the field after rain"},
+          {"id": "crust", "label": "A hard crust forms on the soil after rain"},
+          {"id": "none", "label": "None of these"}
+        ]}
+      ]
+    },
+    {
+      "id": "stand",
+      "title": "Rows and spacing",
+      "fields": [
+        {"id": "gaps", "type": "single", "label": "Are there gaps in the rows?", "options": [
+          {"id": "none", "label": "No gaps"},
+          {"id": "few", "label": "A few gaps"},
+          {"id": "many", "label": "Many gaps"}
+        ]},
+        {"id": "depth_cm", "type": "number", "label": "Planting depth, if you know it", "unit": "cm"}
+      ]
+    },
+    {
+      "id": "count",
+      "title": "Count the plants",
+      "help": "Measure 10 m along one row and count the plants. Then measure the distance between two rows.",
+      "fields": [
+        {"id": "count_10m", "type": "number", "label": "Plants in 10 m of one row", "unit": "plants"},
+        {"id": "row_spacing_cm", "type": "number", "label": "Distance between rows", "unit": "cm"}
+      ]
+    },
+    {
+      "id": "soil",
+      "title": "Soil care",
+      "fields": [
+        {"id": "liming", "type": "single", "label": "Last soil test or lime", "options": [
+          {"id": "never", "label": "Never"},
+          {"id": "over_4_years", "label": "More than 4 years ago"},
+          {"id": "recent", "label": "In the last 4 years"},
+          {"id": "dont_know", "label": "I don't know"}
+        ]},
+        {"id": "manure_ash", "type": "multi", "label": "Used this season", "options": [
+          {"id": "manure", "label": "Manure or compost"},
+          {"id": "ash", "label": "Wood ash"},
+          {"id": "none", "label": "Neither"}
+        ]}
+      ]
+    },
+    {
+      "id": "nodules",
+      "title": "Check the root nodules",
+      "help": "Dig up 5 plants with their roots. Cut a few of the small round nodules on the roots in half.",
+      "crops": ["soyabeans"],
+      "fields": [
+        {"id": "nodules", "type": "single", "label": "Inside the nodules", "options": [
+          {"id": "pink", "label": "Pink or red inside"},
+          {"id": "white", "label": "White or green inside"},
+          {"id": "none", "label": "No nodules"},
+          {"id": "not_checked", "label": "I did not check"}
+        ]},
+        {"id": "inoculated", "type": "single", "label": "Was the seed inoculated?", "options": [
+          {"id": "yes", "label": "Yes"},
+          {"id": "no", "label": "No"},
+          {"id": "dont_know", "label": "I don't know"}
+        ]}
+      ]
+    },
+    {
+      "id": "wheat_look",
+      "title": "How does the wheat look?",
+      "crops": ["wheat"],
+      "fields": [
+        {"id": "wheat_leaf", "type": "single", "label": "Leaves", "options": [
+          {"id": "dark_soft", "label": "Dark green, soft, large leaves"},
+          {"id": "bluish_spiky", "label": "Bluish, hard, spiky (maybe rolled) leaves"}
+        ]},
+        {"id": "days_since_irrigation", "type": "number", "label": "Days since the last irrigation", "unit": "days"}
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "fall_armyworm", "group": "pest_faw", "weight": 95, "urgency": "now",
+      "crops": ["maize", "sorghum", "millet", "wheat"],
+      "when": {"fact": "pests", "has_any": ["faw"]},
+      "cause": "Possible fall armyworm",
+      "why": "You saw ragged holes and sawdust-like droppings in the funnel. These are the signs of fall armyworm.",
+      "do_now": "Check 10 plants in several places. Use the Health check to confirm, then follow the pest section of the crop guide. Control is easiest while the caterpillars are small.",
+      "next_season": "Plant early and start checking 2-3 weeks after planting.",
+      "links": ["health_check", "guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 17}]
+    },
+    {
+      "id": "moisture_stress_dry_spell", "group": "water", "weight": 90, "urgency": "now",
+      "when": {"all": [{"fact": "dry_spell", "is": true}, {"fact": "water", "has_any": ["wilting"]}]},
+      "cause": "Moisture stress",
+      "why": "The weather shows a dry spell and the leaves wilt in the heat of the day.",
+      "do_now": "Keep the field weed free so weeds do not use the water. Mulch between rows and irrigate if you can.",
+      "next_season": "Use pot-holes, tied ridges or mulch early in the season to catch rain.",
+      "links": ["weather"],
+      "sources": [{"file": "Seedco.pdf", "page": 2}, {"file": "Seedco.pdf", "page": 17}]
+    },
+    {
+      "id": "wheat_moisture_stress", "group": "water", "weight": 90, "urgency": "now",
+      "crops": ["wheat"],
+      "when": {"any": [
+        {"fact": "wheat_leaf", "equals": "bluish_spiky"},
+        {"all": [{"fact": "soil_type", "equals": "sand"}, {"fact": "days_since_irrigation", "gt": 9}]},
+        {"all": [{"fact": "soil_type", "equals": "clay"}, {"fact": "days_since_irrigation", "gt": 14}]}
+      ]},
+      "cause": "Moisture stress",
+      "why": "Bluish, hard, spiky leaves or a long gap since the last irrigation mean the wheat is short of water.",
+      "do_now": "Irrigate now. On sandy soils irrigate every 7-9 days (30-35 mm); on clays every 10-14 days (40-45 mm). Check the soil with an auger.",
+      "next_season": "Start an irrigation schedule early and keep to it.",
+      "links": ["weather"],
+      "sources": [{"file": "wheat.pdf", "page": 8}, {"file": "wheat.pdf", "page": 5}]
+    },
+    {
+      "id": "maize_late_weeding", "group": "weeds", "weight": 92, "urgency": "now",
+      "crops": ["maize"],
+      "when": {"any": [
+        {"fact": "first_weeding", "equals": "week6_plus"},
+        {"all": [{"fact": "first_weeding", "equals": "not_yet"}, {"fact": "weeks_after_emergence", "gte": 5}]}
+      ]},
+      "cause": "Weeds were left too long",
+      "why": "The first weeding came after week 5. Weeds left for the first 5 weeks can cost up to half of the maize yield.",
+      "do_now": "Weed now and keep the crop weed free until week 10.",
+      "next_season": "Weed in the first 3 weeks after the crop comes up, or use a pre-emergence herbicide.",
+      "links": ["guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 18}]
+    },
+    {
+      "id": "heavy_weeds", "group": "weeds", "weight": 85, "urgency": "now",
+      "when": {"fact": "weeds", "equals": "heavy"},
+      "cause": "Weeds are competing with the crop",
+      "why": "The field has heavy weeds. Young crops lose water, light and fertiliser to weeds.",
+      "do_now": "Weed now, by hoe or herbicide. See the weed control part of the crop guide.",
+      "next_season": "Weed early: the first weeks after the crop comes up matter most.",
+      "links": ["guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 18}, {"file": "Agronomy-Manual.pdf", "page": 33}, {"file": "Agronomy-Manual.pdf", "page": 36}]
+    },
+    {
+      "id": "stalk_borer", "group": "pest_borer", "weight": 85, "urgency": "now",
+      "crops": ["maize", "sorghum", "millet"],
+      "when": {"fact": "pests", "has_any": ["stalk_borer"]},
+      "cause": "Possible stalk borer",
+      "why": "Many small holes in the new leaves in the funnel are a sign of stalk borer.",
+      "do_now": "Use the Health check to confirm. Granules or a spray into the funnel control it; see the crop guide.",
+      "next_season": "Check the funnel 4-6 weeks after planting.",
+      "links": ["health_check", "guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 17}, {"file": "Agronomy-Manual.pdf", "page": 33}]
+    },
+    {
+      "id": "soya_nodulation", "group": "nitrogen", "weight": 85, "urgency": "now",
+      "crops": ["soyabeans"],
+      "when": {"any": [{"fact": "nodules", "in": ["white", "none"]}, {"fact": "inoculated", "equals": "no"}]},
+      "cause": "Poor nodulation (not enough nitrogen)",
+      "why": "Healthy soyabean roots have nodules that are pink inside. White nodules, no nodules or seed that was not inoculated mean the plants are not fixing their own nitrogen.",
+      "do_now": "Apply a light top-dressing of about 75 kg/ha ammonium nitrate before flowering.",
+      "next_season": "Inoculate the seed with Rhizobium just before planting and keep it out of the sun.",
+      "links": ["guide"],
+      "sources": [{"file": "Agronomy-Manual.pdf", "page": 35}]
+    },
+    {
+      "id": "nitrogen_no_topdress", "group": "nitrogen", "weight": 80, "urgency": "now",
+      "crops": ["maize", "wheat", "sorghum", "millet", "sugar_beans", "sunflower", "potatoes"],
+      "when": {"all": [{"fact": "leaf_colour", "has_any": ["pale_yellow", "yellow_v"]}, {"fact": "top_dressing", "equals": "not_yet"}]},
+      "cause": "Likely nitrogen shortage",
+      "why": "The older leaves are yellowing and the crop has not been top-dressed yet.",
+      "do_now": "Top-dress at the rate in the crop guide's fertiliser section once the soil is moist.",
+      "next_season": "Top-dress on time (maize: 4-6 weeks after emergence; split it on sandy soils).",
+      "links": ["guide", "health_check"],
+      "sources": [{"file": "Seedco.pdf", "page": 17}, {"file": "Maize Disease.pdf", "page": 46}]
+    },
+    {
+      "id": "maize_nitrogen_sign", "group": "nitrogen", "weight": 70, "urgency": "soon",
+      "crops": ["maize"],
+      "when": {"fact": "leaf_colour", "has_any": ["yellow_v"]},
+      "cause": "Likely nitrogen shortage",
+      "why": "A yellow V from the midrib on the older leaves is the usual nitrogen sign in maize. Heavy rain on sandy soil can wash nitrogen away.",
+      "do_now": "Confirm with the Health check. If you have top-dressed only once on sandy soil, a second split may help.",
+      "next_season": "On sandy soils split the top-dressing: half at 4 weeks and half at 7 weeks.",
+      "links": ["health_check", "guide"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 46}, {"file": "Seedco.pdf", "page": 17}]
+    },
+    {
+      "id": "poor_germination", "group": "stand", "weight": 80, "urgency": "now",
+      "when": {"all": [{"fact": "gaps", "in": ["few", "many"]}, {"fact": "seed_source", "in": ["retained", "unknown"]}]},
+      "cause": "Poor germination",
+      "why": "There are gaps in the rows and the seed was not from a new certified bag.",
+      "do_now": "Fill the gaps with fresh seed now: you are still inside the planting window.",
+      "do_now_late": "It is now late to fill gaps; gap-filled plants would be far behind. Look after the plants you have.",
+      "next_season": "Plant new certified seed each year.",
+      "links": ["guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 14}]
+    },
+    {
+      "id": "low_population", "group": "stand", "weight": 78, "urgency": "now",
+      "when": {"fact": "population_ratio", "lt": 0.9},
+      "cause": "Too few plants",
+      "why": "You counted about {population_per_ha} plants/ha. The target is at least {target_population_min} plants/ha.",
+      "do_now": "Fill the gaps now if you are still inside the planting window.",
+      "do_now_late": "It is late to fill gaps. Look after the plants you have.",
+      "next_season": "Check the seed rate, plant at the right depth (about 5 cm for maize) and press the soil firmly over the seed.",
+      "links": ["guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 6}, {"file": "Seedco.pdf", "page": 16}]
+    },
+    {
+      "id": "phosphorus_low_basal", "group": "phosphorus", "weight": 75, "urgency": "next_season",
+      "when": {"all": [
+        {"fact": "leaf_colour", "has_any": ["purple"]},
+        {"any": [{"fact": "basal_type", "in": ["none", "manure_only"]}, {"fact": "basal_amount", "equals": "less"}]}
+      ]},
+      "cause": "Likely phosphorus shortage",
+      "why": "Young leaves have a purple tinge and little or no basal fertiliser was used.",
+      "do_now": "Confirm with the Health check. Cold, too wet or compacted soil can also cause purple leaves; it often fades when the weather warms.",
+      "next_season": "Apply basal fertiliser at planting at the rate in the crop guide, based on a soil test.",
+      "links": ["health_check", "guide"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 50}]
+    },
+    {
+      "id": "soil_acidity", "group": "soil", "weight": 70, "urgency": "next_season",
+      "when": {"all": [
+        {"fact": "liming", "in": ["never", "over_4_years"]},
+        {"fact": "spread", "equals": "whole_field"},
+        {"fact": "status", "in": ["behind", "slightly_behind"]}
+      ]},
+      "cause": "Possible acid soil",
+      "why": "Growth is poor across the whole field and the soil has not been tested or limed for over 4 years. At pH 4.5 the crop can take up only about a third of the nitrogen and a quarter of the phosphorus.",
+      "do_now": "Take a soil sample for testing this winter.",
+      "next_season": "Lime 3-6 months before planting: dolomitic or calcitic lime as the test says. As a rough guide, 100 kg (sand), 120 kg (sandy loam) or 200 kg (clay) of lime raises pH by 0.1.",
+      "links": ["soil_lime"],
+      "sources": [{"file": "Agronomy-Manual.pdf", "page": 7}, {"file": "Agronomy-Manual.pdf", "page": 8}, {"file": "Agronomy-Manual.pdf", "page": 9}]
+    },
+    {
+      "id": "maize_potassium", "group": "potassium", "weight": 60, "urgency": "soon",
+      "crops": ["maize"],
+      "when": {"fact": "leaf_colour", "has_any": ["edge_tip"]},
+      "cause": "Possible potassium shortage",
+      "why": "Yellow and dying leaf edges that start at the tip of the lower leaves are a potassium sign in maize.",
+      "do_now": "Confirm with the Health check. Plants short of potassium fall over more easily, so watch for stalk rot.",
+      "next_season": "Apply an NPK basal fertiliser at the recommended rate.",
+      "links": ["health_check"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 52}]
+    },
+    {
+      "id": "maize_magnesium", "group": "magnesium", "weight": 60, "urgency": "soon",
+      "crops": ["maize"],
+      "when": {"fact": "leaf_colour", "has_any": ["stripes"]},
+      "cause": "Possible magnesium shortage",
+      "why": "Yellow-to-white stripes between the veins are a magnesium sign in maize. Maize streak virus also causes streaks, so check with the Health check.",
+      "do_now": "Confirm with the Health check, then use a foliar spray of magnesium sulphate.",
+      "next_season": "On acid sandy soils use dolomitic lime, which adds magnesium.",
+      "links": ["health_check", "soil_lime"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 48}, {"file": "Agronomy-Manual.pdf", "page": 9}]
+    },
+    {
+      "id": "waterlogging", "group": "water_excess", "weight": 60, "urgency": "now",
+      "when": {"fact": "water", "has_any": ["waterlogged"]},
+      "cause": "Waterlogging",
+      "why": "Water stays lying in the field. Roots need air, and nitrogen is lost from waterlogged soil.",
+      "do_now": "Let the water drain away if you can (open a furrow at the low end). Watch for yellow leaves afterwards.",
+      "next_season": "Choose well-drained land, or plant on ridges.",
+      "links": ["guide"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 46}, {"file": "Agronomy-Manual.pdf", "page": 43}],
+      "needs_agronomist_review": true
+    },
+    {
+      "id": "moisture_stress_wilting", "group": "water", "weight": 55, "urgency": "soon",
+      "when": {"fact": "water", "has_any": ["wilting"]},
+      "cause": "Possible moisture stress",
+      "why": "The leaves wilt or roll in the heat of the day.",
+      "do_now": "Keep weeds down and mulch if you can. Check the weather screen for rain.",
+      "next_season": "Use pot-holes, tied ridges or mulch early in the season to catch rain.",
+      "links": ["weather"],
+      "sources": [{"file": "Seedco.pdf", "page": 2}]
+    },
+    {
+      "id": "soil_crusting", "group": "crust", "weight": 55, "urgency": "now",
+      "when": {"fact": "water", "has_any": ["crust"]},
+      "cause": "Soil crust",
+      "why": "A hard crust after rain can stop seedlings coming up and keeps water out.",
+      "do_now": "Break the crust gently with a hoe, or wet it with light irrigation before the seedlings come up.",
+      "next_season": "Add manure or crop residue to improve the soil surface.",
+      "links": ["guide"],
+      "sources": [{"file": "Agronomy-Manual.pdf", "page": 36}],
+      "needs_agronomist_review": true
+    },
+    {
+      "id": "aphids", "group": "pest_aphids", "weight": 50, "urgency": "soon",
+      "when": {"fact": "pests", "has_any": ["aphids"]},
+      "cause": "Aphids",
+      "why": "You saw aphids on the leaves.",
+      "do_now": "Use the Health check to confirm, then see the pest section of the crop guide.",
+      "next_season": "Scout early and often.",
+      "links": ["health_check", "guide"],
+      "sources": [{"file": "wheat.pdf", "page": 6}, {"file": "Agronomy-Manual.pdf", "page": 42}]
+    },
+    {
+      "id": "maize_purple", "group": "phosphorus", "weight": 50, "urgency": "soon",
+      "crops": ["maize"],
+      "when": {"fact": "leaf_colour", "has_any": ["purple"]},
+      "cause": "Possible phosphorus shortage",
+      "why": "Purple or red young leaves point to phosphorus shortage in maize. Cold, too wet or too dry soil can also cause it.",
+      "do_now": "Confirm with the Health check. It often fades when the soil warms.",
+      "next_season": "Apply NPK basal fertiliser at planting at the recommended rate.",
+      "links": ["health_check"],
+      "sources": [{"file": "Maize Disease.pdf", "page": 50}]
+    },
+    {
+      "id": "deep_planting", "group": "depth", "weight": 45, "urgency": "next_season",
+      "crops": ["maize", "soyabeans"],
+      "when": {"fact": "depth_cm", "gt": 5},
+      "cause": "Seed planted too deep",
+      "why": "The seed was planted {depth_cm} cm deep. Deep seed comes up late and weak.",
+      "do_now": "Nothing to change now. Fill gaps only if you are still in the planting window.",
+      "next_season": "Plant about 5 cm deep and never deeper than 5 cm for small seed.",
+      "links": ["guide"],
+      "sources": [{"file": "Seedco.pdf", "page": 9}, {"file": "Agronomy-Manual.pdf", "page": 36}]
+    }
+  ]
+}

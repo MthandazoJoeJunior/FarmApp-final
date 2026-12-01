@@ -1,0 +1,107 @@
+{
+  "_comment": "Expected crop growth for the Growth check (Scan tab). Edit values here, not in code. Heights are only used where a value is given; a crop with no benchmarks shows 'No benchmark yet for this crop'. Source pages are PDF page indexes of the files in docs/sources/. Entries with needs_agronomist_review must be confirmed before release.",
+  "version": "2026-12-01",
+  "settings": {
+    "match_window_days": 4,
+    "max_interpolation_gap_days": 21,
+    "slightly_behind_pct": 20,
+    "height_uncertainty_pct": 10,
+    "default_emergence_days_after_planting": 7,
+    "planting_date_basis": {
+      "extra_window_days": 4,
+      "widen_pct": 15,
+      "_note": "Used only when the farmer did not record an emergence date. The band and the day window are widened because emergence can take 4-14 days."
+    },
+    "needs_agronomist_review": true
+  },
+  "crops": {
+    "maize": {
+      "emergence_days_after_planting": 7,
+      "emergence_needs_agronomist_review": true,
+      "benchmarks": [
+        {
+          "days_after_emergence": 14,
+          "min_height_cm": 15,
+          "max_height_cm": 20,
+          "expected_leaf_stage": "About 3 leaves (V3)",
+          "leaves_min": 3,
+          "leaves_max": 3,
+          "note": "Starting value from the Easy Farm brief. Not from docs/sources; confirm with an agronomist.",
+          "source": null,
+          "needs_agronomist_review": true
+        }
+      ],
+      "stages": [
+        {"id": "faw_scouting", "label": "Start checking for fall armyworm", "basis": "planting", "from_day": 14, "to_day": 21, "source": {"file": "Seedco.pdf", "page": 17}},
+        {"id": "topdress", "label": "Top-dress window (4-6 weeks)", "basis": "emergence", "from_day": 28, "to_day": 42, "note": "On sandy soils split it: half at 4 weeks, half at 7 weeks.", "source": {"file": "Seedco.pdf", "page": 17}},
+        {"id": "stalk_borer", "label": "Check the funnel for stalk borer", "basis": "planting", "from_day": 28, "to_day": 42, "source": {"file": "Seedco.pdf", "page": 17}},
+        {"id": "weed_free", "label": "Keep weed free (first 10 weeks)", "basis": "emergence", "from_day": 0, "to_day": 70, "note": "Weeds left for the first 5 weeks can cost half the yield.", "source": {"file": "Seedco.pdf", "page": 18}}
+      ],
+      "mature_heights": [
+        {"variety": "SC 301", "height_cm": 220, "source": {"file": "Agronomy-Manual.pdf", "page": 66}},
+        {"variety": "SC 403", "height_cm": 260, "source": {"file": "Agronomy-Manual.pdf", "page": 66}}
+      ]
+    },
+    "wheat": {
+      "emergence_days_after_planting": null,
+      "benchmarks": [],
+      "needs_agronomist_review": true,
+      "stages": [
+        {"id": "crown_roots", "label": "3-4 leaf stage: crown roots and tillers start", "basis": "planting", "from_day": 14, "to_day": 17, "note": "Counted from the germination irrigation. Give a light irrigation now. (The same guide's p5 counts 14-17 days from emergence.)", "source": {"file": "wheat.pdf", "page": 8}, "needs_agronomist_review": true},
+        {"id": "tillering", "label": "Tillering", "basis": "emergence", "from_day": 28, "to_day": 35, "source": {"file": "wheat.pdf", "page": 4}},
+        {"id": "flowering", "label": "Flowering", "basis": "emergence", "from_day": 60, "to_day": 90, "source": {"file": "wheat.pdf", "page": 4}, "needs_agronomist_review": true},
+        {"id": "grain_fill", "label": "Grain filling", "basis": "emergence", "from_day": 90, "to_day": null, "source": {"file": "wheat.pdf", "page": 4}, "needs_agronomist_review": true}
+      ],
+      "look": {
+        "healthy": "Well-watered wheat is dark green with soft, large leaves and many tillers.",
+        "stressed": "Stressed wheat is bluish with hard, spiky leaves (sometimes rolled) and few tillers.",
+        "source": {"file": "wheat.pdf", "page": 8}
+      },
+      "mature_heights": []
+    },
+    "soyabeans": {
+      "emergence_days_after_planting": 6,
+      "emergence_source": {"file": "Agronomy-Manual.pdf", "page": 37},
+      "benchmarks": [],
+      "needs_agronomist_review": true,
+      "stages": [
+        {"id": "germination", "label": "Germination", "basis": "planting", "from_day": 1, "to_day": 6, "source": {"file": "Agronomy-Manual.pdf", "page": 37}},
+        {"id": "nodule_check", "label": "Cut open nodules: pink inside is good", "basis": "emergence", "from_day": 42, "to_day": 42, "source": {"file": "Agronomy-Manual.pdf", "page": 35}},
+        {"id": "flowering", "label": "Flowering", "basis": "planting", "from_day": 55, "to_day": 75, "source": {"file": "Agronomy-Manual.pdf", "page": 37}},
+        {"id": "pod_fill", "label": "Pod fill", "basis": "planting", "from_day": 95, "to_day": 125, "source": {"file": "Agronomy-Manual.pdf", "page": 37}}
+      ],
+      "_stages_note": "Days are for a soyabean crop taking about 125 days from planting to maturity.",
+      "mature_heights": [
+        {"variety": "Sequel", "height_cm": 83, "source": {"file": "Agronomy-Manual.pdf", "page": 36}},
+        {"variety": "Status", "height_cm": 88, "source": {"file": "Agronomy-Manual.pdf", "page": 36}},
+        {"variety": "Safari", "height_cm": 100, "source": {"file": "Agronomy-Manual.pdf", "page": 36}, "needs_agronomist_review": true, "_note": "The table on this page is printed out of line; Safari reads as 100 or 125 cm."},
+        {"variety": "Serenade", "height_cm": 102, "source": {"file": "Agronomy-Manual.pdf", "page": 36}},
+        {"variety": "Spike", "height_cm": 105, "source": {"file": "Agronomy-Manual.pdf", "page": 36}},
+        {"variety": "Squire", "height_cm": 105, "source": {"file": "Agronomy-Manual.pdf", "page": 36}}
+      ]
+    },
+    "sugar_beans": {
+      "emergence_days_after_planting": null,
+      "benchmarks": [],
+      "needs_agronomist_review": true,
+      "stages": [],
+      "mature_heights": [
+        {"variety": "SC Bounty", "height_cm": 46, "note": "Bushy type.", "source": {"file": "Sugar beans.pdf", "page": 2}}
+      ]
+    },
+    "groundnuts": {
+      "emergence_days_after_planting": null,
+      "benchmarks": [],
+      "needs_agronomist_review": true,
+      "stages": [
+        {"id": "pegging", "label": "Flowering and pegging: apply gypsum", "basis": "planting", "from_day": 49, "to_day": 56, "source": {"file": "Agronomy-Manual.pdf", "page": 41}}
+      ],
+      "mature_heights": []
+    },
+    "sorghum": {"emergence_days_after_planting": null, "benchmarks": [], "stages": [], "mature_heights": [], "needs_agronomist_review": true},
+    "millet": {"emergence_days_after_planting": null, "benchmarks": [], "stages": [], "mature_heights": [], "needs_agronomist_review": true},
+    "sunflower": {"emergence_days_after_planting": null, "benchmarks": [], "stages": [], "mature_heights": [], "needs_agronomist_review": true},
+    "peas": {"emergence_days_after_planting": null, "benchmarks": [], "stages": [], "mature_heights": [], "needs_agronomist_review": true},
+    "potatoes": {"emergence_days_after_planting": null, "benchmarks": [], "stages": [], "mature_heights": [], "needs_agronomist_review": true}
+  }
+}
