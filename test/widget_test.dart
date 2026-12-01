@@ -174,13 +174,20 @@ void main() {
   });
 
   group('crops', () {
-    testWidgets('crop guide has the five tabs and keeps the original text', (tester) async {
+    testWidgets('crop guide has three tabs and keeps the original text', (tester) async {
       await pumpEasyFarm(tester);
       await openMaizeGuide(tester);
-      for (final t in ['Planting', 'Fertilizer', 'Weeds', 'Diseases', 'Seed varieties']) {
+      for (final t in ['How to grow', 'Diseases', 'Seed varieties']) {
         expect(find.widgetWithText(Tab, t), findsOneWidget, reason: t);
       }
-      expect(find.text('Planting Dates'), findsOneWidget);
+      expect(find.text('When and how to plant'), findsOneWidget);
+      expect(find.textContaining('November planting'), findsWidgets);
+      // The original guide text is folded under "More from the Easy Farm guide", not lost.
+      await tester.ensureVisible(find.text('More from the Easy Farm guide').first);
+      await settle(tester);
+      await tester.tap(find.text('More from the Easy Farm guide').first);
+      await settle(tester);
+      expect(find.textContaining('December planting - low yields'), findsOneWidget);
 
       await tester.ensureVisible(find.widgetWithText(Tab, 'Diseases'));
       await settle(tester);

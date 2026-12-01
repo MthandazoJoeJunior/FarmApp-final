@@ -66,6 +66,7 @@ flutter:
     - assets/images/
     - assets/
     - assets/data/
+    - assets/images/diseases/
     - assets/fonts/OFL.txt
   fonts:
     - family: NunitoSans

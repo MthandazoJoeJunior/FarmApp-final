@@ -11,7 +11,8 @@ import '../../core/widgets/navigation_guards.dart';
 import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
-import 'planting_calendar.dart';
+import '../weather/presentation/planting_status_card.dart';
+import 'planting_status.dart';
 
 /// Crops tab: the region's recommended crops as a grid, then the other crops.
 class CropsScreen extends ConsumerWidget {
@@ -22,7 +23,6 @@ class CropsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final regionId = ref.watch(appSettingsProvider.select((s) => s.regionId));
     final data = combineAsync(ref.watch(regionCatalogProvider), ref.watch(cropCatalogProvider));
-    final month = DateTime.now().month;
 
     return BackToHomeTab(
       child: Scaffold(
@@ -57,10 +57,10 @@ class CropsScreen extends ConsumerWidget {
               slivers: [
                 if (region != null) ...[
                   _header(l10n.cropsRecommended(l10n.regionOption(region.code))),
-                  _grid(context, recommended, month),
+                  _grid(context, recommended),
                 ],
                 _header(l10n.cropsOther),
-                _grid(context, others, month),
+                _grid(context, others),
                 const SliverToBoxAdapter(child: SizedBox(height: Spacing.xl)),
               ],
             );
@@ -75,7 +75,7 @@ class CropsScreen extends ConsumerWidget {
         sliver: SliverToBoxAdapter(child: SectionHeader(title: title)),
       );
 
-  Widget _grid(BuildContext context, List<(Crop, String)> items, int month) => SliverPadding(
+  Widget _grid(BuildContext context, List<(Crop, String)> items) => SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
         sliver: SliverGrid.builder(
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -85,23 +85,23 @@ class CropsScreen extends ConsumerWidget {
             childAspectRatio: 0.82,
           ),
           itemCount: items.length,
-          itemBuilder: (context, i) => CropTile(crop: items[i].$1, image: items[i].$2, month: month),
+          itemBuilder: (context, i) => CropTile(crop: items[i].$1, image: items[i].$2),
         ),
       );
 }
 
-class CropTile extends StatelessWidget {
-  const CropTile({super.key, required this.crop, required this.image, required this.month});
+class CropTile extends ConsumerWidget {
+  const CropTile({super.key, required this.crop, required this.image});
 
   final Crop crop;
   final String image;
-  final int month;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final timing = plantingTiming(crop, month);
+    // Same status as the crop guide and Home (weather when available, else calendar).
+    final chip = plantingChip(l10n, ref.watch(cropPlantingViewProvider(crop.id)).kind);
     return Card(
       child: InkWell(
         onTap: () => context.push(AppRoutes.crop(crop.id)),
@@ -115,12 +115,9 @@ class CropTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(crop.name, style: theme.textTheme.titleSmall),
-                  if (timing == PlantingTiming.now || timing == PlantingTiming.soon) ...[
+                  if (chip != null) ...[
                     const SizedBox(height: Spacing.xs),
-                    StatusChip(
-                      status: timing == PlantingTiming.now ? CropStatus.good : CropStatus.watch,
-                      label: timing == PlantingTiming.now ? l10n.statusPlantNow : l10n.statusSoon,
-                    ),
+                    StatusChip(key: Key('tileStatus_${crop.id}'), status: chip.$1, label: chip.$2),
                   ],
                 ],
               ),

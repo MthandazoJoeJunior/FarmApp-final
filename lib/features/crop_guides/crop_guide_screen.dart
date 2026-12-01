@@ -6,6 +6,7 @@ import '../../app/router.dart';
 import '../../app/theme/spacing.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/settings/app_settings.dart';
+import '../../core/utils/launch.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/crop.dart';
 import '../../data/models/region.dart';
@@ -14,19 +15,20 @@ import '../seeds/presentation/seed_varieties_section.dart';
 import '../weather/presentation/planting_status_card.dart';
 import 'widgets/calculators.dart';
 
-/// Which tab an old guide section belongs to.
-enum GuideTab { planting, fertilizer, weeds, diseases, varieties }
+/// Where an old guide section goes on the "How to grow" tab.
+enum GrowCard { plant, soil, care, harvest, tips, diseases, varieties }
 
-GuideTab tabForSection(String title) => switch (title.toLowerCase()) {
-      'fertilization' => GuideTab.fertilizer,
-      'weed control' || 'pests control' => GuideTab.weeds,
-      'disease control' => GuideTab.diseases,
-      'seed types' || 'seed type' => GuideTab.varieties,
-      _ => GuideTab.planting,
+GrowCard cardForSection(String title) => switch (title.toLowerCase()) {
+      'fertilization' => GrowCard.soil,
+      'weed control' || 'pests control' => GrowCard.care,
+      'disease control' => GrowCard.diseases,
+      'seed types' || 'seed type' => GrowCard.varieties,
+      'general tips' => GrowCard.tips,
+      _ => GrowCard.plant, // Planting Dates, Climatic Requirements
     };
 
-/// Crop guide with tabs. Uses the guide for the chosen region if there is
-/// one, otherwise the general guide.
+/// Crop guide with three tabs: How to grow, Diseases, Seed varieties.
+/// Each tab ends with the sources it used.
 class CropGuideScreen extends ConsumerWidget {
   const CropGuideScreen({super.key, required this.cropId});
 
@@ -45,88 +47,34 @@ class CropGuideScreen extends ConsumerWidget {
         final (crops, regions) = value;
         final crop = crops.byId(cropId);
         if (crop == null) {
-          return Scaffold(
-            appBar: EasyFarmAppBar(title: l10n.cropsTitle),
-            body: ErrorState(message: l10n.loadError),
-          );
+          return Scaffold(appBar: EasyFarmAppBar(title: l10n.cropsTitle), body: ErrorState(message: l10n.loadError));
         }
         final region = regionId == null ? null : regions.byId(regionId);
         final guide = crop.guideFor(region?.guideKey);
-        List<GuideSection> sections(GuideTab tab) =>
-            [for (final s in guide.sections) if (tabForSection(s.title) == tab) s];
-        final tabs = [
-          l10n.tabPlanting,
-          l10n.tabFertilizer,
-          l10n.tabWeeds,
-          l10n.tabDiseases,
-          l10n.tabVarieties,
-        ];
+        // Placeholder text from the old app is never shown.
+        List<GuideSection> sections(GrowCard card) =>
+            [for (final s in guide.visibleSections) if (cardForSection(s.title) == card) s];
+        final tabs = [l10n.tabGrow, l10n.tabDiseases, l10n.tabVarieties];
 
         return DefaultTabController(
           length: tabs.length,
           child: Scaffold(
             appBar: EasyFarmAppBar(
               title: l10n.cropGuideTitle(guide.title),
-              bottom: TabBar(isScrollable: true, tabs: [for (final t in tabs) Tab(text: t)]),
+              bottom: TabBar(tabAlignment: TabAlignment.fill, tabs: [for (final t in tabs) Tab(text: t)]),
             ),
             body: TabBarView(
               children: [
-                _GuideTabView(
-                  sections: sections(GuideTab.planting),
-                  facts: [
-                    ...crop.agronomy.plantingWindow,
-                    ...crop.agronomy.plantingRainRule,
-                    ...crop.agronomy.spacingCm,
-                    ...crop.agronomy.seedRateKgHa,
-                    ...crop.agronomy.targetPopulationPerHa,
-                    ...crop.agronomy.criticalStages,
-                    ...crop.agronomy.harvestAndStorage,
-                  ],
-                  sources: crops.sources,
-                  header: Column(
-                    children: [
-                      _CropHeader(image: guide.image),
-                      const SizedBox(height: Spacing.md),
-                      PlantingStatusCard(cropId: crop.id),
-                    ],
-                  ),
-                  extra: [
-                    const PopulationCalculator(),
-                    if (crop.id == 'maize') const MaizeYieldCalculator(),
-                  ],
-                ),
-                _GuideTabView(
-                  sections: sections(GuideTab.fertilizer),
-                  facts: [
-                    ...crop.agronomy.soilPhRange,
-                    ...crop.agronomy.waterNeedMm,
-                    ...crop.agronomy.basalFertilizer,
-                    ...crop.agronomy.topDressing,
-                  ],
-                  sources: crops.sources,
-                  extra: [
-                    InfoCard(
-                      icon: Icons.landscape_outlined,
-                      title: l10n.soilAndLimeOpen,
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push(AppRoutes.soilAndLime),
-                    ),
-                    const FertilizerCalculator(),
-                  ],
-                ),
-                _GuideTabView(
-                  sections: sections(GuideTab.weeds),
-                  facts: [...crop.agronomy.weedFreePeriod, ...crop.agronomy.scoutingCalendar],
-                  sources: crops.sources,
-                  extra: const [KnapsackCalculator()],
-                ),
-                _DiseasesTab(crop: crop, legacy: sections(GuideTab.diseases), sources: crops.sources),
-                _GuideTabView(
-                  sections: sections(GuideTab.varieties),
-                  facts: crop.varieties,
-                  sources: crops.sources,
-                  header: SeedVarietiesSection(cropId: crop.id),
-                ),
+                _GrowTab(crop: crop, guide: guide, sections: sections, sources: crops.sources),
+                _DiseasesTab(crop: crop, legacy: sections(GrowCard.diseases), sources: crops.sources),
+                _TabList(children: [
+                  SeedVarietiesSection(cropId: crop.id),
+                  for (final s in sections(GrowCard.varieties)) _SummaryCard(title: s.title, paragraphs: [s.body]),
+                  _SourcesCard(lines: [
+                    l10n.seedSourcesNote,
+                    if (sections(GrowCard.varieties).isNotEmpty) l10n.sourceEasyFarmGuide,
+                  ]),
+                ]),
               ],
             ),
           ),
@@ -136,59 +84,197 @@ class CropGuideScreen extends ConsumerWidget {
   }
 }
 
-class _CropHeader extends StatelessWidget {
-  const _CropHeader({required this.image});
+/// A scrolling tab body with even spacing and the disclaimer at the end.
+class _TabList extends StatelessWidget {
+  const _TabList({required this.children});
 
-  final String image;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: AspectRatio(aspectRatio: 16 / 7, child: Image.asset(image, fit: BoxFit.cover)),
+    final items = [...children, DisclaimerBanner(onTalkToExpert: () => context.go(AppRoutes.contacts))];
+    return ListView.separated(
+      padding: Spacing.screen,
+      itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(height: Spacing.md),
+      itemBuilder: (_, i) => items[i],
     );
   }
 }
 
-/// A tab: original guide text, then sourced facts, then tools, then the disclaimer.
-class _GuideTabView extends StatelessWidget {
-  const _GuideTabView({
-    required this.sections,
-    required this.facts,
-    required this.sources,
-    this.header,
-    this.extra = const [],
-  });
+class _GrowTab extends StatelessWidget {
+  const _GrowTab({required this.crop, required this.guide, required this.sections, required this.sources});
 
-  final List<GuideSection> sections;
-  final List<AgronomyFact> facts;
+  final Crop crop;
+  final CropGuide guide;
+  final List<GuideSection> Function(GrowCard) sections;
   final Map<String, String> sources;
-  final Widget? header;
-  final List<Widget> extra;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final children = <Widget>[
-      ?header,
-      for (final s in sections) InfoCard(title: s.title, body: s.body),
-      if (facts.isNotEmpty) ...[
-        SectionHeader(title: l10n.fromSeedCo),
-        for (final f in facts) FactCard(fact: f, sources: sources),
-      ],
-      ...extra,
-      DisclaimerBanner(onTalkToExpert: () => context.go(AppRoutes.contacts)),
+    final a = crop.agronomy;
+    final cards = <(GrowCard, String, IconData, List<AgronomyFact>)>[
+      (GrowCard.plant, l10n.cardWhenToPlant, Icons.event_outlined, [
+        ...a.plantingWindow,
+        ...a.plantingRainRule,
+        ...a.waterNeedMm,
+        ...a.spacingCm,
+        ...a.seedRateKgHa,
+        ...a.targetPopulationPerHa,
+      ]),
+      (GrowCard.soil, l10n.cardSoilFertiliser, Icons.landscape_outlined, [...a.soilPhRange, ...a.basalFertilizer, ...a.topDressing]),
+      (GrowCard.care, l10n.cardWeedsCare, Icons.grass_outlined, [...a.weedFreePeriod, ...a.criticalStages, ...a.scoutingCalendar]),
+      (GrowCard.harvest, l10n.cardHarvest, Icons.agriculture_outlined, a.harvestAndStorage),
+      (GrowCard.tips, l10n.cardGoodToKnow, Icons.lightbulb_outline, const []),
     ];
-    return ListView.separated(
-      padding: Spacing.screen,
-      itemCount: children.length,
-      separatorBuilder: (_, _) => const SizedBox(height: Spacing.md),
-      itemBuilder: (_, i) => children[i],
+
+    final usedFacts = <AgronomyFact>[];
+    var usedLegacy = false;
+    final summaryCards = <Widget>[];
+    for (final (card, title, icon, facts) in cards) {
+      final legacy = sections(card);
+      if (legacy.isEmpty && facts.isEmpty) continue;
+      usedFacts.addAll(facts);
+      usedLegacy |= legacy.isNotEmpty;
+      summaryCards.add(_SummaryCard(
+        title: title,
+        icon: icon,
+        paragraphs: [for (final s in legacy) s.body],
+        bullets: [for (final f in facts) f.needsAgronomistReview ? '${f.text} *' : f.text],
+        footer: card == GrowCard.soil
+            ? TextButton.icon(
+                onPressed: () => context.push(AppRoutes.soilAndLime),
+                icon: const Icon(Icons.chevron_right),
+                label: Text(l10n.soilAndLimeOpen),
+              )
+            : null,
+      ));
+    }
+
+    return _TabList(children: [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: AspectRatio(aspectRatio: 16 / 7, child: Image.asset(guide.image, fit: BoxFit.cover)),
+      ),
+      PlantingStatusCard(cropId: crop.id),
+      if (summaryCards.isEmpty) InfoCard(icon: Icons.info_outline, body: l10n.growNoInfo),
+      ...summaryCards,
+      SectionHeader(title: l10n.calculatorsTitle),
+      const PopulationCalculator(),
+      const FertilizerCalculator(),
+      const KnapsackCalculator(),
+      if (crop.id == 'maize') const MaizeYieldCalculator(),
+      _SourcesCard(lines: [
+        ...sourceLines(l10n, [for (final f in usedFacts) f.source], sources),
+        if (usedLegacy) l10n.sourceEasyFarmGuide,
+        if (usedFacts.any((f) => f.needsAgronomistReview)) l10n.sourceReviewNote,
+      ]),
+    ]);
+  }
+}
+
+/// "Seed Co Farmers Guide – Grain Crops, page 32, 33" lines, one per document.
+List<String> sourceLines(AppLocalizations l10n, Iterable<SourceRef?> refs, Map<String, String> titles) {
+  final pages = <String, Set<int>>{};
+  for (final r in refs) {
+    if (r != null) pages.putIfAbsent(r.file, () => <int>{}).add(r.page);
+  }
+  return [
+    for (final e in pages.entries)
+      l10n.sourcePages(titles[e.key] ?? e.key, (e.value.toList()..sort()).join(', ')),
+  ];
+}
+
+/// A short summary: original guide text, then bullet points from the Seed Co guides.
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.title, this.icon, this.paragraphs = const [], this.bullets = const [], this.footer});
+
+  final String title;
+  final IconData? icon;
+  final List<String> paragraphs;
+  final List<String> bullets;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InfoCard(
+      icon: icon,
+      title: title,
+      footer: footer,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // With Seed Co bullets, the older guide text is folded away to avoid repeating it.
+          if (bullets.isEmpty)
+            for (final p in paragraphs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Spacing.sm),
+                child: Text(p, style: theme.textTheme.bodyMedium),
+              ),
+          for (final b in bullets)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Spacing.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 9, right: Spacing.sm),
+                    child: Icon(Icons.circle, size: 6, color: theme.colorScheme.primary),
+                  ),
+                  Expanded(child: Text(b, style: theme.textTheme.bodyMedium)),
+                ],
+              ),
+            ),
+          if (bullets.isNotEmpty && paragraphs.isNotEmpty)
+            Theme(
+              data: theme.copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: const EdgeInsets.only(bottom: Spacing.sm),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                title: Text(
+                  AppLocalizations.of(context).moreFromGuide,
+                  style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
+                ),
+                children: [
+                  for (final p in paragraphs)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Spacing.sm),
+                      child: Text(p, style: theme.textTheme.bodyMedium),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
 
-/// One sourced fact with its document and page.
+class _SourcesCard extends StatelessWidget {
+  const _SourcesCard({required this.lines});
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (lines.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: const Key('tabSources'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(AppLocalizations.of(context).sourcesTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: Spacing.xs),
+        for (final l in lines) Text(l, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+}
+
+/// One sourced fact with its document and page (used on the Soil and lime page).
 class FactCard extends StatelessWidget {
   const FactCard({super.key, required this.fact, required this.sources});
 
@@ -228,48 +314,68 @@ class _DiseasesTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final children = <Widget>[
-      if (crop.diseases.isEmpty && legacy.isEmpty)
-        EmptyState(icon: Icons.healing_outlined, title: l10n.noDiseaseInfo),
+    final usedLegacy = crop.diseases.isEmpty && legacy.isNotEmpty;
+    final hasPhotos = crop.diseases.any((d) => d.image != null);
+    return _TabList(children: [
+      if (crop.diseases.isEmpty && legacy.isEmpty) EmptyState(icon: Icons.healing_outlined, title: l10n.noDiseaseInfo),
       for (final d in crop.diseases)
-        InfoCard(
-          icon: Icons.coronavirus_outlined,
-          title: d.name,
+        Card(
+          key: Key('disease_${d.id}'),
+          clipBehavior: Clip.antiAlias,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final (label, text) in [
-                (l10n.diseaseCause, d.cause),
-                (l10n.diseaseSymptoms, d.symptoms),
-                (l10n.diseaseTreatment, d.treatment),
-                (l10n.diseasePrevention, d.prevention),
-              ])
-                if (text != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: Spacing.sm),
-                    child: Text.rich(TextSpan(children: [
-                      TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.w700)),
-                      TextSpan(text: text),
-                    ])),
-                  ),
-              if (d.source != null)
-                Text(
-                  l10n.sourceRef(sources[d.source!.file] ?? d.source!.file, d.source!.page),
-                  style: theme.textTheme.bodySmall,
+              if (d.image case final img?) ...[
+                AspectRatio(
+                  aspectRatio: 4 / 3,
+                  child: Image.asset(img.asset, fit: BoxFit.cover, semanticLabel: img.caption),
                 ),
+                InkWell(
+                  onTap: () => openLink(context, Uri.parse(img.sourceUrl)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(Spacing.lg, Spacing.sm, Spacing.lg, 0),
+                    child: Text(
+                      '${img.caption}. ${l10n.diseasePhotoCredit(img.author, img.license)}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ),
+              ],
+              Padding(
+                padding: const EdgeInsets.all(Spacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(d.name, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: Spacing.sm),
+                    for (final (label, text) in [
+                      (l10n.diseaseCause, d.cause),
+                      (l10n.diseaseSymptoms, d.symptoms),
+                      (l10n.diseaseTreatment, d.treatment),
+                      (l10n.diseasePrevention, d.prevention),
+                    ])
+                      if (text != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Spacing.sm),
+                          child: Text.rich(TextSpan(children: [
+                            TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                            TextSpan(text: text),
+                          ])),
+                        ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
       // The original guide text is kept when there are no structured entries.
-      if (crop.diseases.isEmpty)
-        for (final s in legacy) InfoCard(title: s.title, body: s.body),
-      DisclaimerBanner(onTalkToExpert: () => context.go(AppRoutes.contacts)),
-    ];
-    return ListView.separated(
-      padding: Spacing.screen,
-      itemCount: children.length,
-      separatorBuilder: (_, _) => const SizedBox(height: Spacing.md),
-      itemBuilder: (_, i) => children[i],
-    );
+      if (usedLegacy)
+        for (final s in legacy) _SummaryCard(title: s.title, paragraphs: [s.body]),
+      _SourcesCard(lines: [
+        ...sourceLines(l10n, [for (final d in crop.diseases) d.source], sources),
+        if (crop.diseases.any((d) => d.source == null) || usedLegacy) l10n.sourceEasyFarmGuide,
+        if (hasPhotos) l10n.diseasePhotosSource,
+      ]),
+    ]);
   }
 }

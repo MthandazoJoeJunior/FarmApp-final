@@ -1923,6 +1923,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try {variety}'**
   String plantNowVariety(String variety);
+
+  /// No description provided for @tabGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to grow'**
+  String get tabGrow;
+
+  /// No description provided for @cardWhenToPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'When and how to plant'**
+  String get cardWhenToPlant;
+
+  /// No description provided for @cardSoilFertiliser.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil and fertiliser'**
+  String get cardSoilFertiliser;
+
+  /// No description provided for @cardWeedsCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeds, pests and care'**
+  String get cardWeedsCare;
+
+  /// No description provided for @cardHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest and storage'**
+  String get cardHarvest;
+
+  /// No description provided for @cardGoodToKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get cardGoodToKnow;
+
+  /// No description provided for @growNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed growing advice for this crop is not available yet. Ask your AGRITEX extension officer.'**
+  String get growNoInfo;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get sourcesTitle;
+
+  /// No description provided for @moreFromGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'More from the Easy Farm guide'**
+  String get moreFromGuide;
+
+  /// No description provided for @sourcePages.
+  ///
+  /// In en, this message translates to:
+  /// **'{document}, page {pages}'**
+  String sourcePages(String document, String pages);
+
+  /// No description provided for @sourceEasyFarmGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy Farm crop guide (original app content)'**
+  String get sourceEasyFarmGuide;
+
+  /// No description provided for @sourceReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'* Being checked by an agronomist'**
+  String get sourceReviewNote;
+
+  /// No description provided for @diseasePhotoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author} · {license}'**
+  String diseasePhotoCredit(String author, String license);
+
+  /// No description provided for @diseasePhotosSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: Wikimedia Commons. The author and licence are shown under each photo.'**
+  String get diseasePhotosSource;
+
+  /// No description provided for @seedSourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each variety page shows where its details come from and when they were last checked.'**
+  String get seedSourcesNote;
+
+  /// No description provided for @signalPlantingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting time'**
+  String get signalPlantingTime;
+
+  /// No description provided for @signalSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant soon'**
+  String get signalSoon;
+
+  /// No description provided for @plantingTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the usual planting time for this crop. Set your farm location to check whether the rain is right now.'**
+  String get plantingTimeBody;
+
+  /// No description provided for @plantSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting usually starts next month. Get your land, seed and fertiliser ready.'**
+  String get plantSoonBody;
 }
 
 class _AppLocalizationsDelegate

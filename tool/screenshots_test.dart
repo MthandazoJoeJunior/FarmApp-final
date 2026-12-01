@@ -73,6 +73,9 @@ void main() {
       await tester.tap(find.text('Maize').first);
       await settle(tester);
       await shot('crop_guide_maize');
+      await tester.tap(find.widgetWithText(Tab, 'Diseases'));
+      await settle(tester);
+      await shot('crop_guide_diseases');
       final seedTab = find.widgetWithText(Tab, 'Seed varieties');
       await tester.ensureVisible(seedTab);
       await tester.tap(seedTab);

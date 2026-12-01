@@ -80,3 +80,15 @@ PROJECT CONTEXT — Easy Farm
 - Recommender (`lib/features/seeds/domain/seed_recommender.dart`) must rank on fit only, never company/brand
   (a test renames companies and checks the order does not change).
 - `regions.json` `season_end` values are starting values flagged for agronomist review.
+
+## Notes added after the guide fixes (Dec 2026)
+
+- `crops.json` sections with `"placeholder": true` are the old app's filler text (e.g. "Maize is best planted in
+  December" on every crop). Keep them in the data, never show them (`CropGuide.visibleSections`).
+- Planting status shown anywhere (crop grid, Home, crop guide) must come from `cropPlantingViewProvider`
+  (`lib/features/crop_guides/planting_status.dart`): weather signal when the farm has weather, else the calendar
+  ("Planting time" / "Plant soon").
+- Crop guide = 3 tabs (How to grow, Diseases, Seed varieties); each tab ends with its sources.
+- Disease photos: `assets/images/diseases/`, credits in `crops.json` (`image`) and `docs/IMAGE_CREDITS.md`,
+  written by `dart run tool/disease_images.dart`. Only openly licensed photos (Wikimedia Commons); never Seed Co
+  photos without written permission. Show the author and licence under every photo.

@@ -128,13 +128,20 @@ class Agronomy {
 }
 
 class GuideSection {
-  const GuideSection({required this.title, required this.body});
+  const GuideSection({required this.title, required this.body, this.placeholder = false});
 
-  factory GuideSection.fromJson(Map<String, dynamic> json) =>
-      GuideSection(title: json['title'] as String, body: json['body'] as String);
+  factory GuideSection.fromJson(Map<String, dynamic> json) => GuideSection(
+        title: json['title'] as String,
+        body: json['body'] as String,
+        placeholder: json['placeholder'] as bool? ?? false,
+      );
 
   final String title;
   final String body;
+
+  /// Filler text from the old app (e.g. "Maize is best planted in December" on
+  /// every crop). Kept in the data but never shown.
+  final bool placeholder;
 }
 
 /// A crop guide page as the user sees it: title, picture and expandable sections.
@@ -152,6 +159,37 @@ class CropGuide {
   final String title;
   final String image;
   final List<GuideSection> sections;
+
+  /// Sections with real content (placeholders removed).
+  List<GuideSection> get visibleSections => [for (final s in sections) if (!s.placeholder) s];
+}
+
+/// An openly licensed photo of a disease, with its credit.
+class DiseaseImage {
+  const DiseaseImage({
+    required this.asset,
+    required this.caption,
+    required this.author,
+    required this.license,
+    required this.sourceUrl,
+    this.licenseUrl,
+  });
+
+  factory DiseaseImage.fromJson(Map<String, dynamic> j) => DiseaseImage(
+        asset: j['asset'] as String,
+        caption: j['caption'] as String,
+        author: j['author'] as String,
+        license: j['license'] as String,
+        licenseUrl: j['license_url'] as String?,
+        sourceUrl: j['source_url'] as String,
+      );
+
+  final String asset;
+  final String caption;
+  final String author;
+  final String license;
+  final String? licenseUrl;
+  final String sourceUrl;
 }
 
 class Disease {
@@ -164,6 +202,7 @@ class Disease {
     this.prevention,
     this.source,
     this.noTolerantVarieties = false,
+    this.image,
   });
 
   factory Disease.fromJson(Map<String, dynamic> json) => Disease(
@@ -175,6 +214,7 @@ class Disease {
         prevention: json['prevention'] as String?,
         source: SourceRef.maybe(json['source']),
         noTolerantVarieties: json['no_tolerant_varieties'] as bool? ?? false,
+        image: json['image'] == null ? null : DiseaseImage.fromJson((json['image'] as Map).cast<String, dynamic>()),
       );
 
   final String id;
@@ -189,6 +229,9 @@ class Disease {
 
   /// The source says no variety tolerates this disease (e.g. MCMV, maize lethal necrosis).
   final bool noTolerantVarieties;
+
+  /// Photo of the disease, or null if no openly licensed photo was found.
+  final DiseaseImage? image;
 }
 
 class Crop {

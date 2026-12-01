@@ -382,5 +382,27 @@
   "@finderResults": {"placeholders": {"n": {"type": "int"}}},
 
   "plantNowVariety": "Try {variety}",
-  "@plantNowVariety": {"placeholders": {"variety": {"type": "String"}}}
+  "@plantNowVariety": {"placeholders": {"variety": {"type": "String"}}},
+
+  "tabGrow": "How to grow",
+  "cardWhenToPlant": "When and how to plant",
+  "cardSoilFertiliser": "Soil and fertiliser",
+  "cardWeedsCare": "Weeds, pests and care",
+  "cardHarvest": "Harvest and storage",
+  "cardGoodToKnow": "Good to know",
+  "growNoInfo": "Detailed growing advice for this crop is not available yet. Ask your AGRITEX extension officer.",
+  "sourcesTitle": "Sources",
+  "moreFromGuide": "More from the Easy Farm guide",
+  "sourcePages": "{document}, page {pages}",
+  "@sourcePages": {"placeholders": {"document": {"type": "String"}, "pages": {"type": "String"}}},
+  "sourceEasyFarmGuide": "Easy Farm crop guide (original app content)",
+  "sourceReviewNote": "* Being checked by an agronomist",
+  "diseasePhotoCredit": "Photo: {author} · {license}",
+  "@diseasePhotoCredit": {"placeholders": {"author": {"type": "String"}, "license": {"type": "String"}}},
+  "diseasePhotosSource": "Photos: Wikimedia Commons. The author and licence are shown under each photo.",
+  "seedSourcesNote": "Each variety page shows where its details come from and when they were last checked.",
+  "signalPlantingTime": "Planting time",
+  "signalSoon": "Plant soon",
+  "plantingTimeBody": "This is the usual planting time for this crop. Set your farm location to check whether the rain is right now.",
+  "plantSoonBody": "Planting usually starts next month. Get your land, seed and fertiliser ready."
 }

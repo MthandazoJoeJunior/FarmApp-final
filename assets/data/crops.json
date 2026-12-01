@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Legacy guide text was moved verbatim from the old Dart widgets (see legacy_file). Agronomy facts cite docs/sources/<file> and the PDF page index. An empty list means the sources do not cover that field yet.",
+  "notes": "Legacy guide text was moved verbatim from the old Dart widgets (see legacy_file). Agronomy facts cite docs/sources/<file> and the PDF page index. An empty list means the sources do not cover that field yet. Sections with \"placeholder\": true are filler text from the old app (e.g. \"Maize is best planted in December\" on every crop); they are kept but never shown.",
   "sources": {
     "Agronomy-Manual.pdf": "Seed Co Farmers Guide – Grain Crops",
     "Seedco.pdf": "Seed Co Maize Growers Guide",
@@ -107,7 +107,8 @@
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -279,6 +280,15 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 4
+          },
+          "image": {
+            "asset": "assets/images/diseases/grey_leaf_spot.jpg",
+            "caption": "Grey leaf spot on a maize leaf",
+            "author": "Daren Mueller, Iowa State University, Bugwood.org",
+            "license": "CC BY 3.0 US",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Gray_leaf_spot_Cercospora_zeae-maydis_5465607.png",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -303,6 +313,15 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 8
+          },
+          "image": {
+            "asset": "assets/images/diseases/northern_corn_leaf_blight.jpg",
+            "caption": "Northern corn leaf blight on maize",
+            "author": "Chroanch",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Northern_corn_leaf_blight.JPG",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -327,6 +346,15 @@
           "source": {
             "file": "Maize Disease.pdf",
             "page": 30
+          },
+          "image": {
+            "asset": "assets/images/diseases/cob_rots.jpg",
+            "caption": "Gibberella ear rot on a maize cob",
+            "author": "Scot Nelson",
+            "license": "CC0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Gibberella_ear_rot_(Gibberella_zeae)_on_Corn_(Zea_mays)_at_Waimea,_Hawaii.jpg",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -744,23 +772,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -808,6 +841,15 @@
           "source": {
             "file": "wheat.pdf",
             "page": 7
+          },
+          "image": {
+            "asset": "assets/images/diseases/wheat_rusts_mildew.jpg",
+            "caption": "Leaf rust on wheat leaves",
+            "author": "James Kolmer",
+            "license": "Public domain",
+            "license_url": null,
+            "source_url": "https://commons.wikimedia.org/wiki/File:Wheat_leaf_rust_on_wheat.jpg",
+            "changes": "resized to 500 px wide"
           }
         }
       ],
@@ -1080,23 +1122,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -1475,23 +1522,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -1610,23 +1662,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -1898,23 +1955,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -1962,6 +2024,15 @@
           "source": {
             "file": "Agronomy-Manual.pdf",
             "page": 35
+          },
+          "image": {
+            "asset": "assets/images/diseases/frog_eye_leaf_spot.jpg",
+            "caption": "Frog eye leaf spot on a soyabean leaf",
+            "author": "Maggilautaro",
+            "license": "Public domain",
+            "license_url": null,
+            "source_url": "https://commons.wikimedia.org/wiki/File:Soja_Mancha_Ojo_de_Rana_MOR.jpg",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -1971,7 +2042,16 @@
           "symptoms": null,
           "treatment": "Carbendazim/Flusilazole (Punch Xtra at 350–500 mL/ha) and Triadimenol (Shavit at 500 mL/ha).",
           "prevention": null,
-          "source": null
+          "source": null,
+          "image": {
+            "asset": "assets/images/diseases/soyabean_rust.jpg",
+            "caption": "Soyabean rust on soyabean leaves",
+            "author": "Reid Frederick, USDA Agricultural Research Service, Bugwood.org",
+            "license": "Public domain",
+            "license_url": null,
+            "source_url": "https://commons.wikimedia.org/wiki/File:Soybean_rust_symptoms.jpg",
+            "changes": "resized to 500 px wide"
+          }
         }
       ],
       "varieties": [
@@ -2179,23 +2259,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -2266,6 +2351,15 @@
           "source": {
             "file": "Sugar beans.pdf",
             "page": 17
+          },
+          "image": {
+            "asset": "assets/images/diseases/bean_common_mosaic_virus.jpg",
+            "caption": "Bean common mosaic virus on bean leaves",
+            "author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+            "license": "CC BY 3.0",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Bohnen_-_Phaseolus_-_Bean_common_mosaic_virus_(BCMV)_-_Howard_F._Schwartz.jpg",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -2278,6 +2372,15 @@
           "source": {
             "file": "Sugar beans.pdf",
             "page": 18
+          },
+          "image": {
+            "asset": "assets/images/diseases/common_blight.jpg",
+            "caption": "Common bacterial blight on a bean leaf",
+            "author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+            "license": "CC BY 3.0",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Bohnen_-_Common_bacterial_blight_of_beans,_fuscous_blight_(Xanthomonas_axonopodis_pv._phaseoli)_-_Howard_F._Schwartz,_Colorado_State_University.jpg",
+            "changes": "resized to 500 px wide"
           }
         },
         {
@@ -2290,6 +2393,15 @@
           "source": {
             "file": "Sugar beans.pdf",
             "page": 20
+          },
+          "image": {
+            "asset": "assets/images/diseases/bean_fungal_diseases.jpg",
+            "caption": "Bean rust on bean leaves",
+            "author": "Rasbak",
+            "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Roest_op_stoksperzieboon_(Uromyces_appendiculatus_var._appendiculatus).jpg",
+            "changes": "resized to 500 px wide"
           }
         }
       ],
@@ -2574,23 +2686,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -2650,23 +2767,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -2822,23 +2944,28 @@
         "sections": [
           {
             "title": "Planting Dates",
-            "body": "Maize is best planted in December"
+            "body": "Maize is best planted in December",
+            "placeholder": true
           },
           {
             "title": "Fertilization",
-            "body": "type of fertilizer"
+            "body": "type of fertilizer",
+            "placeholder": true
           },
           {
             "title": "Weed Control",
-            "body": "weeds"
+            "body": "weeds",
+            "placeholder": true
           },
           {
             "title": "Disease Control",
-            "body": "diseases"
+            "body": "diseases",
+            "placeholder": true
           },
           {
             "title": "General tips",
-            "body": "Tips"
+            "body": "Tips",
+            "placeholder": true
           }
         ]
       },
@@ -2883,7 +3010,16 @@
           "symptoms": null,
           "treatment": "Apply fungicides (Ridomil, Dithane) according to directions.",
           "prevention": "Manage water, mulch, weed.",
-          "source": null
+          "source": null,
+          "image": {
+            "asset": "assets/images/diseases/early_blight.jpg",
+            "caption": "Early blight fungus (Alternaria solani) on a tomato leaf",
+            "author": "Clemson University – USDA Cooperative Extension Slide Series",
+            "license": "CC BY 3.0 US",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg",
+            "changes": "resized to 500 px wide"
+          }
         },
         {
           "id": "late_blight",
@@ -2892,7 +3028,16 @@
           "symptoms": null,
           "treatment": "Remove all infected foliage at once and discard it; do not compost it.",
           "prevention": "Hill the rows to help prevent spores getting to the tubers.",
-          "source": null
+          "source": null,
+          "image": {
+            "asset": "assets/images/diseases/late_blight.jpg",
+            "caption": "Late blight on a potato leaf",
+            "author": "Mary Ann Hansen, Virginia Polytechnic Institute and State University",
+            "license": "CC BY 3.0 US",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Phytophthora_infestans_on_potato_leaf.jpg",
+            "changes": "resized to 500 px wide"
+          }
         },
         {
           "id": "potato_scab",
@@ -2901,7 +3046,16 @@
           "symptoms": null,
           "treatment": null,
           "prevention": "Manage water, improve drainage, weed, mulch and do not lime.",
-          "source": null
+          "source": null,
+          "image": {
+            "asset": "assets/images/diseases/potato_scab.jpg",
+            "caption": "Common scab on potato tubers",
+            "author": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
+            "license": "CC BY 3.0 US",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Common_scab_on_potato.jpg",
+            "changes": "resized to 500 px wide"
+          }
         },
         {
           "id": "leafminers",

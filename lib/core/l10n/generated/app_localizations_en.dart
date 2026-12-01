@@ -1107,4 +1107,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String plantNowVariety(String variety) {
     return 'Try $variety';
   }
+
+  @override
+  String get tabGrow => 'How to grow';
+
+  @override
+  String get cardWhenToPlant => 'When and how to plant';
+
+  @override
+  String get cardSoilFertiliser => 'Soil and fertiliser';
+
+  @override
+  String get cardWeedsCare => 'Weeds, pests and care';
+
+  @override
+  String get cardHarvest => 'Harvest and storage';
+
+  @override
+  String get cardGoodToKnow => 'Good to know';
+
+  @override
+  String get growNoInfo =>
+      'Detailed growing advice for this crop is not available yet. Ask your AGRITEX extension officer.';
+
+  @override
+  String get sourcesTitle => 'Sources';
+
+  @override
+  String get moreFromGuide => 'More from the Easy Farm guide';
+
+  @override
+  String sourcePages(String document, String pages) {
+    return '$document, page $pages';
+  }
+
+  @override
+  String get sourceEasyFarmGuide =>
+      'Easy Farm crop guide (original app content)';
+
+  @override
+  String get sourceReviewNote => '* Being checked by an agronomist';
+
+  @override
+  String diseasePhotoCredit(String author, String license) {
+    return 'Photo: $author · $license';
+  }
+
+  @override
+  String get diseasePhotosSource =>
+      'Photos: Wikimedia Commons. The author and licence are shown under each photo.';
+
+  @override
+  String get seedSourcesNote =>
+      'Each variety page shows where its details come from and when they were last checked.';
+
+  @override
+  String get signalPlantingTime => 'Planting time';
+
+  @override
+  String get signalSoon => 'Plant soon';
+
+  @override
+  String get plantingTimeBody =>
+      'This is the usual planting time for this crop. Set your farm location to check whether the rain is right now.';
+
+  @override
+  String get plantSoonBody =>
+      'Planting usually starts next month. Get your land, seed and fertiliser ready.';
 }
