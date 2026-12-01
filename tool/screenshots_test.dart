@@ -19,6 +19,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/features/growth/growth_ui_test.dart' show behindScan, maizePlanting, reveal, tapKey;
+import '../test/features/chat/chat_ui_test.dart' as chat;
 import '../test/features/health/health_ui_test.dart' as health;
 import '../test/helpers.dart';
 
@@ -233,4 +234,30 @@ void main() {
     await tapKey(tester, 'symptom_leaf_pustules_brick_red');
     await shot('symptom_checker');
   });
+
+  for (final (name, online) in [('chat', null), ('chat_offline', false)]) {
+    testWidgets('$name screens', (tester) async {
+      const key = Key('screen');
+      final store = MemoryJsonStore();
+      await seedFarm(store);
+      final c = await pumpEasyFarm(
+        tester,
+        settings: const AppSettings(regionId: 'IIA', onboardingDone: true),
+        store: store,
+        boundaryKey: key,
+        online: online == null ? null : Stream.value(online),
+      );
+      Future<void> shot(String file) async {
+        await _precacheImages(tester);
+        await expectLater(find.byKey(key), matchesGoldenFile('../docs/screens/${file}_light.png'));
+      }
+
+      await chat.openChat(tester);
+      if (online == null) await shot('chat_empty');
+      await chat.type(tester, online == null ? 'When do I put gypsum on groundnuts?' : 'How do I inoculate soya seed?');
+      await tester.tap(find.byKey(const Key('chatSend')));
+      await chat.waitForReply(tester, c);
+      await shot(online == null ? 'chat_reply' : 'chat_offline');
+    });
+  }
 }

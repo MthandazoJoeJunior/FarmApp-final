@@ -126,3 +126,17 @@ PROJECT CONTEXT — Easy Farm
 - Offline: scans are saved with state `queued` and sent by `healthQueueRunnerProvider` when connectivity returns
   (while the app is open), then a notification is shown. Tests pass `online:` to `pumpEasyFarm`.
 - Open items for a human: `docs/HEALTH_CHECK_REVIEW.md`.
+
+## Notes added after the Chat task (Prompt 7)
+
+- Chat tab = "Easy Farm Assistant": `lib/features/chat/`. Backend contract, grounding, system prompt and guardrails:
+  `docs/CHAT.md`. `POST /v1/chat` is Server-Sent Events (`ApiClient.postStream`, `parseSse`); the in-app mock
+  (`mock_chat_backend.dart`) answers a few document questions and marks replies as demo.
+- Deep links from replies open on the Chat tab's own stack (`chatRoute()` maps `/crops/...` to `/chat/crops/...`,
+  etc.), so back returns to the chat. Add a `/chat/...` child route when the assistant gets a new action target.
+- History: JsonStore `chat_history_v1`, last 50 kept; only the last 10 turns are sent (`messagesForServer`).
+- Offline (no connection or `ChatOffline`): answers from `LocalSearch` over `faq.json`, crop guides and the library.
+- FAQ lives in `assets/data/faq.json` (Help & Support and chat); seed-company links in `assets/data/links.json`,
+  same slots for every company, alphabetical, never paid placement. Add only checked official pages.
+- Voice typing: `speech_to_text` behind the `voiceInput` setting (off by default); `SpeechInput` is faked in tests.
+- Chat widget tests: use `waitForReply()` (settle() stops during the pauses between stream events).
