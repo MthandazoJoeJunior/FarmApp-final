@@ -25,6 +25,9 @@ import '../../helpers.dart';
 
 /// A sharp, leafy photo (passes the quality checks) or a flat one (blurry).
 class LeafCamera implements PhotoSource {
+  @override
+  Future<Uint8List?> recoverLost() async => null;
+
   LeafCamera({this.flat = false});
 
   bool flat;

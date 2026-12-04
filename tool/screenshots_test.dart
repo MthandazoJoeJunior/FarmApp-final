@@ -26,6 +26,9 @@ import '../test/helpers.dart';
 /// A drawn "photo": sky, soil, a yellow ruler and a young maize plant.
 class _DrawnPhoto implements PhotoSource {
   @override
+  Future<Uint8List?> recoverLost() async => null;
+
+  @override
   Future<Uint8List?> pick(PhotoOrigin origin) async {
     final im = img.Image(width: 600, height: 800)..clear(img.ColorRgb8(170, 205, 235));
     img.fillRect(im, x1: 0, y1: 680, x2: 600, y2: 800, color: img.ColorRgb8(120, 85, 55));

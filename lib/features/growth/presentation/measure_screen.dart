@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -61,7 +63,15 @@ class _MeasureScreenState extends ConsumerState<MeasureScreen> {
       _photo = p;
       _handles = Handles.defaults(p.width.toDouble(), p.height.toDouble());
       _step = _Step.measure;
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _recoverLost());
     }
+  }
+
+  /// If Android killed the app while the camera was open, put that photo back.
+  Future<void> _recoverLost() async {
+    final raw = await ref.read(photoSourceProvider).recoverLost();
+    if (raw != null && mounted) await _pick(PhotoOrigin.camera, recovered: raw);
   }
 
   @override
@@ -77,13 +87,13 @@ class _MeasureScreenState extends ConsumerState<MeasureScreen> {
 
   bool get _hasWork => _plants.isNotEmpty || _photo != null;
 
-  Future<void> _pick(PhotoOrigin origin) async {
+  Future<void> _pick(PhotoOrigin origin, {Uint8List? recovered}) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     _lastOrigin = origin;
     setState(() => _busy = true);
     try {
-      final raw = await ref.read(photoSourceProvider).pick(origin);
+      final raw = recovered ?? await ref.read(photoSourceProvider).pick(origin);
       if (raw == null) return;
       final prepared = await ref.read(photoPreparerProvider)(raw);
       if (prepared == null) {

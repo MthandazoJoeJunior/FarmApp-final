@@ -22,6 +22,9 @@ import '../../helpers.dart';
 
 /// Camera/gallery that returns a small generated photo.
 class FakePhotoSource implements PhotoSource {
+  @override
+  Future<Uint8List?> recoverLost() async => null;
+
   int picks = 0;
 
   @override

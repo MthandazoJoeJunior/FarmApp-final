@@ -11,6 +11,10 @@ enum PhotoOrigin { camera, gallery }
 /// Takes or picks a photo. Returns the raw bytes, or null if the farmer cancelled.
 abstract class PhotoSource {
   Future<Uint8List?> pick(PhotoOrigin origin);
+
+  /// A photo taken while Android killed the app to free memory for the camera
+  /// (common on 2–4 GB phones). Returns null when nothing was lost.
+  Future<Uint8List?> recoverLost();
 }
 
 class ImagePickerPhotoSource implements PhotoSource {
@@ -22,12 +26,26 @@ class ImagePickerPhotoSource implements PhotoSource {
   Future<Uint8List?> pick(PhotoOrigin origin) async {
     final file = await _picker.pickImage(
       source: origin == PhotoOrigin.camera ? ImageSource.camera : ImageSource.gallery,
-      // Keeps memory low on cheap phones; preparePhoto does the final resize.
-      maxWidth: 2560,
-      maxHeight: 2560,
+      // Resized natively to the size preparePhoto keeps anyway, so the Dart side
+      // never decodes a full camera photo (too slow and too big on cheap phones).
+      maxWidth: 1280,
+      maxHeight: 1280,
+      imageQuality: 90,
       requestFullMetadata: false,
     );
     return file?.readAsBytes();
+  }
+
+  @override
+  Future<Uint8List?> recoverLost() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      final lost = await _picker.retrieveLostData();
+      final file = lost.isEmpty ? null : (lost.file ?? lost.files?.firstOrNull);
+      return file?.readAsBytes();
+    } catch (_) {
+      return null;
+    }
   }
 }
 

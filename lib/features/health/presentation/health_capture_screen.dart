@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -56,14 +58,23 @@ class _HealthCaptureScreenState extends ConsumerState<HealthCaptureScreen> {
   void initState() {
     super.initState();
     _crop = widget.cropId;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _recoverLost());
   }
 
-  Future<void> _take(_Slot slot, PhotoOrigin origin) async {
+  /// If Android killed the app while the camera was open, put that photo back.
+  Future<void> _recoverLost() async {
+    final raw = await ref.read(photoSourceProvider).recoverLost();
+    if (raw == null || !mounted) return;
+    final slot = _Slot.values.firstWhere((s) => !_shots.containsKey(s), orElse: () => _Slot.leaf);
+    await _take(slot, PhotoOrigin.camera, recovered: raw);
+  }
+
+  Future<void> _take(_Slot slot, PhotoOrigin origin, {Uint8List? recovered}) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
-      final raw = await ref.read(photoSourceProvider).pick(origin);
+      final raw = recovered ?? await ref.read(photoSourceProvider).pick(origin);
       if (raw == null) return;
       final prepared = await ref.read(photoPreparerProvider)(raw);
       if (prepared == null) {
